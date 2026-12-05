@@ -1,4 +1,5 @@
 export const en = {
+  navbar: { destinations: "Destinations", experiences: "Experiences", about: "About", close: "Close menu" },
   home: "Home", tours: "Tours", language: "Language", menu: "Menu", navigation: "Main navigation",
   title: "Explore Türkiye",
   description: "Discover our tours, from the streets of İstanbul to the valleys of Cappadocia.",

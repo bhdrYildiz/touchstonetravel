@@ -1,4 +1,5 @@
 export const tr = {
+  navbar: { destinations: "Destinasyonlar", experiences: "Deneyimler", about: "Hakkımızda", close: "Menüyü kapat" },
   home: "Ana Sayfa", tours: "Turlar", language: "Dil", menu: "Menü", navigation: "Ana menü",
   title: "Türkiye’yi Keşfedin",
   description: "İstanbul’un sokaklarından Kapadokya’nın vadilerine uzanan turlarımızı keşfedin.",
