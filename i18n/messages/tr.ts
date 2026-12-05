@@ -1,0 +1,73 @@
+export const tr = {
+  home: "Ana Sayfa", tours: "Turlar", language: "Dil", menu: "Menü", navigation: "Ana menü",
+  title: "Türkiye’yi Keşfedin",
+  description: "İstanbul’un sokaklarından Kapadokya’nın vadilerine uzanan turlarımızı keşfedin.",
+  playVideo: "Videoyu oynat", pauseVideo: "Videoyu duraklat",
+  experienceCatalog: {
+    title: "Turlar ve Aktiviteler",
+    description: "Tur programlarımıza göz atın, seyahatinize ekleyebileceğiniz aktiviteleri keşfedin.",
+    all: "Tümü",
+    tours: "Turlar",
+    activities: "Aktiviteler",
+    tour: "Tur",
+    activity: "Aktivite",
+    view: "Detayı İncele",
+    viewAll: "Tümünü Gör",
+  },
+  footer: {
+    description: "Türkiye ve Kıbrıs’ta öne çıkan rotaları, yerel deneyimleri ve gezi rehberlerini keşfedin.",
+    explore: "Keşfet",
+    destinations: "Destinasyonlar",
+    reviews: "Misafir yorumları",
+  },
+  homeCta: {
+    title: "Bir sonraki rotanız neresi?",
+    description: "Önce görmek istediğiniz bölgeyi seçin, ardından planınıza uygun turları keşfedin.",
+    imageAlt: "Antalya Kaleiçi Limanı’ndaki tekneler",
+  },
+  blog: {
+    title: "Gezi Rehberleri",
+    description: "Kıyıda sakin bir günden tarihi sokaklarda yürüyüşe, bir sonraki seyahatiniz için fikirler keşfedin.",
+    read: "Rehberi Oku",
+    previous: "Önceki yazı",
+    next: "Sonraki yazı",
+    back: "Gezi rehberlerine dön",
+  },
+  reviews: { previous: "Önceki yorum", next: "Sonraki yorum", title: "Misafirlerimiz Ne Diyor?", couples: "Çift olarak seyahat", friends: "Arkadaşlarla seyahat" },
+  whyUs: {
+    title: "Neden Biz?",
+    routes: {
+      title: "Özenle seçilen rotalar",
+      description: "Tarihi sokakları, vadi patikalarını ve kıyı duraklarını keşfedin.",
+    },
+    planning: {
+      title: "Kolay planlama",
+      description: "Turları bölgeye göre karşılaştırın, tercih ettiğiniz tarihleri ve kişi sayısını seçin.",
+    },
+    itinerary: {
+      title: "Açık gezi programı",
+      description: "Turunuzu seçmeden önce rotanın duraklarını ve öne çıkan yerlerini inceleyin.",
+    },
+  },
+  tripShowcase: {
+    title: "Turlarımızı keşfedin",
+    description: "Tarihi sokaklardan kıyı patikalarına, size uygun rotayı bulun.",
+    view: "Turu incele",
+    previous: "Önceki tur",
+    next: "Sonraki tur",
+  },
+  featuredDestinations: {
+    photoCredits: "Fotoğraf kaynakları",
+    title: "Destinasyonlarımızı keşfedin",
+    allTours: "Tüm turları gör",
+  },
+  search: {
+    destination: "Bölge", allDestinations: "Tüm bölgeler",
+    start: "Başlangıç tarihi", end: "Bitiş tarihi", guests: "Kişi sayısı", selectGuests: "Kişi sayısını seçin",
+    chooseDate: "Tarih seçin", clearDates: "Temizle", doneDates: "Tamam",
+    submit: "Tur Ara", noResults: "Bu bölgede eşleşen tur bulunamadı.",
+    availabilityNote: "Tarihler ve kişi sayısı tercih olarak gösteriliyor. Müsaitlik henüz doğrulanmadı.",
+  },
+  planTrip: "Seyahatini Planla",
+  explore: "Turları Keşfet", sample: "Örnek gezi programı", back: "Turlara dön",
+};

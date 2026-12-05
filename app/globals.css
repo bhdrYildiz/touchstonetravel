@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: #171f49;
+  --color-apricot: #fa984e;
+  --color-off-white: #faf7f0;
+  --color-sand: #eae0d2;
+  --color-ink: #292b33;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-urbanist);
+  --color-background: var(--color-off-white);
+  --color-foreground: var(--color-ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-bold text-navy;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-none
+      border px-6 py-3 text-sm font-semibold transition-colors
+      focus-visible:outline-2 focus-visible:outline-offset-4
+      focus-visible:outline-navy;
+  }
+
+  .btn-primary {
+    @apply border-apricot bg-apricot text-navy
+      hover:border-navy hover:bg-navy hover:text-off-white;
+  }
+
+  .btn-secondary {
+    @apply border-navy bg-transparent text-navy
+      hover:bg-navy hover:text-off-white;
+  }
 }

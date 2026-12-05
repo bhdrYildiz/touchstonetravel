@@ -1,0 +1,70 @@
+import { notFound } from "next/navigation";
+import { Hero } from "@/components/Home/Hero/Hero";
+import { SiteLayout } from "@/components/Layout/SiteLayout";
+import { Experiences } from "@/components/Home/Experiences";
+import { Destinations } from "@/components/Home/Destinations";
+import { TripShowcase } from "@/components/Home/TripShowcase";
+import { Blog } from "@/components/Home/Blog";
+import { CallToAction } from "@/components/Home/CallToAction";
+import { posts } from "@/data/blog";
+import { Reviews } from "@/components/Home/Reviews";
+import { WhyUs } from "@/components/Home/WhyUs";
+import { destinations, homeTours, tourPath, type Tour } from "@/data/tours";
+import { isLocale, messages } from "@/i18n/locales";
+
+export const instant = false;
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+
+  const { title, description } = messages[lang];
+  return { title, description };
+}
+
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+
+  const copy = messages[lang];
+  const itineraries = homeTours.filter(({ kind }) => kind === "tour");
+  const featuredExperiences = [...itineraries.slice(0, 4), ...homeTours.filter(({ kind }) => kind === "activity").slice(0, 2)];
+  const toCard = (tour: Tour) => ({
+    id: tour.id,
+    kind: tour.kind,
+    href: tourPath(tour, lang),
+    title: tour.translations[lang].title,
+    summary: tour.translations[lang].summary,
+    destination: destinations[tour.destination][lang],
+    image: destinations[tour.destination].image,
+  });
+
+  return (
+    <SiteLayout overlayHeader lang={lang} languagePath={(locale) => `/${locale}`}>
+      <main className="flex-1">
+        <Hero lang={lang} />
+        <Destinations lang={lang} />
+        <TripShowcase
+          copy={copy.tripShowcase}
+          trips={itineraries.map(toCard)}
+        />
+        <WhyUs lang={lang} />
+        <Experiences
+          copy={copy.experienceCatalog}
+          allHref={`/${lang}/tours`}
+          experiences={featuredExperiences.map(toCard)}
+        />
+        <Reviews lang={lang} />
+        <Blog
+          copy={copy.blog}
+          posts={posts.map(({ image, translations }) => ({
+            image,
+            title: translations[lang].title,
+            href: `/${lang}/blog/${translations[lang].slug}`,
+          }))}
+        />
+        <CallToAction lang={lang} />
+      </main>
+    </SiteLayout>
+  );
+}

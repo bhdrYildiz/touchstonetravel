@@ -1,0 +1,73 @@
+export const en = {
+  home: "Home", tours: "Tours", language: "Language", menu: "Menu", navigation: "Main navigation",
+  title: "Explore Türkiye",
+  description: "Discover our tours, from the streets of İstanbul to the valleys of Cappadocia.",
+  playVideo: "Play video", pauseVideo: "Pause video",
+  experienceCatalog: {
+    title: "Tours & activities",
+    description: "Explore our itineraries and find experiences to add to your trip.",
+    all: "All",
+    tours: "Tours",
+    activities: "Activities",
+    tour: "Tour",
+    activity: "Activity",
+    view: "View details",
+    viewAll: "View full catalogue",
+  },
+  footer: {
+    description: "Explore distinctive routes, local experiences and travel guides across Türkiye and Cyprus.",
+    explore: "Explore",
+    destinations: "Destinations",
+    reviews: "Guest reviews",
+  },
+  homeCta: {
+    title: "Where to next?",
+    description: "Start with a destination you’ve been dreaming of and find a tour that fits your plans.",
+    imageAlt: "Boats in Antalya’s old harbour",
+  },
+  blog: {
+    title: "Travel stories & guides",
+    description: "Find ideas for your next trip, from quiet coastal days to walks through the historic streets of Türkiye.",
+    read: "Read the guide",
+    previous: "Previous article",
+    next: "Next article",
+    back: "Back to travel guides",
+  },
+  reviews: { previous: "Previous review", next: "Next review", title: "What our guests say", couples: "Couples", friends: "Friends" },
+  whyUs: {
+    title: "Why travel with us?",
+    routes: {
+      title: "Distinctive routes",
+      description: "Explore historic streets, valley trails and coastal stops with a clear idea of what each route offers.",
+    },
+    planning: {
+      title: "Simple planning",
+      description: "Compare tours by destination and note your preferred dates and group size.",
+    },
+    itinerary: {
+      title: "Clear itineraries",
+      description: "See the stops and highlights of each route before choosing your tour.",
+    },
+  },
+  tripShowcase: {
+    title: "Explore our trips",
+    description: "From historic streets to coastal trails, find a route that feels like yours.",
+    view: "View trip",
+    previous: "Previous trip",
+    next: "Next trip",
+  },
+  featuredDestinations: {
+    photoCredits: "Photo credits",
+    title: "Explore our destinations",
+    allTours: "View all tours",
+  },
+  search: {
+    destination: "Destination", allDestinations: "All destinations",
+    start: "Start date", end: "End date", guests: "Guests", selectGuests: "Select guests",
+    chooseDate: "Select date", clearDates: "Clear", doneDates: "Done",
+    submit: "Find tours", noResults: "No tours match this destination.",
+    availabilityNote: "Dates and guest count are preferences. Availability has not been confirmed.",
+  },
+  planTrip: "Plan Your Trip",
+  explore: "Explore Tours", sample: "Sample itinerary", back: "Back to tours",
+};
