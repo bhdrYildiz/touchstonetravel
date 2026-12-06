@@ -18,7 +18,7 @@ type NavbarProps = {
     close: string;
     plan: string;
     destinations: string;
-    allTours: string;
+    allDestinations: string;
   };
   primaryLinks: NavLink[];
   quickLinks: NavLink[];
@@ -179,9 +179,9 @@ export function Navbar({
                 </li>
               ))}
               <li className="min-w-0">
-                <Link href={`${home}/tours`} onClick={close}
+                <Link href={`${home}/destinations`} onClick={close}
                   className={`flex h-full min-h-28 items-center justify-center gap-2 bg-navy p-3 text-center text-sm font-bold text-off-white hover:bg-ink sm:text-base ${focus}`}>
-                  {copy.allTours}<FiArrowUpRight aria-hidden="true" className="shrink-0" />
+                  {copy.allDestinations}<FiArrowUpRight aria-hidden="true" className="shrink-0" />
                 </Link>
               </li>
             </ul>

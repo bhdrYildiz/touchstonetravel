@@ -45,7 +45,7 @@ export function Footer({ lang }: { lang: Locale }) {
             <ul>
               {featuredDestinations.map((destination) => (
                 <li key={destination}>
-                  <Link href={`${tourList}?destination=${destination}`} className={footerLink}>
+                  <Link href={`${home}/destinations/${destination}`} className={footerLink}>
                     {destinations[destination][lang]}
                   </Link>
                 </li>

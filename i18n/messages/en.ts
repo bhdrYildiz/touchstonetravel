@@ -1,4 +1,102 @@
 export const en = {
+  about: {
+    "title": "Travel at your own pace",
+    "intro": "Touchstone Travel brings together routes and experiences across Türkiye and Cyprus. Find a trip with room for the places, people and moments that interest you.",
+    "readApproach": "Our approach",
+    "coastAlt": "The Ölüdeniz coast near Fethiye",
+    storyTitle: "Discover the Touchstone Travel difference",
+    personal: {"title":"A trip as unique as you","description":"Start with what you want to experience. Whether it’s a sunrise in Cappadocia or a day on foot, choose a route with time for the stops that matter to you.","alt":"Balloons being prepared for takeoff in Cappadocia"},
+    team: {"title":"What we’re about","description":"We travel with curiosity. Our aim is to make room for questions, local stories and the details you only notice when you slow down.","alt":"Stone passage in a Cappadocia underground city"},
+    feeling: {"title":"It began with a feeling","description":"Think of the moment you turn a corner and stop to take it all in. That feeling guides the routes we share, from Cappadocia’s valleys to İstanbul’s historic peninsula.","alt":"Hagia Sophia in İstanbul"},
+    storyParagraphs: {
+      personal: [
+        "Two visitors can take the same route and come away with completely different memories. One might remember the quiet before the balloons lift off. Another might remember a conversation over tea. Leave time for the parts of the trip you’re most curious about.",
+        "Use the itineraries to see how the day is put together before you choose. If you enjoy walking, look at the valley routes. If you want a quieter day, pick fewer stops and give yourself time at each one.",
+      ],
+      team: [
+        "A good introduction to a place takes time. In Cappadocia, a passage carved into rock can tell you more about how people lived than a quick stop at a viewpoint. We want you to have time to notice those details and ask about them.",
+        "That’s what connects the tours and activities we offer. The programme shows what you’ll see and how the day is organised, so you can decide what suits the people you’re travelling with.",
+      ],
+      feeling: [
+        "In İstanbul, it could be the moment busy streets give way to an open square. In Cappadocia, it might be the light changing over a valley. Those moments are easy to miss when you’re already thinking about the next stop.",
+        "We look at what happens between the landmarks as well as at the landmarks themselves. A walk, a pause by the water or a little time to explore at your own pace can be the part of the day you remember most.",
+      ],
+      experts: [
+        "As Touchstone Travel & Tourism family, we provide all tourism services in Turkey with our 15 years of experience. We serve as a team of 7 people in our travel agency, which was established years ago and is growing day by day.",
+        "We have come as a brand because we put successful and quality works in our focus, not the multitude of work. As befits the name of Touchstone, we continue on our way and serve in various departments.",
+        "MICE, DMC, FTI, Incoming, Honeymoon, Hotel Accommodation, Activities and Transfers.",
+      ],
+    },
+    experts: {
+      eyebrow: "Sincerity, Quality, Experience…",
+      title: "We are the Tourism Experts!",
+      alt: "Boats at Antalya’s old harbour",
+    },
+    "planningTitle": "Find the right trip for you",
+    planningDescription: "Start with a place you would love to see. Explore the stops along each route, then choose dates and a pace that work for everyone travelling with you.",
+    "destination": {
+      "title": "Choose a destination",
+      "description": "Start with somewhere you’ve always wanted to see or compare regions to find one that fits the trip you have in mind."
+    },
+    "itinerary": {
+      "title": "Explore the itinerary",
+      "description": "Read through the stops and decide whether you want a short activity or a longer tour."
+    },
+    "preferences": {
+      "title": "Set your preferences",
+      "description": "Add your preferred dates and group size to guide your search. Availability is confirmed separately."
+    }
+  },
+  destinationPages: {
+    showcaseIntro: "Browse our routes and activities in this destination. Open any trip to see the stops and get a sense of how the day is organised.",
+    seasons: {
+      title: "Where to go by season",
+      options: [
+        {
+          label: "Spring",
+          title: "Walk the valleys of Cappadocia",
+          description: "Set aside a morning to explore the paths around Göreme and stop for views of Pigeon Valley."
+        },
+        {
+          label: "Summer",
+          title: "Make time for the Fethiye coast",
+          description: "Spend an afternoon by the water at Ölüdeniz, then leave time for a walk through Kayaköy."
+        },
+        {
+          label: "Autumn",
+          title: "Explore İzmir from market to waterfront",
+          description: "Start in Kemeraltı, stop for a coffee near Konak and finish with a walk along the Kordon."
+        },
+        {
+          label: "Winter",
+          title: "Take a slower city break in İstanbul",
+          description: "Spend time around Sultanahmet and the covered bazaars, then make room for a ferry ride across the Bosphorus."
+        }
+      ]
+    },
+    routeIdeas: {
+      title: "One trip, two different stops",
+      intro: "See how two destinations can shape a single journey, from city streets and inland valleys to harbours and quiet bays.",
+      routes: [
+        {
+          title: "From the Bosphorus to the valleys",
+          description: "Begin in İstanbul with ferry rides and time in the old city. Then head to Cappadocia for valley walks, rock-carved spaces and a slower start to the morning."
+        },
+        {
+          title: "Along the Mediterranean coast",
+          description: "Explore the lanes of Antalya’s old town, then continue west to Fethiye. Make time for Ölüdeniz, the stone lanes of Kayaköy and an afternoon on the coast."
+        }
+      ],
+      planTitle: "Let’s plan your route together",
+      planDescription: "Start with a place you would love to see. Explore the trips that fit your dates and the people travelling with you."
+    },
+    intro: "From Cappadocia’s valleys to the shores of Cyprus, explore the places that shape our routes across Türkiye and the Mediterranean.",
+    browse: "Browse destinations",
+    prompt: "Where would you like to go?",
+    all: "All destinations",
+    highlights: "Places to explore",
+    experiences: "Tours and activities",
+  },
   navbar: { destinations: "Destinations", experiences: "Experiences", about: "About", close: "Close menu" },
   home: "Home", tours: "Tours", language: "Language", menu: "Menu", navigation: "Main navigation",
   title: "Explore Türkiye",
@@ -36,18 +134,23 @@ export const en = {
   },
   reviews: { previous: "Previous review", next: "Next review", title: "What our guests say", couples: "Couples", friends: "Friends" },
   whyUs: {
-    title: "Why travel with us?",
+    title: "Why choose Touchstone Travel?",
+    description: "Travel across Türkiye with a local team that helps you shape your route and plan the details.",
+    team: {
+      title: "15 years of experience in Türkiye",
+      description: "Our seven-person team brings 15 years of tourism experience to planning trips across Türkiye.",
+    },
     routes: {
-      title: "Distinctive routes",
-      description: "Explore historic streets, valley trails and coastal stops with a clear idea of what each route offers.",
+      title: "Routes shaped around your interests",
+      description: "Explore Cappadocia’s valleys, İstanbul’s historic streets or the Mediterranean coast at a pace that suits you.",
     },
     planning: {
-      title: "Simple planning",
-      description: "Compare tours by destination and note your preferred dates and group size.",
+      title: "From day tours to complete trips",
+      description: "Plan activities, transfers and accommodation together. We also organise honeymoons, group trips and corporate events.",
     },
     itinerary: {
-      title: "Clear itineraries",
-      description: "See the stops and highlights of each route before choosing your tour.",
+      title: "Know what to expect",
+      description: "Explore the stops and highlights of each tour before choosing. Ask our team about timing, transport or what works best for your group.",
     },
   },
   tripShowcase: {
@@ -60,7 +163,6 @@ export const en = {
   featuredDestinations: {
     photoCredits: "Photo credits",
     title: "Explore our destinations",
-    allTours: "View all tours",
   },
   search: {
     destination: "Destination", allDestinations: "All destinations",

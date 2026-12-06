@@ -1,4 +1,102 @@
 export const tr = {
+  about: {
+    "title": "Kendi temponuzda keşfedin",
+    "intro": "Touchstone Travel, Türkiye ve Kıbrıs’taki rotaları ve deneyimleri bir araya getirir. İlginizi çeken yerlere ve anlara zaman ayırabileceğiniz bir gezi bulun.",
+    "readApproach": "Yaklaşımımız",
+    "coastAlt": "Fethiye yakınlarındaki Ölüdeniz kıyısı",
+    storyTitle: "Touchstone Travel farkını keşfedin",
+    personal: {"title":"Sizin kadar özgün bir seyahat","description":"Önce ne deneyimlemek istediğinizi düşünün. İster Kapadokya’da bir gün doğumu ister yürüyerek geçen bir gün olsun, sizin için önemli duraklara zaman ayıran bir rota seçin.","alt":"Kapadokya’da kalkışa hazırlanan balonlar"},
+    team: {"title":"Seyahate bakışımız","description":"Merakla seyahat ediyoruz. Sorulara, yerel hikâyelere ve ancak yavaşladığınızda fark ettiğiniz ayrıntılara zaman açmayı önemsiyoruz.","alt":"Kapadokya’da yeraltı şehrinde taş geçit"},
+    feeling: {"title":"Her şey bir hisle başladı","description":"Bir köşeyi dönüp gördüğünüz manzara karşısında durduğunuz anı düşünün. Kapadokya vadilerinden İstanbul’un tarihi yarımadasına, paylaştığımız rotalara o his yön veriyor.","alt":"İstanbul’da Ayasofya"},
+    storyParagraphs: {
+      personal: [
+        "İki kişi aynı rotayı izleyip bambaşka anılarla dönebilir. Biri balonlar havalanmadan önceki sessizliği, diğeri çay eşliğinde başlayan bir sohbeti hatırlar. Gezinizi planlarken en çok merak ettiğiniz deneyimlere zaman ayırın.",
+        "Tur seçmeden önce günün nasıl planlandığını görmek için programları inceleyin. Yürümeyi seviyorsanız vadi rotalarına göz atın. Daha sakin bir gün istiyorsanız durakları azaltıp her birine daha çok zaman ayırın.",
+      ],
+      team: [
+        "Bir yeri yakından tanımak zaman ister. Kapadokya’da kayaya oyulmuş bir geçit, burada yaşamın nasıl olduğuna dair bir seyir noktasından daha fazla şey anlatabilir. Bu ayrıntıları fark etmeniz ve merak ettiklerinizi sormanız için zamanınız olsun istiyoruz.",
+        "Turlarımızı ve aktivitelerimizi birbirine bağlayan yaklaşım bu. Gezi programında nereleri göreceğinizi ve günün nasıl planlandığını inceleyebilir, birlikte seyahat ettiğiniz kişilere uygun rotayı seçebilirsiniz.",
+      ],
+      feeling: [
+        "İstanbul’da kalabalık bir sokağın geniş bir meydana açıldığı an olabilir. Kapadokya’da ise vadiye düşen ışığın değişmesi. Bir sonraki durağa yetişmeyi düşünürken bu anları kaçırmak kolay.",
+        "Durakların kendisi kadar aralarında geçen zamanı da önemsiyoruz. Kısa bir yürüyüş, su kenarında bir mola ya da kendi temponuzda keşfe ayırdığınız zaman, günün en çok hatırladığınız kısmı olabilir.",
+      ],
+      experts: [
+        "Touchstone Travel & Tourism ailesi olarak 15 yıllık deneyimimizle Türkiye’de tüm turizm hizmetlerini sunuyoruz. Yıllar önce kurulan ve her geçen gün büyüyen seyahat acentamızda yedi kişilik bir ekiple hizmet veriyoruz.",
+        "Yaptığımız işin sayısından çok başarısına ve kalitesine odaklanarak bir marka hâline geldik. Touchstone adına yakışır biçimde yolumuza devam ediyor ve farklı alanlarda hizmet veriyoruz.",
+        "MICE, DMC, FTI, Incoming, balayı, otel konaklaması, aktiviteler ve transferler.",
+      ],
+    },
+    experts: {
+      eyebrow: "Samimiyet, Kalite, Deneyim…",
+      title: "Biz turizm uzmanıyız!",
+      alt: "Antalya Kaleiçi Limanı’ndaki tekneler",
+    },
+    "planningTitle": "Size uygun rotayı bulun",
+    planningDescription: "Görmek istediğiniz bir yerden başlayın. Rotaların duraklarını keşfedin, ardından birlikte seyahat edeceğiniz kişilere uygun tarihleri ve gezi temposunu belirleyin.",
+    "destination": {
+      "title": "Bir bölge seçin",
+      "description": "Görmeyi istediğiniz bir yerden başlayın veya aklınızdaki geziye uygun bölgeyi bulmak için seçenekleri karşılaştırın."
+    },
+    "itinerary": {
+      "title": "Programı inceleyin",
+      "description": "Duraklara göz atın. Kısa bir aktivitenin mi, daha uzun bir turun mu size uygun olduğuna karar verin."
+    },
+    "preferences": {
+      "title": "Tercihlerinizi belirleyin",
+      "description": "Tarih ve kişi sayısını aramaya ekleyin. Müsaitlik ayrıca teyit edilir."
+    }
+  },
+  destinationPages: {
+    showcaseIntro: "Bölgedeki turları ve aktiviteleri inceleyin. Her turun detayında durakları ve günün nasıl ilerlediğini görebilirsiniz.",
+    seasons: {
+      title: "Ne zaman, nereye?",
+      options: [
+        {
+          label: "İlkbahar",
+          title: "Kapadokya’nın vadilerinde yürüyün",
+          description: "Bir sabahı Göreme çevresindeki patikalara ayırın ve Güvercinlik Vadisi’ne bakan seyir noktalarında mola verin."
+        },
+        {
+          label: "Yaz",
+          title: "Fethiye kıyılarına zaman ayırın",
+          description: "Ölüdeniz’de deniz kenarında bir öğleden sonra geçirin, ardından Kayaköy’ün taş sokaklarında yürüyün."
+        },
+        {
+          label: "Sonbahar",
+          title: "İzmir’i çarşıdan kıyıya keşfedin",
+          description: "Kemeraltı’ndan başlayın, Konak civarında bir kahve molası verin ve günü Kordon’da yürüyerek tamamlayın."
+        },
+        {
+          label: "Kış",
+          title: "İstanbul’u daha sakin bir tempoda gezin",
+          description: "Sultanahmet’e ve kapalı çarşılara zaman ayırın, ardından Boğaz’da bir vapur yolculuğuna çıkın."
+        }
+      ]
+    },
+    routeIdeas: {
+      title: "Bir seyahat, iki farklı durak",
+      intro: "Şehir sokaklarından vadilere, tarihî limanlardan sakin koylara uzanan iki rota fikri.",
+      routes: [
+        {
+          title: "Boğaz’dan vadilere",
+          description: "İstanbul’da vapura binin ve tarihî yarımadaya zaman ayırın. Ardından vadi yürüyüşleri, kayalara oyulmuş yerleşimler ve daha sakin sabahlar için Kapadokya’ya geçin."
+        },
+        {
+          title: "Akdeniz kıyısı boyunca",
+          description: "Antalya’da Kaleiçi’nin sokaklarını keşfedin, ardından batıya, Fethiye’ye doğru ilerleyin. Ölüdeniz’e, Kayaköy’ün taş sokaklarına ve kıyıda bir öğleden sonraya zaman ayırın."
+        }
+      ],
+      planTitle: "Rotanızı birlikte planlayalım",
+      planDescription: "Görmek istediğiniz bir yerden başlayın. Tarihlerinize ve birlikte yolculuk edeceğiniz kişilere uygun turları keşfedin."
+    },
+    intro: "Kapadokya’nın vadilerinden Kıbrıs kıyılarına, Türkiye ve Akdeniz’de rotalarımıza yön veren bölgeleri keşfedin.",
+    browse: "Destinasyonları keşfet",
+    prompt: "Nereye gitmek istersiniz?",
+    all: "Tüm destinasyonlar",
+    highlights: "Keşfedilecek yerler",
+    experiences: "Turlar ve aktiviteler",
+  },
   navbar: { destinations: "Destinasyonlar", experiences: "Deneyimler", about: "Hakkımızda", close: "Menüyü kapat" },
   home: "Ana Sayfa", tours: "Turlar", language: "Dil", menu: "Menü", navigation: "Ana menü",
   title: "Türkiye’yi Keşfedin",
@@ -36,18 +134,23 @@ export const tr = {
   },
   reviews: { previous: "Önceki yorum", next: "Sonraki yorum", title: "Misafirlerimiz Ne Diyor?", couples: "Çift olarak seyahat", friends: "Arkadaşlarla seyahat" },
   whyUs: {
-    title: "Neden Biz?",
+    title: "Neden Touchstone Travel?",
+    description: "Türkiye’yi, rotanızı şekillendirmenize ve seyahat ayrıntılarını planlamanıza yardımcı olan yerel bir ekiple keşfedin.",
+    team: {
+      title: "Türkiye’de 15 yıllık deneyim",
+      description: "Yedi kişilik ekibimiz, turizmdeki 15 yıllık deneyimiyle Türkiye’nin farklı bölgelerinde seyahatler planlıyor.",
+    },
     routes: {
-      title: "Özenle seçilen rotalar",
-      description: "Tarihi sokakları, vadi patikalarını ve kıyı duraklarını keşfedin.",
+      title: "İlgi alanlarınıza göre rotalar",
+      description: "Kapadokya’nın vadilerini, İstanbul’un tarihî sokaklarını veya Akdeniz kıyılarını kendi temponuzda keşfedin.",
     },
     planning: {
-      title: "Kolay planlama",
-      description: "Turları bölgeye göre karşılaştırın, tercih ettiğiniz tarihleri ve kişi sayısını seçin.",
+      title: "Günübirlik turdan kapsamlı seyahate",
+      description: "Aktiviteleri, transferleri ve konaklamayı birlikte planlayın. Balayı seyahatleri, grup gezileri ve kurumsal etkinlikler de düzenliyoruz.",
     },
     itinerary: {
-      title: "Açık gezi programı",
-      description: "Turunuzu seçmeden önce rotanın duraklarını ve öne çıkan yerlerini inceleyin.",
+      title: "Yola çıkmadan programınızı bilin",
+      description: "Turunuzu seçmeden önce rotanın duraklarını ve öne çıkan yerlerini inceleyin. Saatler, ulaşım veya grubunuza uygun seçenekler için ekibimize danışın.",
     },
   },
   tripShowcase: {
@@ -60,7 +163,6 @@ export const tr = {
   featuredDestinations: {
     photoCredits: "Fotoğraf kaynakları",
     title: "Destinasyonlarımızı keşfedin",
-    allTours: "Tüm turları gör",
   },
   search: {
     destination: "Bölge", allDestinations: "Tüm bölgeler",

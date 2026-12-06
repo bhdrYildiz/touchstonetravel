@@ -8,7 +8,7 @@ import { Blog } from "@/components/Home/Blog";
 import { CallToAction } from "@/components/Home/CallToAction";
 import { posts } from "@/data/blog";
 import { Reviews } from "@/components/Home/Reviews";
-import { WhyUs } from "@/components/Home/WhyUs";
+import { WhyUs } from "@/components/WhyUs";
 import { destinations, homeTours, tourPath, type Tour } from "@/data/tours";
 import { isLocale, messages } from "@/i18n/locales";
 
@@ -46,7 +46,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Destinations lang={lang} />
         <TripShowcase
           copy={copy.tripShowcase}
-          trips={itineraries.map(toCard)}
+          trips={itineraries.map((tour) => {
+            const { href, title, summary, destination, image } = toCard(tour);
+            return { href, title, summary, destination, image };
+          })}
         />
         <WhyUs lang={lang} />
         <Experiences

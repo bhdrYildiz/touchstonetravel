@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCarouselEdges } from "./useCarouselEdges";
 
 type TripShowcaseProps = {
   copy: {
@@ -15,6 +15,7 @@ type TripShowcaseProps = {
   trips: {
     href: string;
     title: string;
+    summary?: string;
     destination: string;
     image: string;
   }[];
@@ -24,29 +25,7 @@ const arrowButton =
   "inline-flex size-11 cursor-pointer items-center justify-center border border-off-white/45 text-xl text-off-white hover:bg-off-white hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-off-white disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-off-white";
 
 export function TripShowcase({ copy, trips }: TripShowcaseProps) {
-  const trackRef = useRef<HTMLUListElement>(null);
-  const [edges, setEdges] = useState({ start: true, end: false });
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    function updateEdges() {
-      if (!track) return;
-      setEdges({
-        start: track.scrollLeft <= 2,
-        end: track.scrollLeft + track.clientWidth >= track.scrollWidth - 2,
-      });
-    }
-
-    const resize = new ResizeObserver(updateEdges);
-    resize.observe(track);
-    track.addEventListener("scroll", updateEdges, { passive: true });
-    return () => {
-      resize.disconnect();
-      track.removeEventListener("scroll", updateEdges);
-    };
-  }, []);
+  const { trackRef, edges } = useCarouselEdges(trips.length);
 
   function move(direction: -1 | 1) {
     const track = trackRef.current;
@@ -103,6 +82,7 @@ export function TripShowcase({ copy, trips }: TripShowcaseProps) {
                 <div className="flex flex-1 flex-col items-start px-4 py-5 sm:px-5">
                   <p className="text-xs font-semibold tracking-widest text-sand uppercase">{trip.destination}</p>
                   <h3 className="mt-2 mb-5 text-xl leading-snug font-semibold text-off-white sm:text-2xl">{trip.title}</h3>
+                  {trip.summary && <p className="mb-5 leading-relaxed text-sand">{trip.summary}</p>}
                   <span className="mt-auto inline-flex min-h-11 items-center gap-3 border border-off-white/65 px-3 text-sm font-semibold group-hover:bg-off-white group-hover:text-navy">
                     {copy.view} <span aria-hidden="true">→</span>
                   </span>

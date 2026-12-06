@@ -28,12 +28,12 @@ export function SiteLayout({ lang, languagePath, overlayHeader = false, children
           close: copy.navbar.close,
           plan: copy.planTrip,
           destinations: copy.navbar.destinations,
-          allTours: copy.featuredDestinations.allTours,
+          allDestinations: copy.destinationPages.all,
         }}
         primaryLinks={[
-          { href: `${home}#featured-destinations`, label: copy.navbar.destinations },
+          { href: `${home}/destinations`, label: copy.navbar.destinations },
           { href: `${home}#experience-catalog`, label: copy.navbar.experiences },
-          { href: `${home}#why-us`, label: copy.navbar.about },
+          { href: `${home}/about`, label: copy.navbar.about },
         ]}
         quickLinks={[
           { href: `${home}/tours`, label: copy.tours },
@@ -46,7 +46,7 @@ export function SiteLayout({ lang, languagePath, overlayHeader = false, children
           href: languagePath(locale),
         }))}
         destinationCards={Object.entries(destinations).map(([key, destination]) => ({
-          href: `${home}/tours?destination=${key}`,
+          href: `${home}/destinations/${key}`,
           label: destination[lang],
           image: destination.image,
         }))}

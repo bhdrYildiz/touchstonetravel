@@ -44,3 +44,141 @@
       hover:bg-navy hover:text-off-white;
   }
 }
+
+/* Story reveals and stacked cards */
+@media (prefers-reduced-motion: no-preference) {
+  .story-reveal-photo img,
+  .story-reveal-copy {
+    transition: opacity 1100ms ease-out, transform 1250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .story-reveal-copy {
+    transition-delay: 160ms;
+  }
+
+  [data-story-pending] .story-reveal-photo img,
+  [data-story-pending] .story-reveal-copy {
+    opacity: 0;
+    transition: none;
+  }
+
+  [data-story-pending] .story-reveal-photo img {
+    transform: scale(1.035);
+  }
+
+  [data-story-pending] .story-reveal-copy {
+    transform: translateY(20px);
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 620px) {
+  .scroll-stack-title {
+    position: sticky;
+    top: 0;
+  }
+
+  .scroll-stack {
+    --card-top: 13.5rem;
+  }
+
+  .scroll-stack::after {
+    display: block;
+    height: 28svh;
+    content: "";
+  }
+
+  .scroll-stack-card {
+    position: sticky;
+    top: var(--card-top);
+  }
+
+  .scroll-stack-card + .scroll-stack-card {
+    margin-block-start: 24svh;
+  }
+
+  .scroll-stack-card:nth-child(2) {
+    top: calc(var(--card-top) + 0.5rem);
+  }
+
+  .scroll-stack-card:nth-child(3) {
+    top: calc(var(--card-top) + 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 620px) and (min-width: 64rem) {
+  .scroll-stack-title {
+    top: 5rem;
+  }
+
+  .scroll-stack {
+    --card-top: 5rem;
+  }
+}
+
+/* Scroll-driven reveals */
+@keyframes scroll-reveal-rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(var(--reveal-offset));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-reveal-media,
+    .scroll-reveal-copy {
+      animation: scroll-reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .scroll-reveal-media {
+      --reveal-offset: 2.5rem;
+    }
+
+    .scroll-reveal-copy {
+      --reveal-offset: 1rem;
+      animation-range: entry 0% cover 23%;
+    }
+  }
+}
+
+
+@keyframes scroll-zoom-out {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes scroll-line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-reveal-photo {
+      animation: scroll-zoom-out ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .scroll-reveal-line {
+      animation: scroll-line-grow ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
