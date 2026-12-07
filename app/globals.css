@@ -182,3 +182,69 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-fade-in {
+    animation: photo-fade-in 700ms ease-out both;
+  }
+}
+
+@keyframes photo-fade-in {
+  from {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animated-details {
+    interpolate-size: allow-keywords;
+  }
+
+  .animated-details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 350ms ease,
+      content-visibility 500ms allow-discrete;
+  }
+
+  .animated-details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+.section-nav-link {
+  position: relative;
+}
+
+.section-nav-link::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0.45rem;
+  block-size: 2px;
+  background: var(--color-apricot);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.section-nav-link:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.smooth-section-scroll) {
+    scroll-behavior: smooth;
+  }
+
+  .section-nav-link::after {
+    transition: transform 300ms ease-out;
+  }
+}

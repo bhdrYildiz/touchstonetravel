@@ -16,9 +16,11 @@ export const destinationStories = {
         "Allow time for both the valley floors and the viewpoints. The low paths bring you close to the rock and the traces of life carved into it. From Uçhisar, you can read the shape of the landscape and put the places you have walked into perspective.",
       ],
       highlights: [
+        { title: "Ürgüp", description: "Walk through the old streets and take time to notice how the stone houses follow the shape of the hillside." },
         { title: "Göreme", description: "Begin in the village and spend time looking at the carved spaces and paths around it. Leave room for a stop before choosing a longer walk." },
         { title: "Uçhisar", description: "Head uphill for a broad view across the valleys. It is a good place to return towards the end of the day, when the light changes across the ridges." },
-        { title: "Pigeon Valley", description: "Watch for the old dovecotes cut into the rock. You can take in the valley from a lookout or give yourself more time on the paths." },
+        { title: "Ortahisar", description: "Start at the foot of the rock castle and follow the streets that wind around it." },
+        { title: "Avanos", description: "Walk along the Kızılırmak and stop by a pottery workshop to see how clay is shaped on the wheel." },
       ],
     },
     tr: {
@@ -28,9 +30,11 @@ export const destinationStories = {
         "Gezinizi hem vadilerin içinden geçecek hem de onları yukarıdan görecek şekilde planlayın. Aşağıdaki patikalarda kayalara oyulmuş yaşam izlerini yakından görürsünüz. Uçhisar’a çıktığınızda ise yürüdüğünüz yolların vadilerle nasıl birleştiğini fark edersiniz.",
       ],
       highlights: [
+        { title: "Ürgüp", description: "Eski sokaklarda yürüyün ve taş evlerin yamaç boyunca nasıl sıralandığına dikkat edin." },
         { title: "Göreme", description: "Köyden başlayıp çevresindeki kaya mekânlarına ve patikalara zaman ayırın. Daha uzun bir yürüyüş seçmeden önce merkezde kısa bir mola verebilirsiniz." },
         { title: "Uçhisar", description: "Vadileri bir arada görmek için yukarı çıkın. Kayalık sırtlara vuran ışığın değiştiği gün sonu, manzaraya yeniden bakmak için güzel bir zaman." },
-        { title: "Güvercinlik Vadisi", description: "Kayalara oyulmuş eski güvercinlikleri gözden kaçırmayın. Vadiyi seyir noktasından izleyebilir ya da patikalara daha fazla zaman ayırabilirsiniz." },
+        { title: "Ortahisar", description: "Kaya kalesinin eteğinden başlayıp çevresinde kıvrılan sokaklarda yürüyün." },
+        { title: "Avanos", description: "Kızılırmak kıyısında yürüyün. Bir çömlek atölyesine uğrayıp kilin çarkta nasıl şekillendiğini izleyin." },
       ],
     },
   },

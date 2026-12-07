@@ -48,6 +48,36 @@ export const en = {
     }
   },
   destinationPages: {
+    faq: {
+      title: "Frequently asked questions",
+      questions: [
+        {
+          question: "How much time should I set aside for this destination?",
+          answer: "Start with the places you most want to see. If they’re close together, plan them as a single outing. If your list includes several areas, split it across days so you have time for travel and breaks.",
+        },
+        {
+          question: "How do I choose between a tour and an activity?",
+          answer: "Choose an activity if you want to focus on one experience. If you’d like to see several stops in one outing, check the tour itinerary to see what it covers and how the day is arranged.",
+        },
+        {
+          question: "Can I combine this stop with another destination?",
+          answer: "Use the destination links at the end of this page to explore other stops. Before deciding what to pair, check the travel time between them and allow enough time to enjoy each place.",
+        },
+        {
+          question: "Does entering my dates confirm availability?",
+          answer: "The dates and group size you enter are used as search preferences. Availability for your chosen tour and dates is confirmed separately.",
+        },
+      ],
+    },
+    detail: {
+      exploreRegion: "Explore the region",
+      overview: "Overview",
+      navigation: "On this page",
+      planTitle: "Plan your visit",
+      planIntro: "Explore the tours and activities available in this destination and find a route that suits your trip.",
+      browseTours: "Browse local tours",
+      more: "Explore more destinations",
+    },
     showcaseIntro: "Browse our routes and activities in this destination. Open any trip to see the stops and get a sense of how the day is organised.",
     seasons: {
       title: "Where to go by season",

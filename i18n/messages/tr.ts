@@ -48,6 +48,36 @@ export const tr = {
     }
   },
   destinationPages: {
+    faq: {
+      title: "Sık sorulan sorular",
+      questions: [
+        {
+          question: "Bu bölgeye ne kadar zaman ayırmalıyım?",
+          answer: "Önce en çok görmek istediğiniz yerleri seçin. Birbirine yakın durakları aynı güne sığdırabilirsiniz. Listenizde farklı bölgeler varsa yolculuk ve molalara da vakit kalması için programı birkaç güne yayın.",
+        },
+        {
+          question: "Tur ile aktivite arasında nasıl seçim yapabilirim?",
+          answer: "Tek bir deneyime odaklanmak istiyorsanız aktivite seçeneklerine göz atın. Aynı gün birkaç durağı görmek istiyorsanız tur programını inceleyip nerelere gideceğinizi ve günün nasıl akacağını kontrol edin.",
+        },
+        {
+          question: "Bu bölgeyi başka bir destinasyonla aynı geziye ekleyebilir miyim?",
+          answer: "Sayfanın sonundaki destinasyon bağlantılarından diğer durakları inceleyebilirsiniz. Rotanızı belirlerken duraklar arasındaki yolculuk süresine bakıp her bölgeye yeterince zaman ayırın.",
+        },
+        {
+          question: "Tarih seçtiğimde turun müsaitliği kesinleşir mi?",
+          answer: "Girdiğiniz tarih ve kişi sayısı arama tercihi olarak kullanılır. Seçtiğiniz turun o tarihlerdeki müsaitliği ayrıca teyit edilir.",
+        },
+      ],
+    },
+    detail: {
+      exploreRegion: "Bölgeyi keşfet",
+      overview: "Genel bakış",
+      navigation: "Bu sayfada",
+      planTitle: "Gezinizi planlayın",
+      planIntro: "Bölgedeki tur ve aktivitelere göz atın, gezinize uygun rotayı bulun.",
+      browseTours: "Bölgedeki turları inceleyin",
+      more: "Diğer destinasyonları keşfedin",
+    },
     showcaseIntro: "Bölgedeki turları ve aktiviteleri inceleyin. Her turun detayında durakları ve günün nasıl ilerlediğini görebilirsiniz.",
     seasons: {
       title: "Ne zaman, nereye?",
