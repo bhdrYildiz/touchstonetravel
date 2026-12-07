@@ -32,11 +32,10 @@ export function SiteLayout({ lang, languagePath, overlayHeader = false, children
         }}
         primaryLinks={[
           { href: `${home}/destinations`, label: copy.navbar.destinations },
-          { href: `${home}#experience-catalog`, label: copy.navbar.experiences },
+          { href: `${home}/tours`, label: copy.navbar.experiences },
           { href: `${home}/about`, label: copy.navbar.about },
         ]}
         quickLinks={[
-          { href: `${home}/tours`, label: copy.tours },
           { href: `${home}#blog`, label: copy.blog.title },
           { href: `${home}#guest-reviews`, label: copy.footer.reviews },
         ]}

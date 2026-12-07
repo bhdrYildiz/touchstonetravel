@@ -1,7 +1,8 @@
 import type { Locale } from "@/i18n/locales";
-import type { destinations } from "./tours";
+import { type destinations, tours, type Tour } from "./tours";
 
 type DestinationStory = {
+  bannerIntro: string;
   headline: string;
   paragraphs: string[];
   highlights: { title: string; description: string }[];
@@ -10,6 +11,7 @@ type DestinationStory = {
 export const destinationStories = {
   cappadocia: {
     en: {
+      bannerIntro: "In Cappadocia, village streets give way to trails between rock spires and vineyards. In Göreme, you can follow those paths to see rooms carved into the rock. From Uçhisar, you can look back across the valleys you’ve walked through. Leave time for a second look as the late-afternoon light moves across the ridges.",
       headline: "Where the valleys open to the sky",
       paragraphs: [
         "Göreme is a good place to begin because the landscape is already part of the village. Follow a path out of town and houses give way to ridges, vineyards and chimneys carved by wind and water. By late afternoon, the changing light can make a familiar stretch of valley look entirely different.",
@@ -24,6 +26,7 @@ export const destinationStories = {
       ],
     },
     tr: {
+      bannerIntro: "Kapadokya’da köy sokakları, peri bacalarının ve bağların arasından geçen patikalara açılır. Göreme’de bu patikaları takip edip kayaya oyulmuş odaları yakından görebilirsiniz. Uçhisar’a çıktığınızda yürüdüğünüz vadilere bu kez yukarıdan bakın. Öğleden sonra ışık kayalık sırtlarda yer değiştirirken manzarayı yeniden görmek için zaman ayırın.",
       headline: "Vadi yollarından açık gökyüzüne",
       paragraphs: [
         "Göreme’de köyün bittiği yerle vadinin başladığı yeri ayırmak zor. Yerleşimden çıkan patikalar sizi bağların, kayalık sırtların ve rüzgârla suyun biçimlendirdiği peri bacalarının arasına götürür. Öğleden sonra ışık değiştikçe sabah gördüğünüz bir vadi bambaşka görünebilir.",
@@ -40,6 +43,7 @@ export const destinationStories = {
   },
   istanbul: {
     en: {
+      bannerIntro: "Start in Sultanahmet, where a short walk takes you from broad squares to quiet courtyards. The streets towards Eminönü bring you closer to the waterfront. Board a ferry and watch the skyline change as you cross the water. Leave time for tea and a neighbourhood walk on the other side.",
       headline: "A city best explored on foot and by ferry",
       paragraphs: [
         "Set aside a morning for the historic peninsula. The courtyards around Sultanahmet, the paths through Gülhane and the busy lanes towards Eminönü show how much the city changes within a short walk. Leave time for a market stall or a tea stop along the way.",
@@ -52,6 +56,7 @@ export const destinationStories = {
       ],
     },
     tr: {
+      bannerIntro: "Sultanahmet’te geniş meydanlardan sakin avlulara uzanan kısa bir yürüyüşle başlayın. Eminönü’ne doğru ilerledikçe sokaklar sizi su kıyısına götürür. Vapura binip karşıya geçerken şehrin siluetinin nasıl değiştiğini izleyin. Diğer yakada bir çay molasına ve mahalle yürüyüşüne zaman ayırın.",
       headline: "Yürüyerek ve vapurla keşfedilen şehir",
       paragraphs: [
         "Tarihî yarımadaya bir sabah ayırın. Sultanahmet’in avluları, Gülhane’nin yolları ve Eminönü’ne inen hareketli sokaklar, şehrin kısa bir yürüyüşte ne kadar değiştiğini gösterir. Arada bir tezgâhın başında durmak ya da çay içmek için de vakit bırakın.",
@@ -66,6 +71,7 @@ export const destinationStories = {
   },
   cyprus: {
     en: {
+      bannerIntro: "Start at the harbour and watch the boats from the quay. A few streets inland, slow down and explore the town on foot. Set aside a separate afternoon for the coast if you’d like time by the water. Leave room in the day for a long lunch or another walk.",
       headline: "Harbour walks and coastal afternoons",
       paragraphs: [
         "Begin in Kyrenia where the harbour curves around a row of stone buildings. Walking the waterline gives you a sense of the town’s scale before you head to the castle. Keep time for a meal by the harbour or a second stroll when the waterfront is quieter.",
@@ -78,6 +84,7 @@ export const destinationStories = {
       ],
     },
     tr: {
+      bannerIntro: "Limandan başlayıp rıhtımdan tekneleri izleyin. Ardından içeriye doğru birkaç sokak yürüyüp şehri yaya olarak keşfedin. Deniz kenarında vakit geçirmek isterseniz kıyıya ayrı bir öğleden sonra ayırın. Uzun bir öğle yemeği ya da ikinci bir yürüyüş için programınızı biraz açık bırakın.",
       headline: "Liman yürüyüşleri ve kıyıda molalar",
       paragraphs: [
         "Girne’de tarihî liman, taş yapıların önünden kıvrılarak uzanır. Kaleye geçmeden önce su kenarında yürümek, eski şehrin kıyıyla ilişkisini anlamanın güzel bir yolu. Limanda bir öğle yemeğine ya da kıyı sakinleşince ikinci bir yürüyüşe vakit ayırın.",
@@ -92,6 +99,7 @@ export const destinationStories = {
   },
   fethiye: {
     en: {
+      bannerIntro: "Begin by the water in Fethiye and take your time along the harbour. Give Ölüdeniz a few hours for the shoreline and the view across the bay. For a change of pace, walk among the stone houses of Kayaköy. Spread those stops across the trip if you want time for both swimming and walking.",
       headline: "Between the hills and the turquoise coast",
       paragraphs: [
         "Build a Fethiye visit around the contrast between the water and the hills. Ölüdeniz gives you a place to slow down by the lagoon, while paths higher up put the shape of the coastline into view. The two perspectives make sense together, even on a short trip.",
@@ -104,6 +112,7 @@ export const destinationStories = {
       ],
     },
     tr: {
+      bannerIntro: "Fethiye’de geziye limandan başlayıp kıyıda acele etmeden yürüyün. Ölüdeniz’e deniz kenarında vakit geçirmek ve koyu seyretmek için birkaç saat ayırın. Temponuzu değiştirmek istediğinizde Kayaköy’ün taş evleri arasında dolaşın. Hem denize girmek hem de yürümek istiyorsanız bu durakları birkaç güne yayabilirsiniz.",
       headline: "Dağlarla turkuaz kıyı arasında",
       paragraphs: [
         "Fethiye’yi keşfetmek için deniz kenarıyla yamaçlara ayrı ayrı zaman ayırın. Ölüdeniz’de lagünün kıyısında gün yavaşlar. Yukarıdaki patikalardan baktığınızda ise suyun ve kıyının biçimini daha iyi görürsünüz. Kısa bir gezide bile iki manzarayı bir araya getirebilirsiniz.",
@@ -118,6 +127,7 @@ export const destinationStories = {
   },
   antalya: {
     en: {
+      bannerIntro: "Follow the lanes of Kaleiçi down towards the old harbour. Pause along the way for a view of the water from above. Set aside time for the beach after you’ve explored the old town. If you’re heading beyond the city, give that outing a day of its own.",
       headline: "Old town lanes and Mediterranean views",
       paragraphs: [
         "Begin above Antalya’s old harbour and walk down through Kaleiçi. A short distance takes you from narrow shaded lanes to open views of the sea. The old town is worth exploring slowly, with a pause in a courtyard or a detour when a side street catches your eye.",
@@ -130,6 +140,7 @@ export const destinationStories = {
       ],
     },
     tr: {
+      bannerIntro: "Kaleiçi’nin sokaklarını izleyerek eski limana doğru inin. Yol boyunca denizi yukarıdan görebileceğiniz bir noktada durun. Eski şehri gezdikten sonra sahilde vakit geçirin. Şehrin dışına da çıkacaksanız bu geziye ayrı bir gün ayırın.",
       headline: "Kaleiçi sokakları ve Akdeniz manzaraları",
       paragraphs: [
         "Antalya’da tarihî limanın yukarısından başlayıp Kaleiçi sokaklarından aşağı inin. Kısa bir yürüyüşte gölgeli geçitlerden açık deniz manzarasına ulaşırsınız. Bir avluda durup soluklanmak veya dikkatinizi çeken bir ara sokağa sapmak için acele etmeyin.",
@@ -144,6 +155,7 @@ export const destinationStories = {
   },
   pamukkale: {
     en: {
+      bannerIntro: "Give yourself time to take in Pamukkale’s white terraces and see how the pools catch the light. Then walk through the ancient city of Hierapolis for a different view of the same hillside. Leave time for the theatre and a pause between stops. A slower visit gives you space to enjoy both the landscape and the ruins.",
       headline: "White terraces and an ancient city",
       paragraphs: [
         "The travertines are the first view many visitors come for. Give yourself time to see their shape from more than one angle. The white ridges and small pools are easiest to appreciate when the visit has room for a slower walk.",
@@ -156,6 +168,7 @@ export const destinationStories = {
       ],
     },
     tr: {
+      bannerIntro: "Pamukkale’nin beyaz travertenlerini ve ışığın havuzlara nasıl yansıdığını görmek için zaman ayırın. Ardından Hierapolis’te yürüyerek aynı yamaca antik kentten bakın. Tiyatroya ve duraklar arasında kısa molalara vakit bırakın. Geziyi aceleye getirmediğinizde hem manzaraya hem kalıntılara daha yakından bakabilirsiniz.",
       headline: "Beyaz travertenler ve antik bir kent",
       paragraphs: [
         "Çoğu gezgin Pamukkale’ye ilk olarak travertenleri görmek için gelir. Beyaz sırtların ve küçük havuzların biçimini farklı açılardan görmek için zaman ayırın. Acele etmeden yürüdüğünüzde terasların birbirine nasıl bağlandığı daha iyi görünür.",
@@ -170,6 +183,7 @@ export const destinationStories = {
   },
   izmir: {
     en: {
+      bannerIntro: "Start at Konak, where the city opens onto the bay. In Kemeraltı, follow the smaller lanes when a shop or courtyard catches your eye. Later, head to the Kordon for a walk with more room to breathe. Pick a spot by the water to watch the ferries cross.",
       headline: "Market lanes and life along the bay",
       paragraphs: [
         "Start in Konak, where the city opens towards the bay, then head into Kemeraltı. The market lanes bring the pace closer, with shops, small passages and chances to stop for something to eat. Let the route take shape as you walk and leave time for a detour.",
@@ -182,6 +196,7 @@ export const destinationStories = {
       ],
     },
     tr: {
+      bannerIntro: "Şehrin körfeze açıldığı Konak’tan başlayın. Kemeraltı’nda ilginizi çeken bir dükkân ya da avlu gördüğünüzde ara sokaklara sapın. Günün ilerleyen saatlerinde daha açık bir yürüyüş için Kordon’a çıkın. Kıyıda bir yer seçip körfezden geçen vapurları izleyin.",
       headline: "Çarşı sokakları ve körfez kıyısı",
       paragraphs: [
         "İzmir’e Konak’tan, şehrin körfeze açıldığı yerden başlayın. Sonra Kemeraltı’na girip dükkânların, küçük geçitlerin ve yemek molası verebileceğiniz durakların arasından yürüyün. Rotanın biraz da yürürken şekillenmesine izin verin.",
@@ -195,3 +210,23 @@ export const destinationStories = {
     },
   },
 } satisfies Record<keyof typeof destinations, Record<Locale, DestinationStory>>;
+
+export const destinationPhotos: Record<keyof typeof destinations, { folder: string; banner: number; highlights: number }> = {
+  cappadocia: { folder: "kapadokya", banner: 3, highlights: 5 },
+  istanbul: { folder: "istanbul", banner: 3, highlights: 5 },
+  cyprus: { folder: "kibris", banner: 6, highlights: 2 },
+  fethiye: { folder: "fethiye", banner: 5, highlights: 6 },
+  antalya: { folder: "antalya", banner: 2, highlights: 1 },
+  pamukkale: { folder: "denizli", banner: 2, highlights: 3 },
+  izmir: { folder: "izmir", banner: 1, highlights: 3 },
+};
+
+export function destinationPhotoPath(destination: keyof typeof destinations, number: number) {
+  const { folder } = destinationPhotos[destination];
+  return `/images/${folder}/${folder}${number}.jpg`;
+}
+
+export function tourPhoto(tour: Tour) {
+  const index = tours.filter(({ destination }) => destination === tour.destination).findIndex(({ id }) => id === tour.id);
+  return destinationPhotoPath(tour.destination, Math.max(index, 0) % 6 + 1);
+}

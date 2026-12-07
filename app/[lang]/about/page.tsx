@@ -28,7 +28,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   const about = copy.about;
   const chapters = [
     { image: "/images/balon2.jpg", ...about.personal, paragraphs: about.storyParagraphs.personal },
-    { image: "/images/kibris.jpg", ...about.team, paragraphs: about.storyParagraphs.team },
+    { image: "/images/kibris/kibris.jpg", ...about.team, paragraphs: about.storyParagraphs.team },
     { image: "/images/yarimada.jpg", ...about.feeling, paragraphs: about.storyParagraphs.feeling },
     { image: "/images/tur40.jpg", ...about.feeling, paragraphs: about.storyParagraphs.feeling },
 
