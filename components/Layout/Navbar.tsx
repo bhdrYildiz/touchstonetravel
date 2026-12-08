@@ -132,7 +132,7 @@ export function Navbar({
               ))}
             </div>
           </div>
-          <Link href={`${home}#tour-search`} onClick={close} className="btn btn-primary hidden whitespace-nowrap sm:inline-flex">
+          <Link href={`${home}/plan-your-trip`} onClick={close} className="btn btn-primary hidden whitespace-nowrap sm:inline-flex">
             {copy.plan}
           </Link>
         </div>
@@ -155,7 +155,7 @@ export function Navbar({
                 </li>
               ))}
             </ul>
-            <Link href={`${home}#tour-search`} onClick={close} className="btn btn-primary mt-4 w-full sm:hidden">
+            <Link href={`${home}/plan-your-trip`} onClick={close} className="btn btn-primary mt-4 w-full sm:hidden">
               {copy.plan}
             </Link>
           </nav>

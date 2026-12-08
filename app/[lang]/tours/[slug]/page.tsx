@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { FiArrowDown, FiArrowLeft, FiArrowUpRight, FiChevronDown, FiCompass, FiMail, FiMap, FiMapPin, FiMessageCircle, FiNavigation, FiSun } from "react-icons/fi";
 import { SiteLayout } from "@/components/Layout/SiteLayout";
 import { TourGallery } from "@/components/TourGallery";
+import { tripContactLinks } from "@/data/contact";
 import { destinationPhotoPath, tourPhoto } from "@/data/destinations";
 import { destinations, tourPath, tours } from "@/data/tours";
 import { isLocale, messages } from "@/i18n/locales";
@@ -44,8 +45,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
   const kindLabel = tour.kind === "tour" ? catalog.tour : catalog.activity;
   const regionTours = `/${lang}/tours?destination=${tour.destination}#tour-catalog`;
   const message = `${translation.title}\n${copy.search.start}: \n${copy.search.guests}: `;
-  const whatsappHref = `https://wa.me/905431435550?text=${encodeURIComponent(message)}`;
-  const emailHref = `mailto:info@touchstoneturkey.com?subject=${encodeURIComponent(translation.title)}&body=${encodeURIComponent(message)}`;
+  const { whatsappHref, emailHref } = tripContactLinks(translation.title, message);
 
   return (
     <SiteLayout lang={lang} languagePath={(locale) => tourPath(tour, locale)}>

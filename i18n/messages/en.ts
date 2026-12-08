@@ -47,6 +47,38 @@ export const en = {
       "description": "Add your preferred dates and group size to guide your search. Availability is confirmed separately."
     }
   },
+  tripPlanner: {
+    title: "Plan your trip",
+    intro: "Choose where you’d like to go, how long to stay and what to do along the way. Send Touchstone your plan when you’re ready.",
+    steps: ["Destinations", "Stays and experiences", "Travel details", "Review your plan"],
+    descriptions: [
+      "Choose one or more destinations in the order you’d like to visit them. You can change the order in your itinerary.",
+      "Set the number of nights for each stop and add any tours or activities you’d like to include.",
+      "Add your preferred arrival date and group size. Leave the date blank if your plans are flexible.",
+      "Review your route before sharing it with Touchstone.",
+    ],
+    progress: "Planning steps",
+    selected: "Selected",
+    nightsLabel: "Nights at this stop",
+    nights: "Nights",
+    tours: "Tours and activities",
+    noTours: "No experiences selected",
+    date: "Preferred arrival date",
+    flexible: "Flexible dates",
+    guests: "Travellers",
+    summary: "Your itinerary",
+    empty: "Choose a destination to start your itinerary.",
+    totalNights: "Total nights",
+    earlier: "Move earlier",
+    later: "Move later",
+    previous: "Back",
+    next: "Continue",
+    whatsapp: "Share via WhatsApp",
+    email: "Share by email",
+    shareNote: "Sharing opens a message draft. Touchstone will confirm arrangements after you send your enquiry.",
+    enquiry: "Trip enquiry",
+  },
+
   tourCatalog: {
     overview: "About this tour",
     stopCount: "Stops on the route",

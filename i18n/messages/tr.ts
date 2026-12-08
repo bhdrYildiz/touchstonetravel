@@ -47,6 +47,38 @@ export const tr = {
       "description": "Tarih ve kişi sayısını aramaya ekleyin. Müsaitlik ayrıca teyit edilir."
     }
   },
+  tripPlanner: {
+    title: "Gezinizi planlayın",
+    intro: "Gitmek istediğiniz yerleri, kaç gece kalacağınızı ve yol boyunca neler yapacağınızı seçin. Planınız hazır olduğunda Touchstone ile paylaşın.",
+    steps: ["Destinasyonlar", "Konaklama ve deneyimler", "Gezi bilgileri", "Planınızı gözden geçirin"],
+    descriptions: [
+      "Gitmek istediğiniz bir veya birden fazla destinasyonu ziyaret sırasına göre seçin. Sıralamayı gezi planınızdan değiştirebilirsiniz.",
+      "Her durakta kaç gece kalacağınızı belirleyin ve istediğiniz turları veya aktiviteleri ekleyin.",
+      "Tercih ettiğiniz varış tarihini ve kişi sayısını seçin. Tarihiniz esnekse tarih alanını boş bırakabilirsiniz.",
+      "Touchstone ile paylaşmadan önce rotanızı gözden geçirin.",
+    ],
+    progress: "Planlama adımları",
+    selected: "Seçildi",
+    nightsLabel: "Bu duraktaki gece sayısı",
+    nights: "Gece",
+    tours: "Turlar ve aktiviteler",
+    noTours: "Deneyim seçilmedi",
+    date: "Tercih edilen varış tarihi",
+    flexible: "Esnek tarih",
+    guests: "Kişi sayısı",
+    summary: "Gezi planınız",
+    empty: "Planınıza başlamak için bir destinasyon seçin.",
+    totalNights: "Toplam gece",
+    earlier: "Bir sıra öne al",
+    later: "Bir sıra arkaya al",
+    previous: "Geri",
+    next: "Devam et",
+    whatsapp: "WhatsApp ile paylaş",
+    email: "E-postayla paylaş",
+    shareNote: "Paylaşım bir mesaj taslağı açar. Talebinizi gönderdikten sonra Touchstone gezi ayrıntılarını sizinle teyit eder.",
+    enquiry: "Gezi talebi",
+  },
+
   tourCatalog: {
     overview: "Tur hakkında",
     stopCount: "Durak sayısı",

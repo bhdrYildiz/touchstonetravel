@@ -73,7 +73,7 @@ export function RouteIdeas({ lang }: { lang: Locale }) {
             <div aria-hidden="true" className="scroll-reveal-line mb-5 h-0.5 w-14 origin-left bg-apricot" />
             <h2 id="destination-plan-title" className="max-w-lg text-3xl font-bold tracking-tight text-navy sm:text-5xl">{ideas.planTitle}</h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-ink">{ideas.planDescription}</p>
-            <Link href={`/${lang}#tour-search`} className="btn btn-primary group mt-6 gap-3">
+            <Link href={`/${lang}/plan-your-trip`} className="btn btn-primary group mt-6 gap-3">
               {copy.planTrip}<FiArrowUpRight aria-hidden="true" className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
             </Link>
           </div>

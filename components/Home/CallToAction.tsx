@@ -19,7 +19,7 @@ export function CallToAction({ lang }: { lang: Locale }) {
             {copy.homeCta.description}
           </p>
           <Link
-            href="#tour-search"
+            href={`/${lang}/plan-your-trip`}
             className="btn btn-primary mt-7 gap-3 hover:border-off-white hover:bg-off-white hover:text-navy focus-visible:outline-off-white sm:mt-8"
           >
             {copy.planTrip}

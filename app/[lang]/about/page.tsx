@@ -97,7 +97,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <section aria-labelledby="about-planning" className="bg-white px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 bg-navy px-6 py-8 text-off-white sm:px-10 sm:py-10">
             <h2 id="about-planning" className="text-3xl tracking-tight text-off-white sm:text-4xl">{copy.homeCta.title}</h2>
-            <Link href={`/${lang}#tour-search`} className="btn btn-primary gap-3 hover:border-off-white hover:bg-off-white hover:text-navy focus-visible:outline-off-white">
+            <Link href={`/${lang}/plan-your-trip`} className="btn btn-primary gap-3 hover:border-off-white hover:bg-off-white hover:text-navy focus-visible:outline-off-white">
               {copy.planTrip}<FiArrowUpRight aria-hidden="true" />
             </Link>
           </div>
