@@ -4,7 +4,7 @@ import * as Popover from "@radix-ui/react-popover";
 import * as Select from "@radix-ui/react-select";
 import { useId, useState } from "react";
 import { DayPicker, type DateRange } from "react-day-picker";
-import { enUS, tr } from "react-day-picker/locale";
+import { de, enUS, es, fr, ru, tr } from "react-day-picker/locale";
 import type { Locale } from "@/i18n/locales";
 
 const control =
@@ -137,7 +137,7 @@ export function SearchDates({
               mode="range"
               selected={range}
               onSelect={setRange}
-              locale={lang === "tr" ? tr : enUS}
+              locale={{ en: enUS, tr, es, fr, ru, de }[lang]}
               navLayout="around"
               classNames={{
                 month: "relative",

@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { destinations } from "@/data/tours";
-import { languageNames, messages, supportedLocales, type Locale } from "@/i18n/locales";
+import { languageAbbreviations, languageNames, messages, supportedLocales, type Locale } from "@/i18n/locales";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
+import { PageMotion } from "./PageMotion";
 
 type SiteLayoutProps = {
   lang: Locale;
@@ -41,6 +42,7 @@ export function SiteLayout({ lang, languagePath, overlayHeader = false, children
         ]}
         languages={supportedLocales.map((locale) => ({
           code: locale,
+          abbreviation: languageAbbreviations[locale],
           label: languageNames[locale],
           href: languagePath(locale),
         }))}
@@ -50,7 +52,7 @@ export function SiteLayout({ lang, languagePath, overlayHeader = false, children
           image: destination.image,
         }))}
       />
-      {children}
+      <PageMotion>{children}</PageMotion>
       <Footer lang={lang} />
     </>
   );

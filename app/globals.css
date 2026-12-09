@@ -9,7 +9,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-urbanist);
+  --font-sans: var(--font-site);
   --color-background: var(--color-off-white);
   --color-foreground: var(--color-ink);
 }
@@ -23,6 +23,10 @@
   h2,
   h3 {
     @apply font-bold text-navy;
+  }
+
+  html[lang="ru"] :is(h1, h2, h3) {
+    overflow-wrap: anywhere;
   }
 }
 
@@ -246,5 +250,23 @@
 
   .section-nav-link::after {
     transition: transform 300ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-motion > main {
+    animation: photo-fade-in 700ms ease-out;
+  }
+
+  .page-motion [data-page-reveal] {
+    transition:
+      opacity 900ms ease-out,
+      translate 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .page-motion [data-page-reveal="pending"]:not(:focus-within) {
+    opacity: 0.35;
+    translate: 0 1rem;
+    transition: none;
   }
 }

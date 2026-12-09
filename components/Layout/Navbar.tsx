@@ -22,7 +22,7 @@ type NavbarProps = {
   };
   primaryLinks: NavLink[];
   quickLinks: NavLink[];
-  languages: (NavLink & { code: string })[];
+  languages: (NavLink & { code: string; abbreviation: string })[];
   destinationCards: (NavLink & { image: string })[];
 };
 
@@ -120,14 +120,15 @@ export function Navbar({
               onClick={() => setOpen(open === "language" ? null : "language")}
               className={`inline-flex min-h-11 cursor-pointer items-center gap-1 px-1.5 text-sm font-semibold uppercase ${focus}`}
             >
-              {lang}<FiChevronDown aria-hidden="true" className="size-3.5" />
+              {currentLanguage?.abbreviation ?? lang}<FiChevronDown aria-hidden="true" className="size-3.5" />
             </button>
-            <div id="site-language-menu" hidden={open !== "language"} className="absolute right-0 z-10 min-w-36 border border-sand bg-off-white p-1 text-navy shadow-lg">
-              {languages.map(({ code, href, label }) => (
+            <div id="site-language-menu" hidden={open !== "language"} className="absolute right-0 z-10 min-w-40 border border-sand bg-off-white p-1 text-navy shadow-lg">
+              {languages.map(({ code, href, label, abbreviation }) => (
                 <Link key={code} href={href} lang={code} hrefLang={code} onClick={close}
                   aria-current={code === lang ? "page" : undefined}
-                  className={`flex min-h-11 items-center px-3 text-sm hover:bg-sand aria-[current=page]:font-semibold ${focus}`}>
-                  {label}
+                  className={`flex min-h-11 items-center justify-between gap-4 px-3 text-sm hover:bg-sand aria-[current=page]:font-semibold ${focus}`}>
+                  <span>{label}</span>
+                  <span aria-hidden="true" className="text-xs font-bold tracking-wide text-navy/70">{abbreviation}</span>
                 </Link>
               ))}
             </div>
