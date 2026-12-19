@@ -1,6 +1,8 @@
 import type { Locale } from "@/i18n/locales";
 import { destinations } from "./tours";
 
+export const blogAuthor = "Touchstone Travel";
+
 type PostTranslation = {
   slug: string;
   title: string;
@@ -10,10 +12,14 @@ type PostTranslation = {
 
 export const posts: {
   image: string;
+  destination: keyof typeof destinations;
+  addedOn: string;
   translations: Record<Locale, PostTranslation>;
 }[] = [
   {
     image: destinations.cappadocia.image,
+    destination: "cappadocia",
+    addedOn: "2026-12-05",
     translations: {
       de: {
         slug: "erster-besuch-in-kappadokien",
@@ -73,6 +79,8 @@ export const posts: {
   },
   {
     image: destinations.istanbul.image,
+    destination: "istanbul",
+    addedOn: "2026-12-05",
     translations: {
       de: {
         slug: "istanbul-zu-fuss",
@@ -132,6 +140,8 @@ export const posts: {
   },
   {
     image: destinations.fethiye.image,
+    destination: "fethiye",
+    addedOn: "2026-12-05",
     translations: {
       de: {
         slug: "ein-ruhiger-tag-in-fethiye",
@@ -191,6 +201,8 @@ export const posts: {
   },
   {
     image: destinations.pamukkale.image,
+    destination: "pamukkale",
+    addedOn: "2026-12-05",
     translations: {
       de: {
         slug: "reisefuehrer-pamukkale-und-hierapolis",
@@ -249,3 +261,5 @@ export const posts: {
     },
   },
 ];
+
+export const blogTopics = Array.from(new Set(posts.map((post) => post.destination)));

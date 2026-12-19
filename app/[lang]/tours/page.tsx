@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FiArrowDown, FiArrowUpRight, FiChevronDown, FiMapPin } from "react-icons/fi";
+import { FiArrowUpRight, FiChevronDown, FiMapPin } from "react-icons/fi";
+import { PageHero } from "@/components/Layout/PageHero";
 import { SiteLayout } from "@/components/Layout/SiteLayout";
 import { tourPhoto } from "@/data/destinations";
 import { destinations, tours, tourPath, type Tour } from "@/data/tours";
@@ -68,21 +69,12 @@ export default async function ToursPage({ params, searchParams }: PageProps<"/[l
   return (
     <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/tours${suffix}`}>
       <main className="smooth-section-scroll bg-off-white">
-        <section aria-labelledby="tour-page-title" className="border-b border-sand bg-white px-5 py-8 sm:px-8 lg:py-12">
-          <div className="mx-auto grid max-w-7xl items-stretch lg:grid-cols-[1fr_1.15fr]">
-            <div className="self-center py-6 lg:py-10 lg:pr-12">
-              <span aria-hidden="true" className="mb-6 block h-0.5 w-12 bg-apricot" />
-              <h1 id="tour-page-title" className="max-w-lg text-5xl font-bold leading-[0.98] tracking-tight text-navy sm:text-6xl lg:text-7xl">{catalog.title}</h1>
-              <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink">{catalog.intro}</p>
-              <a href="#tour-catalog" className="btn btn-primary mt-6 gap-3">
-                {catalog.browse}<FiArrowDown aria-hidden="true" />
-              </a>
-            </div>
-            <div className="relative aspect-[16/9] overflow-hidden bg-sand lg:aspect-auto lg:min-h-96">
-              <Image src="/images/kapadokya/kapadokya3.jpg" alt="" fill preload sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, 100vw" className="photo-fade-in object-cover object-center" />
-            </div>
-          </div>
-        </section>
+        <PageHero
+          title={catalog.title}
+          description={catalog.intro}
+          action={{ href: "#tour-catalog", label: catalog.browse }}
+          image={{ src: "/images/kapadokya/kapadokya3.jpg" }}
+        />
 
         <section id="tour-catalog" aria-labelledby="tour-catalog-title" className="scroll-mt-5 px-5 py-12 sm:px-8 lg:py-16">
           <div className="mx-auto max-w-7xl">

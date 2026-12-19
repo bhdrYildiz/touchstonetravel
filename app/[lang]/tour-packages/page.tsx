@@ -1,0 +1,38 @@
+import { notFound } from "next/navigation";
+import { PageHero } from "@/components/Layout/PageHero";
+import { SiteLayout } from "@/components/Layout/SiteLayout";
+import { TourPackageList } from "@/components/TourPackageList";
+import { isLocale, messages } from "@/i18n/locales";
+
+type PackageListPageProps = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: PackageListPageProps) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const { title, intro } = messages[lang].tourPackages;
+  return { title, description: intro };
+}
+
+export default async function TourPackagesPage({ params }: PackageListPageProps) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const copy = messages[lang].tourPackages;
+
+  return (
+    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/tour-packages`}>
+      <main className="smooth-section-scroll bg-off-white">
+        <PageHero
+          title={copy.title}
+          description={copy.intro}
+          action={{ href: "#package-list", label: copy.all }}
+          image={{ src: "/images/istanbul.jpg" }}
+        />
+        <div id="package-list" className="scroll-mt-5 px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-6xl">
+            <TourPackageList lang={lang} />
+          </div>
+        </div>
+      </main>
+    </SiteLayout>
+  );
+}

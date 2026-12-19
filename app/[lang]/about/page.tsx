@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FiArrowDown, FiArrowUpRight, FiMapPin } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 import { Reviews } from "@/components/Home/Reviews";
+import { PageHero } from "@/components/Layout/PageHero";
 import { SiteLayout } from "@/components/Layout/SiteLayout";
 import { WhyUs } from "@/components/WhyUs";
 import { destinations } from "@/data/tours";
@@ -36,32 +37,15 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
   return (
     <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/about`}>
-      <main className="flex-1 bg-white">
-        <section className="bg-white px-4 pt-12 pb-12 sm:px-6 sm:py-16 lg:py-20" aria-labelledby="about-title">
-          <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-            <div>
-              <p className="mb-4 border-l-2 border-apricot pl-3 text-sm font-semibold text-navy">{copy.navbar.about}</p>
-              <h1 id="about-title" className="max-w-[13ch] text-4xl leading-[1.04] font-bold tracking-tight sm:text-6xl lg:text-7xl">
-                {about.title}
-              </h1>
-              <p className="mt-5 max-w-md text-lg leading-relaxed text-ink">{about.intro}</p>
-              <Link href="#approach" className="btn btn-secondary mt-7 gap-3">
-                {about.readApproach}<FiArrowDown aria-hidden="true" />
-              </Link>
-            </div>
-            <figure>
-              <div className="relative aspect-[4/3] bg-sand sm:aspect-[16/10]">
-                <Image src={destinations.fethiye.image} alt={about.coastAlt} fill preload
-                  sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 100vw" className="object-cover" />
-              </div>
-              <figcaption className="mt-3 flex items-center gap-2 text-sm font-semibold text-navy">
-                <FiMapPin aria-hidden="true" />{destinations.fethiye[lang]}
-              </figcaption>
-            </figure>
-          </div>
-        </section>
+      <main className="smooth-section-scroll flex-1 bg-white">
+        <PageHero
+          title={about.title}
+          description={about.intro}
+          action={{ href: "#approach", label: about.readApproach }}
+          image={{ src: destinations.fethiye.image, alt: about.coastAlt }}
+        />
 
-        <section id="approach" aria-labelledby="story-title" className="border-y border-sand bg-white py-14 sm:py-20 lg:py-24">
+        <section id="approach" aria-labelledby="story-title" className="scroll-mt-5 border-b border-sand bg-white py-14 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 id="story-title" className="mb-9 max-w-3xl text-4xl leading-tight font-bold tracking-tight sm:mb-14 sm:text-5xl lg:text-6xl">
               {about.storyTitle}

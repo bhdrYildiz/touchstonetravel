@@ -3,7 +3,7 @@
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { RiDoubleQuotesL } from "react-icons/ri";
 
-import { useCarouselEdges } from "./useCarouselEdges";
+import { useCarouselEdges } from "@/hooks/useCarouselEdges";
 
 const arrow =
   "inline-grid size-11 cursor-pointer place-items-center border border-navy text-navy transition-colors hover:bg-navy hover:text-off-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-navy";
@@ -30,9 +30,9 @@ export function ReviewCarousel({ title, previous, next, reviews }: ReviewCarouse
   }
 
   return (
-    <section aria-labelledby="guest-reviews" className="border-t border-sand bg-sand px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
+    <section aria-labelledby="guest-reviews" className="bg-off-white px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-wrap items-end justify-between gap-5 border-b border-navy/20 pb-5 sm:pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-5 border-b border-sand pb-5 sm:pb-6">
           <h2 id="guest-reviews" className="text-3xl leading-tight font-bold tracking-tight text-navy sm:text-5xl">
             {title}
           </h2>
@@ -57,7 +57,7 @@ export function ReviewCarousel({ title, previous, next, reviews }: ReviewCarouse
         >
           {reviews.map((review) => (
             <li key={review.id} className="flex min-w-0 shrink-0 basis-[88%] snap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3rem)/3)]">
-              <figure className="flex w-full flex-col border-t-2 border-apricot bg-off-white p-6 sm:p-7">
+              <figure className="flex w-full flex-col border border-sand border-t-2 border-t-apricot bg-white p-6 sm:p-7">
                 <RiDoubleQuotesL aria-hidden="true" className="mb-5 size-10 text-navy" />
                 <blockquote className="mb-7 flex-1 text-lg leading-relaxed text-navy">
                   <p>{review.quote}</p>

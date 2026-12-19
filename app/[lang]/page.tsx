@@ -4,12 +4,13 @@ import { SiteLayout } from "@/components/Layout/SiteLayout";
 import { Experiences } from "@/components/Home/Experiences";
 import { Destinations } from "@/components/Home/Destinations";
 import { TripShowcase } from "@/components/Home/TripShowcase";
+import { TourPackages } from "@/components/Home/TourPackages";
 import { Blog } from "@/components/Home/Blog";
 import { CallToAction } from "@/components/Home/CallToAction";
 import { posts } from "@/data/blog";
 import { Reviews } from "@/components/Home/Reviews";
 import { WhyUs } from "@/components/WhyUs";
-import { destinations, homeTours, tourPath, type Tour } from "@/data/tours";
+import { destinations, homeTours, tourPath, tours, type Tour } from "@/data/tours";
 import { isLocale, messages } from "@/i18n/locales";
 
 export const instant = false;
@@ -28,7 +29,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   const copy = messages[lang];
   const itineraries = homeTours.filter(({ kind }) => kind === "tour");
-  const featuredExperiences = [...itineraries.slice(0, 4), ...homeTours.filter(({ kind }) => kind === "activity").slice(0, 2)];
+  const featuredActivities = [
+    ...homeTours.filter(({ kind }) => kind === "activity"),
+    ...tours.filter(({ kind, destination }) => kind === "activity" && destination === "cappadocia"),
+  ].slice(0, 2);
+  const featuredExperiences = [...itineraries.slice(0, 4), ...featuredActivities];
   const toCard = (tour: Tour) => ({
     id: tour.id,
     kind: tour.kind,
@@ -58,8 +63,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           experiences={featuredExperiences.map(toCard)}
         />
         <Reviews lang={lang} />
+        <TourPackages lang={lang} />
         <Blog
           copy={copy.blog}
+          allHref={`/${lang}/blog`}
           posts={posts.map(({ image, translations }) => ({
             image,
             title: translations[lang].title,

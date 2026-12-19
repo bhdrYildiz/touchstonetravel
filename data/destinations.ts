@@ -875,6 +875,8 @@ export function destinationPhotoPath(destination: keyof typeof destinations, num
 }
 
 export function tourPhoto(tour: Tour) {
+  if (tour.photo !== undefined) return destinationPhotoPath(tour.destination, tour.photo);
+
   const index = tours.filter(({ destination }) => destination === tour.destination).findIndex(({ id }) => id === tour.id);
   return destinationPhotoPath(tour.destination, Math.max(index, 0) % 6 + 1);
 }

@@ -13,7 +13,7 @@ export function Footer({ lang }: { lang: Locale }) {
   const links = [
     { href: home, label: copy.home },
     { href: tourList, label: copy.tours },
-    { href: `${home}#blog`, label: copy.blog.title },
+    { href: `${home}/blog`, label: copy.blog.title },
     { href: `${home}#guest-reviews`, label: copy.footer.reviews },
   ];
 

@@ -2,213 +2,617 @@ import type { Tour } from "./tours";
 
 export const activities: Tour[] = [
   {
-    id: "balloon",
-    kind: "activity",
-    destination: "cappadocia",
-    durationHours: 1,
-    priceTry: 4500,
-    translations: {
-      de: {
-        slug: "ballonfahrt-kappadokien",
-        title: "Ballonfahrt in Kappadokien",
-        summary: "Sehen Sie Kappadokiens Täler aus einem Heißluftballon.",
-        itinerary: "Treffen Sie sich am Startgelände zur Einweisung. Der Flug ist vom Wetter abhängig."
-      },
-      ru: {
-        slug: "polet-na-share-v-kappadokii",
-        title: "Полёт на воздушном шаре в Каппадокии",
-        summary: "Посмотрите на долины Каппадокии из корзины воздушного шара.",
-        itinerary: "Приезжайте на площадку взлёта на инструктаж. Полёт зависит от погоды."
-      },
-      fr: {
-        slug: "vol-montgolfiere-cappadoce",
-        title: "Vol en montgolfière en Cappadoce",
-        summary: "Contemplez les vallées de Cappadoce depuis une montgolfière.",
-        itinerary: "Rendez-vous sur le site de décollage pour les consignes. Le vol dépend des conditions météorologiques."
-      },
-      es: {
-        slug: "vuelo-en-globo-en-capadocia",
-        title: "Vuelo en globo en Capadocia",
-        summary: "Contempla los valles de Capadocia desde un globo aerostático.",
-        itinerary: "Acude a la zona de despegue para la charla informativa. El vuelo depende de las condiciones meteorológicas.",
-      },
-      en: { slug: "cappadocia-balloon-flight", title: "Cappadocia Balloon Flight", summary: "See Cappadocia’s valleys from a hot air balloon.", itinerary: "Meet at the launch area for a briefing. The flight depends on weather conditions." },
-      tr: { slug: "kapadokya-balon-turu", title: "Kapadokya Balon Turu", summary: "Kapadokya vadilerini sıcak hava balonundan görün.", itinerary: "Kalkış alanında bilgilendirmeye katılın. Uçuş hava koşullarına bağlıdır." },
-    },
-  },
-  {
     id: "atv",
     kind: "activity",
     destination: "cappadocia",
+    photo: 5,
     durationHours: 2,
     priceTry: 1000,
     translations: {
       de: {
         slug: "quad-tour-kappadokien",
-        title: "Quad-Tour in Kappadokien",
-        summary: "Fahren Sie mit dem Quad auf den Talwegen Kappadokiens.",
-        itinerary: "Beginnen Sie mit einer Einweisung und folgen Sie anschließend der Route durch die Täler."
+        title: "Quad-Tour bei Sonnenuntergang in Kappadokien",
+        summary: "Erkunden Sie Kappadokiens Täler auf einer zweistündigen Quad-Tour mit Guide und Fotopausen im Abendlicht.",
+        itinerary:
+          "Die Quad-Tour eignet sich für Paare und Gruppen von Freunden. Fahrten sind zu verschiedenen Tageszeiten möglich. Wer die Täler im Morgen- oder Abendlicht erleben möchte, kann eine Fahrt zum Sonnenaufgang oder Sonnenuntergang anfragen.",
+        details: {
+          overview: [
+            "Die Quad-Tour eignet sich für Paare und Gruppen von Freunden. Fahrten sind zu verschiedenen Tageszeiten möglich. Wer die Täler im Morgen- oder Abendlicht erleben möchte, kann eine Fahrt zum Sonnenaufgang oder Sonnenuntergang anfragen.",
+            "Der Preis gilt pro Quad. Pro Fahrzeug können höchstens zwei Personen mitfahren. Geben Sie bei Ihrer Anfrage an, wie viele Personen mitfahren und wie viele Quads Sie möchten.",
+          ],
+          stops: [
+            {
+              title: "Abholung und Einweisung",
+              description:
+                "Nach der Terminabsprache werden Sie etwa 60 bis 90 Minuten vor Beginn an Ihrem Hotel abgeholt und zur Strecke gebracht. Vor der Abfahrt erklärt Ihr Guide den Ablauf und die Sicherheitsregeln.",
+              mapQuery: null,
+            },
+            {
+              title: "Zwei Stunden durch die Täler",
+              description:
+                "Die Route kann durch das Kılıç-Tal, das Rote Tal, das Liebestal und das Zemi-Tal führen. Es gibt kurze Fotopausen. Bei Sonnenaufgang oder Sonnenuntergang richtet der Guide die Stopps nach dem Sonnenstand aus.",
+              mapQuery: null,
+            },
+            {
+              title: "Rückfahrt zum Hotel",
+              description:
+                "Nach der Fahrt kehren Sie mit dem Guide zum Ausgangspunkt zurück. Dort können Sie sich frisch machen, bevor Sie zurück zum Hotel gebracht werden.",
+              mapQuery: null,
+            },
+          ],
+          coverage: {
+            included: [
+              "Abholung am Hotel und Rücktransfer",
+              "Ausrüstung wie Helme",
+              "Masken und Hauben",
+              "Professionelle Reiseleitung",
+            ],
+            excluded: ["Persönliche Ausgaben während der Tour"],
+          },
+          questions: [
+            {
+              icon: "essentials",
+              title: "Was sollte ich vor der Buchung klären?",
+              description:
+                "Fragen Sie nach Alter, Wartung und Versicherung der Quads sowie nach dem Versicherungsschutz für alle Teilnehmenden. Klären Sie, ob der Veranstalter eine TÜRSAB-Zulassung hat, welche Sicherheitsvorkehrungen vor der Fahrt getroffen werden und ob ein ortskundiger professioneller Guide die Gruppe begleitet.",
+            },
+          ],
+        },
       },
       ru: {
         slug: "kvadrotsikly-v-kappadokii",
-        title: "Поездка на квадроцикле в Каппадокии",
-        summary: "Прокатитесь на квадроцикле по тропам долин Каппадокии.",
-        itinerary: "Начните с инструктажа, затем следуйте по маршруту через долины."
+        title: "Поездка на квадроцикле на закате в Каппадокии",
+        summary: "Двухчасовая поездка с гидом по долинам Каппадокии с остановками для фотографий в вечернем свете.",
+        itinerary:
+          "Поездка подходит для пар и компаний друзей. Время можно согласовать при бронировании. Если вы хотите увидеть долины в утреннем или вечернем свете, запросите поездку на рассвете или закате.",
+        details: {
+          overview: [
+            "Поездка подходит для пар и компаний друзей. Время можно согласовать при бронировании. Если вы хотите увидеть долины в утреннем или вечернем свете, запросите поездку на рассвете или закате.",
+            "Цена указана за квадроцикл. На одном квадроцикле могут ехать не более двух человек. В запросе укажите число участников и необходимое количество квадроциклов.",
+          ],
+          stops: [
+            {
+              title: "Трансфер и инструктаж",
+              description:
+                "После согласования времени вас заберут из отеля примерно за 60–90 минут до начала и отвезут к месту старта. Перед выездом гид проведёт инструктаж и объяснит правила безопасности.",
+              mapQuery: null,
+            },
+            {
+              title: "Два часа по долинам",
+              description:
+                "Маршрут может проходить через долины Кылыч, Красную, Любви и Земи. По пути предусмотрены короткие остановки для фотографий. На рассвете или закате гид подбирает долины и время остановок с учётом положения солнца.",
+              mapQuery: null,
+            },
+            {
+              title: "Возвращение в отель",
+              description:
+                "После поездки вы вернётесь с гидом к месту старта. Там можно будет привести себя в порядок, после чего вас отвезут в отель.",
+              mapQuery: null,
+            },
+          ],
+          coverage: {
+            included: [
+              "Трансфер из отеля и обратно",
+              "Снаряжение, включая шлемы",
+              "Маски и подшлемники",
+              "Профессиональный гид",
+            ],
+            excluded: ["Личные расходы во время поездки"],
+          },
+          questions: [
+            {
+              icon: "essentials",
+              title: "Что уточнить перед бронированием?",
+              description:
+                "Уточните возраст квадроциклов, порядок их обслуживания, страховку техники и страховое покрытие для каждого участника. Спросите, есть ли у организатора разрешение TÜRSAB, какие меры безопасности предусмотрены перед выездом и будет ли группу сопровождать профессиональный гид, знающий местность.",
+            },
+          ],
+        },
       },
       fr: {
         slug: "excursion-quad-cappadoce",
-        title: "Excursion en quad en Cappadoce",
-        summary: "Parcourez en quad les sentiers des vallées de Cappadoce.",
-        itinerary: "Après les consignes, suivez le parcours à travers les vallées."
+        title: "Excursion en quad au coucher du soleil en Cappadoce",
+        summary: "Parcourez les vallées de Cappadoce lors d’une sortie guidée de deux heures en quad avec des pauses photo à la lumière du soir.",
+        itinerary:
+          "La sortie convient aux couples et aux groupes d’amis. Plusieurs horaires sont possibles. Demandez un départ au lever ou au coucher du soleil pour découvrir les vallées dans la lumière du matin ou du soir.",
+        details: {
+          overview: [
+            "La sortie convient aux couples et aux groupes d’amis. Plusieurs horaires sont possibles. Demandez un départ au lever ou au coucher du soleil pour découvrir les vallées dans la lumière du matin ou du soir.",
+            "Le prix est indiqué par quad, avec un maximum de deux personnes par véhicule. Dans votre demande, précisez le nombre de participants et le nombre de quads souhaité.",
+          ],
+          stops: [
+            {
+              title: "Transfert et consignes",
+              description:
+                "Une fois l’horaire convenu, nous venons vous chercher à votre hôtel environ 60 à 90 minutes avant le départ et vous conduisons jusqu’au circuit. Sur place, le guide présente le déroulement de la sortie et les consignes de sécurité.",
+              mapQuery: null,
+            },
+            {
+              title: "Deux heures dans les vallées",
+              description:
+                "L’itinéraire peut traverser les vallées de Kılıç, Rouge, de l’Amour et de Zemi. De courtes pauses sont prévues pour prendre des photos. Au lever ou au coucher du soleil, le guide choisit les vallées et les horaires des arrêts en fonction de la lumière.",
+              mapQuery: null,
+            },
+            {
+              title: "Retour à l’hôtel",
+              description:
+                "Après la sortie, vous revenez avec votre guide au point de départ. Vous pouvez vous nettoyer sur place avant le transfert vers votre hôtel.",
+              mapQuery: null,
+            },
+          ],
+          coverage: {
+            included: [
+              "Transfert depuis et vers l’hôtel",
+              "Équipement dont casque",
+              "Masques et charlottes",
+              "Guide professionnel",
+            ],
+            excluded: ["Dépenses personnelles pendant la sortie"],
+          },
+          questions: [
+            {
+              icon: "essentials",
+              title: "Que vérifier avant de réserver ?",
+              description:
+                "Renseignez-vous sur l’âge des quads, leur entretien et leur assurance, ainsi que sur la couverture de chaque participant. Vérifiez l’agrément TÜRSAB de l’organisateur, les mesures de sécurité prévues avant le départ et la présence d’un guide professionnel qui connaît le terrain.",
+            },
+          ],
+        },
       },
       es: {
         slug: "ruta-en-quad-en-capadocia",
-        title: "Ruta en quad en Capadocia",
-        summary: "Recorre en quad los senderos de los valles de Capadocia.",
-        itinerary: "Tras la charla inicial, sigue el recorrido por los valles.",
+        title: "Ruta en quad al atardecer en Capadocia",
+        summary: "Recorre los valles de Capadocia en una ruta guiada en quad de dos horas con paradas para fotografiar la luz del atardecer.",
+        itinerary:
+          "La ruta es una opción para parejas y grupos de amigos. Hay distintos horarios. Puedes solicitar una salida al amanecer o al atardecer para ver los valles con la luz de la mañana o de la tarde.",
+        details: {
+          overview: [
+            "La ruta es una opción para parejas y grupos de amigos. Hay distintos horarios. Puedes solicitar una salida al amanecer o al atardecer para ver los valles con la luz de la mañana o de la tarde.",
+            "El precio es por quad, con un máximo de dos personas por vehículo. Indica cuántas personas viajarán y cuántos quads quieres en tu solicitud.",
+          ],
+          stops: [
+            {
+              title: "Recogida e instrucciones",
+              description:
+                "Una vez acordada la hora, te recogeremos en el hotel entre 60 y 90 minutos antes de la salida para llevarte a la pista. Allí el guía explicará cómo se desarrolla la ruta y las normas de seguridad.",
+              mapQuery: null,
+            },
+            {
+              title: "Dos horas por los valles",
+              description:
+                "Según el recorrido, la ruta puede pasar por los valles de Kılıç, Rojo, del Amor y de Zemi. Harás paradas breves para sacar fotos. Al amanecer o al atardecer, el guía elige los valles y ajusta las paradas según la posición del sol.",
+              mapQuery: null,
+            },
+            {
+              title: "Regreso al hotel",
+              description:
+                "Al terminar la ruta, volverás al punto de salida con tu guía. Allí podrás asearte antes del traslado de vuelta al hotel.",
+              mapQuery: null,
+            },
+          ],
+          coverage: {
+            included: [
+              "Recogida en el hotel y traslado de vuelta",
+              "Equipo como cascos",
+              "Mascarillas y gorros",
+              "Guía profesional",
+            ],
+            excluded: ["Gastos personales durante la ruta"],
+          },
+          questions: [
+            {
+              icon: "essentials",
+              title: "¿Qué conviene comprobar antes de reservar?",
+              description:
+                "Pregunta por la antigüedad, el mantenimiento y el seguro de los quads, así como por la cobertura de cada participante. Comprueba si el organizador cuenta con autorización de TÜRSAB, qué medidas de seguridad se toman antes de salir y si os acompaña un guía profesional que conoce la zona.",
+            },
+          ],
+        },
       },
-      en: { slug: "cappadocia-atv", title: "Cappadocia ATV Tour", summary: "Ride through Cappadocia’s valley trails on an ATV.", itinerary: "Start with a briefing, then follow the route through the valleys." },
-      tr: { slug: "kapadokya-atv-turu", title: "Kapadokya ATV Turu", summary: "Kapadokya’nın vadi patikalarını ATV ile keşfedin.", itinerary: "Bilgilendirmenin ardından vadilerden geçen rotayı takip edin." },
-    },
-  },
-  {
-    id: "turkish-night",
-    kind: "activity",
-    destination: "cappadocia",
-    durationHours: 3,
-    priceTry: 1250,
-    translations: {
-      de: {
-        slug: "tuerkischer-abend-kappadokien",
-        title: "Türkischer Abend in Kappadokien",
-        summary: "Verbringen Sie einen Abend mit traditioneller Musik und Tanz.",
-        itinerary: "Begeben Sie sich zum Veranstaltungsort und sehen Sie sich das Abendprogramm an."
+      en: {
+        slug: "cappadocia-atv",
+        title: "Cappadocia ATV Tour at Sunset",
+        summary: "Ride through Cappadocia’s valleys on a two-hour guided ATV tour with photo stops in the evening light.",
+        itinerary:
+          "The ATV tour is an option for couples and groups of friends. Rides are available at different times of day. Ask for sunrise or sunset if you’d like to see the valleys in the morning or evening light.",
+        details: {
+          overview: [
+            "The ATV tour is an option for couples and groups of friends. Rides are available at different times of day. Ask for sunrise or sunset if you’d like to see the valleys in the morning or evening light.",
+            "Pricing is per ATV, with up to two people on each vehicle. When you enquire, specify the number of guests and how many ATVs you’d like.",
+          ],
+          stops: [
+            {
+              title: "Hotel Pickup and Safety Briefing",
+              description:
+                "Once the time is agreed, we’ll pick you up from your hotel about 60 to 90 minutes before the ride and take you to the track. Your guide will explain the tour and go over the safety precautions before you set off.",
+              mapQuery: null,
+            },
+            {
+              title: "Two Hours in Cappadocia’s Valleys",
+              description:
+                "The guided ride can take you through Kılıç Valley, Red Valley, Love Valley and Zemi Valley, with short breaks for photos. For sunrise and sunset departures, your guide chooses valleys and times the stops according to the position of the sun.",
+              mapQuery: null,
+            },
+            {
+              title: "Return to Your Hotel",
+              description:
+                "At the end of the ride, you’ll return to the starting point with your guide. After a chance to clean up, you’ll be taken back to your hotel.",
+              mapQuery: null,
+            },
+          ],
+          coverage: {
+            included: [
+              "Hotel pickup and drop-off",
+              "Tour equipment such as helmets",
+              "Masks and caps",
+              "Professional tour guide",
+            ],
+            excluded: ["Personal expenses during the tour"],
+          },
+          questions: [
+            {
+              icon: "essentials",
+              title: "What should I check before booking?",
+              description:
+                "Ask about the age, maintenance and insurance of the ATVs, and check the insurance coverage for each participant. Also confirm that the operator is a TÜRSAB-approved travel agency, that safety measures are taken before departure and that a professional guide who knows the area will lead the ride.",
+            },
+          ],
+        },
       },
-      ru: {
-        slug: "turetskaya-noch-v-kappadokii",
-        title: "Турецкая ночь в Каппадокии",
-        summary: "Проведите вечер с традиционной музыкой и танцами.",
-        itinerary: "Приезжайте на площадку и посмотрите вечерние выступления."
+      tr: {
+        slug: "kapadokya-atv-turu",
+        title: "Kapadokya Gün Batımı ATV Turu",
+        summary: "Kapadokya’nın vadilerini iki saatlik rehberli ATV turunda keşfedin ve gün batımında fotoğraf molaları verin.",
+        itinerary:
+          "ATV turuna arkadaş grubunuzla veya çift olarak katılabilirsiniz. Günün farklı saatlerinde tur düzenlenebilir. Vadileri sabah ya da akşam ışığında görmek için gün doğumu veya gün batımı saatini talep edebilirsiniz.",
+        details: {
+          overview: [
+            "ATV turuna arkadaş grubunuzla veya çift olarak katılabilirsiniz. Günün farklı saatlerinde tur düzenlenebilir. Vadileri sabah ya da akşam ışığında görmek için gün doğumu veya gün batımı saatini talep edebilirsiniz.",
+            "Fiyat ATV başınadır ve bir araca en fazla iki kişi binebilir. Bilgi talebinizde katılımcı sayısıyla birlikte kaç ATV istediğinizi de belirtin.",
+          ],
+          stops: [
+            {
+              title: "Otelden Alış ve Güvenlik Bilgilendirmesi",
+              description:
+                "Tur saati belirlendikten sonra, sürüşten yaklaşık bir ila bir buçuk saat önce otelinizden alınıp parkura götürülürsünüz. Sürüş başlamadan önce rehberiniz programı ve güvenlik kurallarını açıklar.",
+              mapQuery: null,
+            },
+            {
+              title: "Kapadokya Vadilerinde İki Saatlik Sürüş",
+              description:
+                "Rehberli sürüşün rotası Kılıç Vadisi, Kızıl Vadi, Aşk Vadisi ve Zemi Vadisi’nden geçebilir. Yol boyunca fotoğraf çekmek için kısa molalar verilir. Gün doğumu ve gün batımı turlarında vadi ve mola saatleri güneşin konumuna göre belirlenir.",
+              mapQuery: null,
+            },
+            {
+              title: "Otele Dönüş",
+              description:
+                "Sürüşün sonunda rehberinizle birlikte başlangıç noktasına dönersiniz. Temizlenmek için verilen sürenin ardından otelinize bırakılırsınız.",
+              mapQuery: null,
+            },
+          ],
+          coverage: {
+            included: [
+              "Otelden alma ve otele bırakma",
+              "Kask gibi tur ekipmanları",
+              "Maske ve bone",
+              "Profesyonel tur rehberi",
+            ],
+            excluded: ["Tur sırasındaki kişisel harcamalar"],
+          },
+          questions: [
+            {
+              icon: "essentials",
+              title: "Rezervasyondan önce nelere dikkat etmeli?",
+              description:
+                "ATV’lerin yaşını, bakım durumunu ve araç sigortasını, ayrıca her katılımcının sigorta kapsamını sorun. Acentenin TÜRSAB onayını, tur öncesi hangi güvenlik önlemlerinin alındığını ve bölgeyi bilen profesyonel bir rehberin gruba eşlik edeceğini teyit edin.",
+            },
+          ],
+        },
       },
-      fr: {
-        slug: "soiree-turque-cappadoce",
-        title: "Soirée turque en Cappadoce",
-        summary: "Passez une soirée au rythme de la musique et des danses traditionnelles.",
-        itinerary: "Rejoignez le lieu de la soirée pour assister aux spectacles."
-      },
-      es: {
-        slug: "noche-turca-en-capadocia",
-        title: "Noche turca en Capadocia",
-        summary: "Disfruta de una velada con música y baile tradicionales.",
-        itinerary: "Dirígete al recinto para ver los espectáculos de la noche.",
-      },
-      en: { slug: "cappadocia-turkish-night", title: "Cappadocia Turkish Night", summary: "Spend an evening with traditional music and dance.", itinerary: "Head to the venue and watch the evening performances." },
-      tr: { slug: "kapadokya-turk-gecesi", title: "Kapadokya Türk Gecesi", summary: "Geleneksel müzik ve dans eşliğinde bir akşam geçirin.", itinerary: "Etkinlik alanına gidip akşam gösterilerini izleyin." },
-    },
-  },
-  {
-    id: "region-one",
-    kind: "activity",
-    destination: "cappadocia",
-    durationHours: 1,
-    priceTry: 1500,
-    translations: {
-      de: {
-        slug: "regionaltour-kappadokien-1",
-        title: "Regionaltour durch Kappadokien 1",
-        summary: "Ein erster Einblick in die Landschaft rund um Kappadokien.",
-        itinerary: "Besuchen Sie die Aussichtspunkte und Stationen der ersten Regionalroute."
-      },
-      ru: {
-        slug: "regionalnyy-tur-kappadokii-1",
-        title: "Региональный тур по Каппадокии 1",
-        summary: "Короткое знакомство с пейзажами Каппадокии.",
-        itinerary: "Посетите смотровые площадки и остановки первого маршрута по региону."
-      },
-      fr: {
-        slug: "circuit-regional-cappadoce-1",
-        title: "Circuit régional de Cappadoce 1",
-        summary: "Découvrez les paysages des environs de Cappadoce.",
-        itinerary: "Visitez les belvédères et les étapes du premier circuit régional."
-      },
-      es: {
-        slug: "ruta-regional-capadocia-1",
-        title: "Ruta regional de Capadocia 1",
-        summary: "Una primera aproximación a los paisajes de Capadocia.",
-        itinerary: "Visita los miradores y las paradas de la primera ruta regional.",
-      },
-      en: { slug: "cappadocia-regional-tour-one", title: "Cappadocia Regional Tour 1", summary: "A short introduction to the scenery around Cappadocia.", itinerary: "Visit the viewpoints and stops on the first regional route." },
-      tr: { slug: "kapadokya-bolge-turu-1", title: "Kapadokya Bölge Turu 1", summary: "Kapadokya çevresindeki manzaralara kısa bir giriş.", itinerary: "İlk bölge rotasının seyir noktalarını ve duraklarını ziyaret edin." },
-    },
-  },
-  {
-    id: "region-two",
-    kind: "activity",
-    destination: "cappadocia",
-    durationHours: 2,
-    priceTry: 2500,
-    translations: {
-      de: {
-        slug: "regionaltour-kappadokien-2",
-        title: "Regionaltour durch Kappadokien 2",
-        summary: "Entdecken Sie eine zweite Route durch Kappadokien.",
-        itinerary: "Folgen Sie der zweiten Route durch die Täler und zu Aussichtspunkten der Region."
-      },
-      ru: {
-        slug: "regionalnyy-tur-kappadokii-2",
-        title: "Региональный тур по Каппадокии 2",
-        summary: "Познакомьтесь со вторым маршрутом по Каппадокии.",
-        itinerary: "Пройдите по второму маршруту через долины и смотровые площадки региона."
-      },
-      fr: {
-        slug: "circuit-regional-cappadoce-2",
-        title: "Circuit régional de Cappadoce 2",
-        summary: "Découvrez un second itinéraire à travers la Cappadoce.",
-        itinerary: "Suivez le deuxième parcours à travers les vallées et les points de vue de la région."
-      },
-      es: {
-        slug: "ruta-regional-capadocia-2",
-        title: "Ruta regional de Capadocia 2",
-        summary: "Descubre un segundo recorrido por Capadocia.",
-        itinerary: "Sigue la segunda ruta por los valles y sus miradores.",
-      },
-      en: { slug: "cappadocia-regional-tour-two", title: "Cappadocia Regional Tour 2", summary: "A second regional route through Cappadocia.", itinerary: "Follow the second route through the region’s valley and scenic stops." },
-      tr: { slug: "kapadokya-bolge-turu-2", title: "Kapadokya Bölge Turu 2", summary: "Kapadokya’da farklı bir bölge rotasını keşfedin.", itinerary: "Vadi ve manzara duraklarından geçen ikinci rotayı takip edin." },
     },
   },
   {
     id: "jeep",
     kind: "activity",
     destination: "cappadocia",
-    durationHours: 3,
+    photo: 3,
+    durationHours: 2,
     priceTry: 3500,
     translations: {
       de: {
         slug: "jeep-safari-kappadokien",
         title: "Jeep-Safari in Kappadokien",
-        summary: "Erkunden Sie Kappadokiens Landschaften mit dem Geländewagen.",
-        itinerary: "Fahren Sie von Aussichtspunkt zu Aussichtspunkt und machen Sie Pausen für den Ausblick."
+        summary: "Entdecken Sie auf einer zweistündigen Jeep-Safari fünf Fotostopps in Kappadokien, vom Görçeli-Tal bei Göreme bis zum Aussichtspunkt über dem Güllüdere-Tal.",
+        itinerary:
+          "Zur vereinbarten Zeit werden Sie am Hotel abgeholt. Ein professioneller Fahrer bringt Sie im Jeep zu Tälern, historischen Orten und Aussichtspunkten in Kappadokien. An jeder der fünf Stationen haben Sie rund 10 Minuten Zeit für Fotos.",
+        details: {
+          overview: [
+            "Zur vereinbarten Zeit werden Sie am Hotel abgeholt. Ein professioneller Fahrer bringt Sie im Jeep zu Tälern, historischen Orten und Aussichtspunkten in Kappadokien. An jeder der fünf Stationen haben Sie rund 10 Minuten Zeit für Fotos.",
+            "Zum Abschluss servieren wir Ihnen ein Glas Champagner für einen gemeinsamen Anstoß. Danach werden Sie zu Ihrem Hotel zurückgebracht.",
+          ],
+          stops: [
+            {
+              title: "Görçeli-Tal bei Göreme",
+              description: "Der erste Fotostopp führt Sie ins Görçeli-Tal bei Göreme.",
+              mapQuery: "Görçeli Vadisi, Göreme",
+            },
+            {
+              title: "Baum mit Nazar-Amuletten",
+              description: "Halten Sie für Fotos am Baum mit den Nazar-Amuletten.",
+              mapQuery: "Nazar Boncuğu Ağacı, Göreme",
+            },
+            {
+              title: "Hospital-Kloster",
+              description: "Besuchen Sie das historische Hospital-Kloster und nehmen Sie sich Zeit für Fotos.",
+              mapQuery: "Hospital Monastery, Cappadocia",
+            },
+            {
+              title: "Aussichtspunkt Ortahisar",
+              description: "Fotografieren Sie Ortahisar vom Aussichtspunkt aus.",
+              mapQuery: "Ortahisar Panorama, Cappadocia",
+            },
+            {
+              title: "Aussichtspunkt Güllüdere-Tal",
+              description: "Zum letzten Fotostopp genießen Sie den Blick über das Güllüdere-Tal.",
+              mapQuery: "Güllüdere Vadisi, Göreme",
+            },
+          ],
+          coverage: {
+            included: [
+              "Abholung am Hotel und Rücktransfer",
+              "Zweistündige Jeep-Safari",
+              "Professioneller Jeep-Fahrer",
+              "Champagner zum Abschluss",
+            ],
+            excluded: ["Persönliche Ausgaben"],
+          },
+        },
       },
       ru: {
         slug: "dzhip-safari-v-kappadokii",
         title: "Джип-сафари в Каппадокии",
-        summary: "Откройте пейзажи Каппадокии на внедорожнике.",
-        itinerary: "Переезжайте между смотровыми площадками и останавливайтесь, чтобы полюбоваться видами."
+        summary: "Двухчасовое джип-сафари с пятью остановками для фотографий, от долины Гёрчели у Гёреме до панорамы долины Гюллюдере.",
+        itinerary:
+          "В согласованное время вас заберут из отеля. Профессиональный водитель отвезёт вас на джипе в долины, к историческим местам и на смотровые площадки Каппадокии. На каждой из пяти остановок будет около 10 минут для фотографий.",
+        details: {
+          overview: [
+            "В согласованное время вас заберут из отеля. Профессиональный водитель отвезёт вас на джипе в долины, к историческим местам и на смотровые площадки Каппадокии. На каждой из пяти остановок будет около 10 минут для фотографий.",
+            "В конце поездки мы предложим шампанское для символического тоста, а затем отвезём вас обратно в отель.",
+          ],
+          stops: [
+            {
+              title: "Долина Гёрчели у Гёреме",
+              description: "Первая остановка для фотографий — долина Гёрчели у Гёреме.",
+              mapQuery: "Görçeli Vadisi, Göreme",
+            },
+            {
+              title: "Дерево с амулетами от сглаза",
+              description: "Остановитесь у дерева с амулетами назар, чтобы сделать фотографии.",
+              mapQuery: "Nazar Boncuğu Ağacı, Göreme",
+            },
+            {
+              title: "Госпитальный монастырь",
+              description: "Сделайте фотографии у исторического Госпитального монастыря.",
+              mapQuery: "Hospital Monastery, Cappadocia",
+            },
+            {
+              title: "Панорама Ортахисара",
+              description: "Сфотографируйте Ортахисар со смотровой площадки.",
+              mapQuery: "Ortahisar Panorama, Cappadocia",
+            },
+            {
+              title: "Панорама долины Гюллюдере",
+              description: "Последняя остановка открывает вид на долину Гюллюдере.",
+              mapQuery: "Güllüdere Vadisi, Göreme",
+            },
+          ],
+          coverage: {
+            included: [
+              "Трансфер из отеля и обратно",
+              "Двухчасовое джип-сафари",
+              "Услуги профессионального водителя джипа",
+              "Шампанское в конце поездки",
+            ],
+            excluded: ["Личные расходы"],
+          },
+        },
       },
       fr: {
         slug: "safari-jeep-cappadoce",
         title: "Safari en jeep en Cappadoce",
-        summary: "Explorez les paysages de Cappadoce en jeep.",
-        itinerary: "Reliez les belvédères et faites des pauses pour profiter des paysages."
+        summary: "Partez pour deux heures de safari en jeep avec cinq pauses photo, de la vallée de Görçeli à Göreme au panorama de la vallée de Güllüdere.",
+        itinerary:
+          "À l’heure convenue, nous venons vous chercher à votre hôtel. Un chauffeur professionnel vous conduit en jeep dans les vallées de Cappadoce et vous emmène vers des sites historiques et des belvédères. À chacune des cinq étapes, vous disposez d’environ 10 minutes pour prendre des photos.",
+        details: {
+          overview: [
+            "À l’heure convenue, nous venons vous chercher à votre hôtel. Un chauffeur professionnel vous conduit en jeep dans les vallées de Cappadoce et vous emmène vers des sites historiques et des belvédères. À chacune des cinq étapes, vous disposez d’environ 10 minutes pour prendre des photos.",
+            "En fin de parcours, nous vous offrons du champagne pour trinquer avant de vous ramener à votre hôtel.",
+          ],
+          stops: [
+            {
+              title: "Vallée de Görçeli à Göreme",
+              description: "La première pause photo a lieu dans la vallée de Görçeli, près de Göreme.",
+              mapQuery: "Görçeli Vadisi, Göreme",
+            },
+            {
+              title: "Arbre aux amulettes nazar",
+              description: "Faites une pause photo devant l’arbre aux amulettes contre le mauvais œil.",
+              mapQuery: "Nazar Boncuğu Ağacı, Göreme",
+            },
+            {
+              title: "Monastère de l’Hôpital",
+              description: "Prenez le temps de photographier le monastère historique de l’Hôpital.",
+              mapQuery: "Hospital Monastery, Cappadocia",
+            },
+            {
+              title: "Panorama d’Ortahisar",
+              description: "Photographiez Ortahisar depuis son belvédère.",
+              mapQuery: "Ortahisar Panorama, Cappadocia",
+            },
+            {
+              title: "Panorama de la vallée de Güllüdere",
+              description: "La dernière pause photo offre une vue sur la vallée de Güllüdere.",
+              mapQuery: "Güllüdere Vadisi, Göreme",
+            },
+          ],
+          coverage: {
+            included: [
+              "Transfert depuis et vers l’hôtel",
+              "Safari de deux heures en jeep",
+              "Chauffeur de jeep professionnel",
+              "Champagne en fin de parcours",
+            ],
+            excluded: ["Dépenses personnelles"],
+          },
+        },
       },
       es: {
         slug: "safari-en-jeep-en-capadocia",
         title: "Safari en jeep en Capadocia",
-        summary: "Explora los paisajes de Capadocia en todoterreno.",
-        itinerary: "Desplázate entre miradores y haz pausas para contemplar el paisaje.",
+        summary: "Disfruta de un safari de dos horas en jeep con cinco paradas para sacar fotos, desde el valle de Görçeli en Göreme hasta el mirador del valle de Güllüdere.",
+        itinerary:
+          "Te recogeremos en el hotel a la hora acordada. Un conductor profesional te llevará en jeep por valles, lugares históricos y miradores de Capadocia. En cada una de las cinco paradas tendrás unos 10 minutos para hacer fotos.",
+        details: {
+          overview: [
+            "Te recogeremos en el hotel a la hora acordada. Un conductor profesional te llevará en jeep por valles, lugares históricos y miradores de Capadocia. En cada una de las cinco paradas tendrás unos 10 minutos para hacer fotos.",
+            "Al terminar el recorrido, te invitaremos a un brindis con champán antes de llevarte de vuelta al hotel.",
+          ],
+          stops: [
+            {
+              title: "Valle de Görçeli en Göreme",
+              description: "La primera parada para fotos es en el valle de Görçeli, en la zona de Göreme.",
+              mapQuery: "Görçeli Vadisi, Göreme",
+            },
+            {
+              title: "Árbol de los amuletos nazar",
+              description: "Haz una pausa para fotografiar el árbol de los amuletos contra el mal de ojo.",
+              mapQuery: "Nazar Boncuğu Ağacı, Göreme",
+            },
+            {
+              title: "Monasterio del Hospital",
+              description: "Haz fotos en la parada junto al histórico Monasterio del Hospital.",
+              mapQuery: "Hospital Monastery, Cappadocia",
+            },
+            {
+              title: "Panorámica de Ortahisar",
+              description: "Contempla y fotografía Ortahisar desde el mirador.",
+              mapQuery: "Ortahisar Panorama, Cappadocia",
+            },
+            {
+              title: "Panorámica del valle de Güllüdere",
+              description: "La última parada ofrece vistas al valle de Güllüdere.",
+              mapQuery: "Güllüdere Vadisi, Göreme",
+            },
+          ],
+          coverage: {
+            included: [
+              "Recogida en el hotel y traslado de vuelta",
+              "Safari de dos horas en jeep",
+              "Servicio de conductor profesional de jeep",
+              "Champán al final del recorrido",
+            ],
+            excluded: ["Gastos personales"],
+          },
+        },
       },
-      en: { slug: "cappadocia-jeep-safari", title: "Cappadocia Jeep Safari", summary: "Explore Cappadocia’s landscapes by jeep.", itinerary: "Travel between overlooks and stop to take in the views." },
-      tr: { slug: "kapadokya-jeep-safari", title: "Kapadokya Jeep Safari", summary: "Kapadokya’nın doğal manzaralarını arazi aracıyla keşfedin.", itinerary: "Seyir noktaları arasında ilerleyip manzara molaları verin." },
+      en: {
+        slug: "cappadocia-jeep-safari",
+        title: "Cappadocia Jeep Safari",
+        summary: "Explore Cappadocia on a two-hour jeep safari with five photo stops, from Görçeli Valley in Göreme to the Güllüdere Valley viewpoint.",
+        itinerary:
+          "We’ll pick you up from your hotel at the arranged time. A professional jeep driver will take you through Cappadocia’s valleys, historic sites and viewpoints. You’ll have around 10 minutes at each of the five stops for photos.",
+        details: {
+          overview: [
+            "We’ll pick you up from your hotel at the arranged time. A professional jeep driver will take you through Cappadocia’s valleys, historic sites and viewpoints. You’ll have around 10 minutes at each of the five stops for photos.",
+            "We’ll finish the safari with a complimentary champagne toast before taking you back to your hotel.",
+          ],
+          stops: [
+            {
+              title: "Göreme Görçeli Valley",
+              description: "The first photo break is in Görçeli Valley near Göreme.",
+              mapQuery: "Görçeli Vadisi, Göreme",
+            },
+            {
+              title: "Evil Eye Tree",
+              description: "Stop for photos at the tree hung with nazar, or evil eye, charms.",
+              mapQuery: "Nazar Boncuğu Ağacı, Göreme",
+            },
+            {
+              title: "Hospital Monastery",
+              description: "Pause for photos at the historic Hospital Monastery.",
+              mapQuery: "Hospital Monastery, Cappadocia",
+            },
+            {
+              title: "Ortahisar Panorama",
+              description: "Take in the view and photograph Ortahisar from the panoramic viewpoint.",
+              mapQuery: "Ortahisar Panorama, Cappadocia",
+            },
+            {
+              title: "Güllüdere Valley Panorama",
+              description: "The final photo break overlooks Güllüdere Valley.",
+              mapQuery: "Güllüdere Vadisi, Göreme",
+            },
+          ],
+          coverage: {
+            included: [
+              "Hotel pickup and drop-off",
+              "Two-hour jeep safari",
+              "Professional jeep driver",
+              "Champagne at the end of the tour",
+            ],
+            excluded: ["Personal expenses"],
+          },
+        },
+      },
+      tr: {
+        slug: "kapadokya-jeep-safari",
+        title: "Kapadokya Jeep Safari",
+        summary: "Göreme Görçeli Vadisi’nden Güllüdere seyir noktasına uzanan iki saatlik Jeep Safari’de beş fotoğraf molası verin.",
+        itinerary:
+          "Belirlenen saatte otelinizden alınacaksınız. Profesyonel sürücünüz arazi aracıyla sizi Kapadokya’nın vadilerine, tarihi noktalarına ve seyir teraslarına götürecek. Beş durağın her birinde fotoğraf çekmek için yaklaşık 10 dakika ayrılacak.",
+        details: {
+          overview: [
+            "Belirlenen saatte otelinizden alınacaksınız. Profesyonel sürücünüz arazi aracıyla sizi Kapadokya’nın vadilerine, tarihi noktalarına ve seyir teraslarına götürecek. Beş durağın her birinde fotoğraf çekmek için yaklaşık 10 dakika ayrılacak.",
+            "Safari sonunda kısa bir kutlama için şampanya ikram edilecek. Ardından otelinize bırakılacaksınız.",
+          ],
+          stops: [
+            {
+              title: "Göreme Görçeli Vadisi",
+              description: "İlk fotoğraf molası Göreme’deki Görçeli Vadisi’nde.",
+              mapQuery: "Görçeli Vadisi, Göreme",
+            },
+            {
+              title: "Nazar Boncuğu Ağacı",
+              description: "Nazar boncuklarıyla süslü ağacın yanında fotoğraf molası verilecek.",
+              mapQuery: "Nazar Boncuğu Ağacı, Göreme",
+            },
+            {
+              title: "Hastane Manastırı",
+              description: "Tarihi Hastane Manastırı’nda fotoğraf çekmek için durulacak.",
+              mapQuery: "Hospital Monastery, Cappadocia",
+            },
+            {
+              title: "Ortahisar Panorama",
+              description: "Seyir noktasında Ortahisar manzarasını fotoğraflayabilirsiniz.",
+              mapQuery: "Ortahisar Panorama, Cappadocia",
+            },
+            {
+              title: "Güllüdere Vadisi Panorama",
+              description: "Son fotoğraf molasında Güllüdere Vadisi’nin manzarasını göreceksiniz.",
+              mapQuery: "Güllüdere Vadisi, Göreme",
+            },
+          ],
+          coverage: {
+            included: [
+              "Otelden alma ve otele bırakma",
+              "İki saatlik Jeep Safari",
+              "Profesyonel Jeep sürücüsü",
+              "Tur sonunda şampanya ikramı",
+            ],
+            excluded: ["Kişisel harcamalar"],
+          },
+        },
+      },
     },
   },
   {

@@ -37,8 +37,8 @@ export function SiteLayout({ lang, languagePath, overlayHeader = false, children
           { href: `${home}/about`, label: copy.navbar.about },
         ]}
         quickLinks={[
-          { href: `${home}#blog`, label: copy.blog.title },
-          { href: `${home}#guest-reviews`, label: copy.footer.reviews },
+          { href: `${home}/blog`, label: copy.blog.title },
+          { href: `${home}/tour-packages`, label: copy.tourPackages.title },
         ]}
         languages={supportedLocales.map((locale) => ({
           code: locale,

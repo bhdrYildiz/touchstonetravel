@@ -32,6 +32,9 @@ type CatalogProps = {
   };
 };
 
+const sectionButton =
+  "btn border-off-white/50 text-off-white hover:bg-off-white/10 focus-visible:outline-off-white";
+
 export function Experiences({ experiences, allHref, copy }: CatalogProps) {
   const [filter, setFilter] = useState<"all" | Tour["kind"]>("all");
   const filters = [
@@ -42,31 +45,35 @@ export function Experiences({ experiences, allHref, copy }: CatalogProps) {
   const visible = experiences.filter(({ kind }) => filter === "all" || kind === filter);
 
   return (
-    <section aria-labelledby="experience-catalog" className="border-t border-sand bg-off-white px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
+    <section aria-labelledby="experience-catalog" className="bg-navy px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <h2 id="experience-catalog" className="text-3xl leading-tight font-bold tracking-tight text-navy sm:text-5xl">
+            <h2 id="experience-catalog" className="text-3xl leading-tight font-bold tracking-tight text-off-white sm:text-5xl">
               {copy.title}
             </h2>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-ink sm:text-lg">{copy.description}</p>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-sand sm:text-lg">{copy.description}</p>
           </div>
-          <Link href={allHref} className="btn btn-secondary gap-2">
+          <Link href={allHref} className={`${sectionButton} gap-2`}>
             {copy.viewAll}<FiArrowUpRight aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="mt-7 flex flex-wrap gap-2 border-b border-sand pb-4 sm:mt-9" role="group" aria-labelledby="experience-catalog">
+        <div className="mt-7 flex flex-wrap gap-2 border-b border-off-white/25 pb-4 sm:mt-9" role="group" aria-labelledby="experience-catalog">
           {filters.map(({ value, label }) => (
             <button key={value} type="button" aria-pressed={filter === value} aria-controls="experience-results"
               onClick={() => setFilter(value)}
-              className="btn btn-secondary cursor-pointer aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-off-white">
+              className={`${sectionButton} cursor-pointer aria-pressed:border-apricot aria-pressed:bg-apricot aria-pressed:text-navy aria-pressed:hover:bg-apricot`}>
               {label}
             </button>
           ))}
         </div>
 
-        <ul id="experience-results" className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul
+          key={filter}
+          id="experience-results"
+          className="mt-6 grid gap-5 [--reveal-offset:0.5rem] motion-safe:animate-[scroll-reveal-rise_350ms_ease-out_both] sm:grid-cols-2 lg:grid-cols-3"
+        >
           {visible.map((experience) => (
             <li key={experience.id} className="min-w-0">
               <article className="group flex h-full flex-col border border-sand bg-white">

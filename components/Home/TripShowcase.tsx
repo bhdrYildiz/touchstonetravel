@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCarouselEdges } from "./useCarouselEdges";
+import { useCarouselEdges } from "@/hooks/useCarouselEdges";
 
 type TripShowcaseProps = {
   copy: {
@@ -69,22 +69,29 @@ export function TripShowcase({ copy, trips }: TripShowcaseProps) {
         >
           {trips.map((trip) => (
             <li key={trip.href} className="flex min-w-0 shrink-0 basis-[82%] snap-start sm:basis-[45%] lg:basis-[41%] xl:basis-[30%]">
-              <Link href={trip.href} className="group flex w-full flex-col border border-off-white/25 bg-navy focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-off-white">
-                <div className="relative aspect-[3/4] overflow-hidden bg-sand">
+              <Link href={trip.href} className="trip-showcase-card group relative isolate flex min-h-[clamp(27rem,42vw,37rem)] w-full flex-col justify-end overflow-hidden border border-off-white/20 bg-black focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-off-white">
+                <div className="absolute inset-0 -z-10 overflow-hidden bg-sand after:absolute after:inset-0 after:bg-linear-to-t after:from-black/80 after:via-black/30 after:to-transparent">
                   <Image
                     src={trip.image}
                     alt=""
                     fill
-                    sizes="(min-width: 1280px) 23vw, (min-width: 640px) 45vw, 82vw"
-                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
+                    sizes="(min-width: 1280px) 23vw, (min-width: 1024px) 31vw, (min-width: 640px) 45vw, 82vw"
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
                   />
                 </div>
-                <div className="flex flex-1 flex-col items-start px-4 py-5 sm:px-5">
+                <div className="flex flex-col items-start p-5 sm:p-6">
                   <p className="text-xs font-semibold tracking-widest text-sand uppercase">{trip.destination}</p>
-                  <h3 className="mt-2 mb-5 text-xl leading-snug font-semibold text-off-white sm:text-2xl">{trip.title}</h3>
-                  {trip.summary && <p className="mb-5 leading-relaxed text-sand">{trip.summary}</p>}
-                  <span className="mt-auto inline-flex min-h-11 items-center gap-3 border border-off-white/65 px-3 text-sm font-semibold group-hover:bg-off-white group-hover:text-navy">
-                    {copy.view} <span aria-hidden="true">→</span>
+                  <h3 className="mt-2 text-xl leading-snug font-semibold text-off-white sm:text-2xl">{trip.title}</h3>
+                  {trip.summary && (
+                    <div className="trip-showcase-summary">
+                      <div className="min-h-0 overflow-hidden">
+                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-off-white">{trip.summary}</p>
+                      </div>
+                    </div>
+                  )}
+                  <span className="mt-4 inline-flex min-h-11 items-center gap-3 border border-off-white/65 px-3 text-sm font-semibold group-hover:bg-off-white group-hover:text-black group-focus-visible:bg-off-white group-focus-visible:text-black motion-safe:transition-colors motion-safe:duration-300">
+                    {copy.view}
+                    <span aria-hidden="true" className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1">→</span>
                   </span>
                 </div>
               </Link>
