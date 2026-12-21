@@ -29,7 +29,7 @@ export const fr: typeof en = {
         "MICE, DMC, FTI, tourisme réceptif, voyages de noces, hébergement, activités et transferts.",
       ],
     },
-    experts: { eyebrow: "Sincérité, qualité et expérience", title: "Nous sommes spécialistes du tourisme", alt: "Bateaux dans le vieux port d’Antalya" },
+    experts: { title: "Nous sommes spécialistes du tourisme", alt: "Bateaux dans le vieux port d’Antalya" },
     planningTitle: "Trouvez le voyage qui vous convient",
     planningDescription: "Commencez par un lieu que vous aimeriez voir. Explorez les étapes de chaque itinéraire, puis choisissez les dates et le rythme qui conviennent à votre groupe.",
     destination: { title: "Choisissez une destination", description: "Commencez par un lieu que vous rêvez de visiter ou comparez les régions selon le voyage que vous envisagez." },
@@ -60,7 +60,6 @@ export const fr: typeof en = {
     packageAnswer: "Avant de vous organiser, demandez quelles prestations et quels frais sont inclus. Indiquez la date et la taille de votre groupe pour que l’équipe puisse vous conseiller.",
     quickFacts: "L’excursion en bref",
     plans: "Programme et prestations",
-    routeStops: "Étapes de l’itinéraire",
     confirm: "À confirmer avec Touchstone",
     admission: "Entrées et billets",
     transport: "Transport et prise en charge à l’hôtel",
@@ -186,7 +185,6 @@ export const fr: typeof en = {
       description: "Des vallées de Cappadoce à Konya, Pamukkale, Éphèse et Pergame. Le voyage se termine à Istanbul, entre palais, bazars et croisière sur le Bosphore.",
       highlights: ["Cappadoce", "Konya", "Pamukkale", "Éphèse et Pergame", "Istanbul"],
     },
-    inquire: "Se renseigner sur ce voyage",
   },
   homeCta: { title: "Et si vous partiez ?", description: "Commencez par un lieu que vous rêvez de visiter et trouvez une excursion adaptée à votre projet.", imageAlt: "Bateaux dans le vieux port d’Antalya" },
   blog: {
@@ -215,5 +213,5 @@ export const fr: typeof en = {
     submit: "Rechercher des excursions", noResults: "Aucune excursion ne correspond à cette recherche.",
     availabilityNote: "Les dates et le nombre de voyageurs sont des préférences. La disponibilité est confirmée séparément.",
   },
-  planTrip: "Planifiez votre voyage", explore: "Explorer les excursions", sample: "Exemple d’itinéraire", back: "Retour aux excursions",
+  planTrip: "Planifiez votre voyage", explore: "Explorer les excursions", back: "Retour aux excursions",
 };

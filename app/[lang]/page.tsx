@@ -1,17 +1,18 @@
 import { notFound } from "next/navigation";
-import { Hero } from "@/components/Home/Hero/Hero";
-import { SiteLayout } from "@/components/Layout/SiteLayout";
-import { Experiences } from "@/components/Home/Experiences";
-import { Destinations } from "@/components/Home/Destinations";
-import { TripShowcase } from "@/components/Home/TripShowcase";
-import { TourPackages } from "@/components/Home/TourPackages";
-import { Blog } from "@/components/Home/Blog";
-import { CallToAction } from "@/components/Home/CallToAction";
+import { Reviews } from "@/components/sections/Reviews";
+import { WhyUs } from "@/components/sections/WhyUs";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { TripShowcase } from "@/components/travel/TripShowcase";
 import { posts } from "@/data/blog";
-import { Reviews } from "@/components/Home/Reviews";
-import { WhyUs } from "@/components/WhyUs";
-import { destinations, homeTours, tourPath, tours, type Tour } from "@/data/tours";
+import { reviewsForLocale } from "@/data/reviews";
+import { destinations, homeTours, tourPath, tours, type Tour } from "@/data/tours/catalog";
 import { isLocale, messages } from "@/i18n/locales";
+import { BlogSection } from "./_components/BlogSection";
+import { CallToAction } from "./_components/CallToAction";
+import { Experiences } from "./_components/Experiences";
+import { FeaturedDestinations } from "./_components/FeaturedDestinations";
+import { Hero } from "./_components/Hero";
+import { TourPackages } from "./_components/TourPackages";
 
 export const instant = false;
 
@@ -47,8 +48,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <SiteLayout overlayHeader lang={lang} languagePath={(locale) => `/${locale}`}>
       <main className="flex-1">
-        <Hero lang={lang} />
-        <Destinations lang={lang} />
+        <Hero
+          lang={lang}
+          copy={{
+            title: copy.title,
+            description: copy.description,
+            playVideo: copy.playVideo,
+            pauseVideo: copy.pauseVideo,
+            search: copy.search,
+          }}
+          destinationOptions={Object.entries(destinations).map(([value, labels]) => ({ value, label: labels[lang] }))}
+        />
+        <FeaturedDestinations lang={lang} />
         <TripShowcase
           copy={copy.tripShowcase}
           trips={itineraries.map((tour) => {
@@ -62,9 +73,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           allHref={`/${lang}/tours`}
           experiences={featuredExperiences.map(toCard)}
         />
-        <Reviews lang={lang} />
+        <Reviews {...reviewsForLocale(lang)} />
         <TourPackages lang={lang} />
-        <Blog
+        <BlogSection
           copy={copy.blog}
           allHref={`/${lang}/blog`}
           posts={posts.map(({ image, translations }) => ({
@@ -73,7 +84,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             href: `/${lang}/blog/${translations[lang].slug}`,
           }))}
         />
-        <CallToAction lang={lang} />
+        <CallToAction
+          title={copy.homeCta.title}
+          description={copy.homeCta.description}
+          action={{ href: `/${lang}/plan-your-trip`, label: copy.planTrip }}
+          image={{ src: destinations.antalya.image, alt: copy.homeCta.imageAlt }}
+        />
       </main>
     </SiteLayout>
   );

@@ -3,12 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FiArrowRight } from "react-icons/fi";
-import { PageHero } from "@/components/Layout/PageHero";
-import { SiteLayout } from "@/components/Layout/SiteLayout";
+import { PageHero } from "@/components/site/PageHero";
+import { SiteLayout } from "@/components/site/SiteLayout";
 import { blogAuthor, blogTopics, posts } from "@/data/blog";
-import { destinations } from "@/data/tours";
+import { destinations } from "@/data/tours/catalog";
 import { isLocale, messages, type Locale } from "@/i18n/locales";
-import { BlogLayout } from "./BlogLayout";
+import { BlogLayout } from "./_components/BlogLayout";
 
 type BlogPageProps = {
   params: Promise<{ lang: string }>;

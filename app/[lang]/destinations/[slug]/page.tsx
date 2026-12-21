@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowDown, FiArrowLeft, FiArrowUpRight, FiChevronDown, FiMapPin } from "react-icons/fi";
-import { TripShowcase } from "@/components/Home/TripShowcase";
-import { SiteLayout } from "@/components/Layout/SiteLayout";
+import { TripShowcase } from "@/components/travel/TripShowcase";
+import { SiteLayout } from "@/components/site/SiteLayout";
 import { destinationPhotoPath, destinationPhotos, destinationStories, tourPhoto } from "@/data/destinations";
-import { destinations, tourPath, tours } from "@/data/tours";
+import { destinations, tourPath, tours } from "@/data/tours/catalog";
 import { isLocale, messages, type Locale } from "@/i18n/locales";
 
 type DestinationKey = keyof typeof destinations;

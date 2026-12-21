@@ -25,14 +25,16 @@ Tarih ve kişi sayısı arama tercihi olarak taşınıyor. Katalog statik demo v
 | Yer | Sorumluluk |
 | --- | --- |
 | `app/[lang]/` | Dil bazlı layout, sayfalar ve rota metadatası |
-| `app/[lang]/about/` | `StorySections.tsx` görünürlük geçişini, `TripPlanning.tsx` üst üste kayan kartları yönetir |
-| `app/[lang]/destinations/` | Liste ve `[slug]` detay rotası. `RouteIdeas.tsx` rota fikirleri ve CTA, `Seasons.tsx` yatay mevsim seçkisi |
-| `components/Home/` | Ana sayfa bölümleri. `TripShowcase.tsx` destinasyon detayında da kullanılır |
-| `components/Home/Hero/` | Video, arama formu ve Radix/DayPicker seçim kontrolleri |
-| `components/Layout/` | Ortak `SiteLayout`, `Navbar` ve `Footer` |
-| `components/WhyUs.tsx` | Ana sayfa ve Hakkımızda için ortak dört kartlı bölüm |
-| `data/` | `tours.ts` destinasyon adları, görseller ve tur kataloğu. `activities.ts` aktiviteler. `destinations.ts` iki dilli bölge anlatıları ve duraklar. `reviews.ts` yorumlar. `blog.ts` yazılar |
-| `i18n/` | `locales.ts` desteklenen diller ve varsayılan dil. `messages/en.ts` ve `messages/tr.ts` arayüz metinleri |
+| `app/[lang]/_components/` | Ana sayfaya özel bölümler. Video, arama formu ve seçim kontrolleri `Hero.tsx` içinde |
+| `app/[lang]/<rota>/_components/` | Hakkımızda, Destinasyonlar, Blog ve Seyahat Planlama gibi rotalara ait bileşenler |
+| `components/site/` | Ortak site yerleşimi, menü, altbilgi, sayfa hero’su ve bölüm menüsü |
+| `components/sections/` | Birden fazla sayfada kullanılan yorumlar ve Neden Biz bölümü |
+| `components/travel/` | Ortak tur vitrini, paket listesi, galeri ve bilgi alma bileşenleri |
+| `data/tours/` | Tur kataloğu, destinasyon adları ve aktivite verileri |
+| `data/tour-packages/` | Paket kataloğu, programlar ve fiyat biçimlendirme |
+| `data/` | Destinasyon anlatıları, yorumlar, blog yazıları ve iletişim bilgileri |
+| `hooks/` | Tur vitrini, galeri ve yorumlarda kullanılan ortak kaydırma durumu |
+| `i18n/` | Desteklenen diller ve altı dilin arayüz metinleri |
 | `public/images/` | Kapak fotoğrafları, bölge görselleri, `video.mp4` ve `videoPoster.jpg` |
 
 ## Tasarım ve geliştirme kararları
@@ -43,13 +45,13 @@ Tarih ve kişi sayısı arama tercihi olarak taşınıyor. Katalog statik demo v
 - Tüm özel animasyon stilleri `app/globals.css` içinde. Hikâye geçişleri için `story-reveal-*`, üst üste kayan kartlar için `scroll-stack*`, kaydırmayla beliren öğeler için `scroll-reveal-*` sınıflarını yeniden kullan. Hareketi azaltma davranışını koru.
 - Sayfaya özel bölümleri ilgili rota altında, ortak bölümleri `components/` altında tut. Yeni bileşen dosyalarında kısa, anlaşılır ve tiresiz adlar kullan. Mevcut URL yapısını koru.
 - Kullanıcı destinasyon detaylarında anlamlı uzun metin, bölgeye özgü anlatı ve görsel ile metin arasında denge istiyor. Yorumlarda kullanıcı tarafından sağlanan içerikleri kullan.
-- Son sadeleştirmede yorumlar seçilen dile göre sunucuda hazırlandı. `ReviewCarousel.tsx` etkileşimi, `useCarouselEdges.ts` yorum ve tur vitrinlerindeki ortak ok durumunu yönetiyor. Arama ve menüdeki mevcut etkileşimleri koru.
+- Yorumlar `data/reviews.ts` içinde seçilen dile göre sunucuda hazırlanır. `components/sections/Reviews.tsx` karuseli, `hooks/useCarouselEdges.ts` kaydırma oklarının durumunu yönetir.
 
 ## İçerik ve dil ekleme
 
-Bölge fotoğrafını değiştirmek için dosyayı `public/images/` altına koy ve `data/tours.ts` içindeki `destinations` kaydının `image` alanını güncelle. Detay anlatısı ve açılır durak açıklamaları `data/destinations.ts` içinden geliyor. Ana sayfa seçkisi `homeTours`, tam katalog `tours` üzerinden besleniyor.
+Bölge fotoğrafını değiştirmek için dosyayı `public/images/` altına koy ve `data/tours/catalog.ts` içindeki `destinations` kaydının `image` alanını güncelle. Detay anlatısı ve açılır durak açıklamaları `data/destinations.ts` içinden geliyor. Ana sayfa seçkisi `homeTours`, tam katalog `tours` üzerinden besleniyor.
 
-Yeni dil için `i18n/locales.ts` dosyasına dil kodu ve görünen adı, `i18n/messages/` altına arayüz metinlerini ekle. Destinasyon adları ve anlatıları, tur ve blog çevirileri ile yorumları ilgili veri dosyalarında tamamla. Tur ve blog URL adları dile göre değişir. Destinasyon detayları iki dilde aynı bölge anahtarını kullanır. Takvim dil eşlemesi `components/Home/Hero/SearchControls.tsx` içindedir.
+Yeni dil için `i18n/locales.ts` dosyasına dil kodu ve görünen adı, `i18n/messages/` altına arayüz metinlerini ekle. Destinasyon adları ve anlatıları, tur ve blog çevirileri ile yorumları ilgili veri dosyalarında tamamla. Tur ve blog URL adları dile göre değişir. Destinasyon detayları aynı bölge anahtarını kullanır. Takvim dil eşlemesi `app/[lang]/_components/Hero.tsx` içindedir.
 
 ## Çalıştırma ve doğrulama
 
@@ -60,8 +62,9 @@ npm ci
 npm run dev
 ```
 
-- Son kontrolde TypeScript ve kullanılmayan bildirim kontrolleri geçti. Yorumların iki dilde sunucu HTML çıktısı değişiklik öncesiyle aynı çıktı. Ortak slider mantığının kenar, yeniden boyutlanma ve temizleme davranışları ayrıca sınandı.
-- Daha önce Hakkımızda, destinasyon listesi ve yedi detay rotası mobil ve masaüstünde tarayıcıda doğrulandı. Mevsim kaydırması, durakların klavyeyle açılması ve ilgili sayfa bağlantıları da sınandı.
-- En son çalıştırma denemesinde Next.js, Windows kullanıcı dizinindeki `lstat EPERM` hatası nedeniyle açılamadı. Son sadeleştirmenin tam sayfa görsel karşılaştırması ve üretim derlemesi doğrulanmayı bekliyor.
-- Çalışma ağacında commit edilmemiş değişiklikler ve yeni görseller var. Yeni bir işten önce `git status --short` ile durumu kontrol et.
+- Klasör düzenlemesinden sonra TypeScript, kullanılmayan bildirim ve ESLint kontrolleri geçti. Altı dildeki ana sayfalar dahil 18 rota yerel sunucuda açıldı. Üretilen HTML, geçici React kimlikleri ve derleme bağlantıları hariç önceki çıktıyla eşleşti.
 - Bazı sayfalarda `export const instant = false` mevcut. Bu ayar, bilinçli 404 davranışıyla Next.js anlık gezinme doğrulamasının önceki çakışmasını önlüyor.
+
+## Performans
+
+Klasör düzenlemesi için JavaScript paket boyutu ve yüklenme süresi karşılaştırılmadı. Ana sayfa hero’su tek dosyada toplandığında başlık ve açıklama da video ve aramayla birlikte istemci bileşenine geçti. Performans çalışmasına dönülürse önce üretim derlemesinde ana sayfanın JavaScript boyutunu ve tarayıcıdaki başlangıç maliyetini ölç.

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { PageHero } from "@/components/Layout/PageHero";
-import { SiteLayout } from "@/components/Layout/SiteLayout";
-import { TourPackageList } from "@/components/TourPackageList";
+import { PageHero } from "@/components/site/PageHero";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { TourPackageList } from "@/components/travel/TourPackageList";
 import { isLocale, messages } from "@/i18n/locales";
 
 type PackageListPageProps = { params: Promise<{ lang: string }> };

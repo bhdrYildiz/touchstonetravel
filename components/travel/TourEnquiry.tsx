@@ -18,10 +18,9 @@ type TourEnquiryProps = {
   copy: EnquiryCopy;
   guestsLabel: string;
   price?: { label: string; value: string };
-  embedded?: boolean;
 };
 
-export function TourEnquiry({ lang, title, copy, guestsLabel, price, embedded = false }: TourEnquiryProps) {
+export function TourEnquiry({ lang, title, copy, guestsLabel, price }: TourEnquiryProps) {
   const [date, setDate] = useState("");
   const [guests, setGuests] = useState("");
   const day = date ? new Date(`${date}T00:00:00Z`) : null;
@@ -34,10 +33,9 @@ export function TourEnquiry({ lang, title, copy, guestsLabel, price, embedded = 
     guests && `${guestsLabel}: ${guests}`,
   ].filter(Boolean).join("\n");
   const { whatsappHref, emailHref } = tripContactLinks(title, message);
-  const Card = embedded ? "section" : "aside";
 
   return (
-    <Card id="tour-contact" aria-labelledby="tour-contact-title" className={`scroll-mt-6 border border-sand border-t-2 border-t-apricot bg-white p-5 sm:p-6 ${embedded ? "" : "lg:sticky lg:top-6"}`}>
+    <section id="tour-contact" aria-labelledby="tour-contact-title" className="scroll-mt-6 border border-sand border-t-2 border-t-apricot bg-white p-5 sm:p-6">
       {price && (
         <div className="mb-4 border-b border-sand pb-4">
           <p className="text-sm font-semibold text-ink">{price.label}</p>
@@ -68,6 +66,6 @@ export function TourEnquiry({ lang, title, copy, guestsLabel, price, embedded = 
         </a>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-ink">{copy.enquiryDraft}</p>
-    </Card>
+    </section>
   );
 }

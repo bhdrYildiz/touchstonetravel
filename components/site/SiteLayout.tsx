@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { destinations } from "@/data/tours";
+import { destinations } from "@/data/tours/catalog";
 import { languageAbbreviations, languageNames, messages, supportedLocales, type Locale } from "@/i18n/locales";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
@@ -34,6 +34,7 @@ export function SiteLayout({ lang, languagePath, overlayHeader = false, children
         primaryLinks={[
           { href: `${home}/destinations`, label: copy.navbar.destinations },
           { href: `${home}/tours`, label: copy.navbar.experiences },
+          { href: `${home}/mice`, label: "MICE" },
           { href: `${home}/about`, label: copy.navbar.about },
         ]}
         quickLinks={[

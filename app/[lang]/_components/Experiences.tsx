@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { FiArrowUpRight, FiMapPin } from "react-icons/fi";
-import type { Tour } from "@/data/tours";
+import type { Tour } from "@/data/tours/catalog";
 
 type Experience = {
   id: string;

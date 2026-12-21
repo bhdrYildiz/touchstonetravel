@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { messages, type Locale } from "@/i18n/locales";
-import { destinations, homeTours } from "@/data/tours";
+import { destinations, homeTours } from "@/data/tours/catalog";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy";
 
-export function Destinations({ lang }: { lang: Locale }) {
+export function FeaturedDestinations({ lang }: { lang: Locale }) {
   const copy = messages[lang].featuredDestinations;
 
   return (

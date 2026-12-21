@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { SiteLayout } from "@/components/Layout/SiteLayout";
-import { destinations, type Tour } from "@/data/tours";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { destinations, type Tour } from "@/data/tours/catalog";
 import { isLocale, messages } from "@/i18n/locales";
 
 const photoCredits = {

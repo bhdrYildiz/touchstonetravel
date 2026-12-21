@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
-import { SiteLayout } from "@/components/Layout/SiteLayout";
+import { SiteLayout } from "@/components/site/SiteLayout";
 import { destinationPhotoPath, destinationPhotos } from "@/data/destinations";
-import { destinations, tours, type Tour } from "@/data/tours";
+import { destinations, tours, type Tour } from "@/data/tours/catalog";
 import { isLocale, messages } from "@/i18n/locales";
-import { TripPlanner } from "./TripPlanner";
+import { TripPlanner } from "./_components/TripPlanner";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/plan-your-trip">) {
   const { lang } = await params;

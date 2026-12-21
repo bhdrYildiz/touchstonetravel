@@ -24,7 +24,7 @@ function centreCard(list: HTMLUListElement, index: number, behavior: ScrollBehav
   });
 }
 
-export function Blog({ posts, copy, allHref }: BlogProps) {
+export function BlogSection({ posts, copy, allHref }: BlogProps) {
   const track = useRef<HTMLUListElement>(null);
   const firstActive = Math.min(1, posts.length - 1);
   const [active, setActive] = useState(firstActive);

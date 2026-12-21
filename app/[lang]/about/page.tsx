@@ -2,15 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowUpRight } from "react-icons/fi";
-import { Reviews } from "@/components/Home/Reviews";
-import { PageHero } from "@/components/Layout/PageHero";
-import { SiteLayout } from "@/components/Layout/SiteLayout";
-import { WhyUs } from "@/components/WhyUs";
-import { destinations } from "@/data/tours";
+import { Reviews } from "@/components/sections/Reviews";
+import { reviewsForLocale } from "@/data/reviews";
+import { PageHero } from "@/components/site/PageHero";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { WhyUs } from "@/components/sections/WhyUs";
+import { destinations } from "@/data/tours/catalog";
 import { isLocale, messages } from "@/i18n/locales";
 
-import { TripPlanning } from "./TripPlanning";
-import { StorySections } from "./StorySections";
+import { TripPlanning } from "./_components/TripPlanning";
+import { StorySections } from "./_components/StorySections";
 
 export const instant = false;
 
@@ -76,7 +77,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
         <TripPlanning lang={lang} />
 
-        <Reviews lang={lang} />
+        <Reviews {...reviewsForLocale(lang)} />
 
         <section aria-labelledby="about-planning" className="bg-white px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 bg-navy px-6 py-8 text-off-white sm:px-10 sm:py-10">

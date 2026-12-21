@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
-import { TourPackageList } from "@/components/TourPackageList";
+import { TourPackageList } from "@/components/travel/TourPackageList";
 import { messages, type Locale } from "@/i18n/locales";
 
 export function TourPackages({ lang }: { lang: Locale }) {

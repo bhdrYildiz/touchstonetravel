@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FiArrowLeft, FiArrowUpRight, FiCheck, FiChevronDown, FiCompass, FiMap, FiMapPin, FiNavigation, FiSun, FiX } from "react-icons/fi";
-import { PageHero } from "@/components/Layout/PageHero";
-import { SectionNav } from "@/components/Layout/SectionNav";
-import { SiteLayout } from "@/components/Layout/SiteLayout";
-import { TourContact } from "@/components/TourContact";
-import { TourGallery } from "@/components/TourGallery";
-import { TourEnquiry } from "@/components/TourEnquiry";
+import { FiArrowLeft, FiArrowUpRight, FiCheck, FiChevronDown, FiCompass, FiHelpCircle, FiMap, FiMapPin, FiNavigation, FiSun, FiX } from "react-icons/fi";
+import { PageHero } from "@/components/site/PageHero";
+import { SectionNav } from "@/components/site/SectionNav";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { TourContact } from "@/components/travel/TourContact";
+import { TourGallery } from "@/components/travel/TourGallery";
+import { TourEnquiry } from "@/components/travel/TourEnquiry";
 import { destinationPhotoPath, tourPhoto } from "@/data/destinations";
-import { destinations, tourPath, tours } from "@/data/tours";
+import { destinations, tourPath, tours } from "@/data/tours/catalog";
+import { routeStops } from "@/data/tours/routes";
 import { isLocale, messages } from "@/i18n/locales";
 
 const sectionTitle = "scroll-mt-6 text-3xl font-bold tracking-tight text-navy sm:text-4xl";
@@ -55,14 +56,20 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
     .filter((src) => src !== heroImage)
     .slice(0, 4)
     .map((src) => ({ src, alt: "" }));
-  const paragraphs = details?.overview ?? [];
-  const stops = details?.stops ?? [];
+  const stops = details?.stops ?? routeStops(tour.id, lang);
+  const paragraphs = details?.overview ?? (stops.length ? [translation.itinerary] : []);
   const coverage = details?.coverage;
   const detailLabels = copy.tourPackages.details;
-  const questions = details?.questions ?? (coverage ? [] : [
-    { icon: "meeting", title: catalog.pickupQuestion, description: catalog.pickupAnswer },
-    { icon: "route", title: catalog.packageQuestion, description: catalog.packageAnswer },
-  ] as const);
+  const questions = details?.questions ?? [];
+  const planCards = coverage
+    ? [
+        { heading: detailLabels.includedLabel, items: coverage.included, icon: FiCheck },
+        { heading: detailLabels.excludedLabel, items: coverage.excluded, icon: FiX },
+      ]
+    : [
+        { heading: catalog.itinerary, items: stops.map(stop => stop.title), icon: FiMapPin },
+        { heading: catalog.confirm, items: [catalog.admission, catalog.transport, catalog.guide, catalog.meals, catalog.timing], icon: FiHelpCircle },
+      ];
   const facts = [
     { label: copy.search.destination, value: destination, Icon: FiMapPin, href: `/${lang}/destinations/${tour.destination}` },
     { label: catalog.kind, value: kindLabel, Icon: FiCompass },
@@ -157,32 +164,20 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
 
               <section aria-labelledby="tour-plans-title">
                 <h2 id="tour-plans-title" className={sectionTitle}>{catalog.plans}</h2>
-                {coverage ? (
-                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                    {[
-                      { heading: detailLabels.includedLabel, items: coverage.included, icon: FiCheck },
-                      { heading: detailLabels.excludedLabel, items: coverage.excluded, icon: FiX },
-                    ].map(({ heading, items, icon: Icon }) => (
-                      <div key={heading} className="min-w-0 border border-sand bg-white p-5">
-                        <h3 className="text-lg font-bold text-navy">{heading}</h3>
-                        <ul className="mt-3 space-y-3 text-sm leading-relaxed text-ink sm:text-base">
-                          {items.map((item) => (
-                            <li key={item} className="flex items-start gap-2">
-                              <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-apricot" />{item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="mt-4 border-l-2 border-apricot bg-white p-4 sm:p-5">
-                    <h3 className="font-semibold text-navy">{catalog.confirm}</h3>
-                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink">
-                      {[catalog.admission, catalog.transport, catalog.guide, catalog.meals, catalog.timing].map((label) => <li key={label}>{label}</li>)}
-                    </ul>
-                  </div>
-                )}
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {planCards.map(({ heading, items, icon: Icon }) => (
+                    <div key={heading} className="min-w-0 border border-sand bg-white p-5">
+                      <h3 className="text-lg font-bold text-navy">{heading}</h3>
+                      <ul className="mt-3 space-y-3 text-sm leading-relaxed text-ink sm:text-base">
+                        {items.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <Icon aria-hidden="true" className="mt-1 size-4 shrink-0 text-apricot" />{item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </section>
 
               {questions.length > 0 && (
@@ -207,7 +202,6 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
               )}
 
               <TourGallery
-                embedded
                 title={catalog.gallery}
                 previous={catalog.previousPhoto}
                 next={catalog.nextPhoto}
@@ -217,7 +211,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
               <Link href={regionTours} className="btn btn-secondary gap-2">{catalog.otherTours}<FiArrowUpRight aria-hidden="true" /></Link>
             </div>
             <aside className="min-w-0 space-y-4 lg:sticky lg:top-6">
-              <TourEnquiry embedded lang={lang} title={translation.title} copy={catalog} guestsLabel={copy.search.guests} />
+              <TourEnquiry lang={lang} title={translation.title} copy={catalog} guestsLabel={copy.search.guests} />
               <TourContact id="tour-contact-details" title={detailLabels.contact} />
             </aside>
           </div>

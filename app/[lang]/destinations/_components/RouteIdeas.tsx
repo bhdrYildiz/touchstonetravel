@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight, FiMapPin } from "react-icons/fi";
-import { destinations } from "@/data/tours";
+import { destinations } from "@/data/tours/catalog";
 import { messages, type Locale } from "@/i18n/locales";
 import { Seasons } from "./Seasons";
 

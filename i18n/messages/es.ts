@@ -29,7 +29,7 @@ export const es: typeof en = {
         "MICE, DMC, FTI, turismo receptivo, lunas de miel, alojamiento, actividades y traslados.",
       ],
     },
-    experts: { eyebrow: "Cercanía, calidad y experiencia", title: "Somos especialistas en turismo", alt: "Barcos en el puerto antiguo de Antalya" },
+    experts: { title: "Somos especialistas en turismo", alt: "Barcos en el puerto antiguo de Antalya" },
     planningTitle: "Encuentra el viaje que mejor encaja contigo",
     planningDescription: "Empieza por un lugar que te apetezca conocer. Explora las paradas de cada ruta y elige las fechas y el ritmo que mejor se adapten a tu grupo.",
     destination: { title: "Elige un destino", description: "Empieza por un lugar que siempre hayas querido visitar o compara regiones según el viaje que tienes en mente." },
@@ -60,7 +60,6 @@ export const es: typeof en = {
     packageAnswer: "Antes de cerrar tus planes, pregunta qué servicios y gastos están incluidos. Indica la fecha y el tamaño del grupo para que el equipo pueda orientarte.",
     quickFacts: "La excursión de un vistazo",
     plans: "Programa y servicios incluidos",
-    routeStops: "Paradas del itinerario",
     confirm: "Confirma con Touchstone",
     admission: "Entradas y gastos de acceso",
     transport: "Transporte y recogida en el hotel",
@@ -186,7 +185,6 @@ export const es: typeof en = {
       description: "Viaja desde los valles de Capadocia a Konya, Pamukkale, Éfeso y Pérgamo. Termina en Estambul, entre palacios, bazares y un paseo por el Bósforo.",
       highlights: ["Capadocia", "Konya", "Pamukkale", "Éfeso y Pérgamo", "Estambul"],
     },
-    inquire: "Consultar este viaje",
   },
   homeCta: { title: "¿Cuál es tu próximo destino?", description: "Empieza por un lugar que siempre hayas querido conocer y encuentra una excursión que encaje con tus planes.", imageAlt: "Barcos en el puerto antiguo de Antalya" },
   blog: {
@@ -215,5 +213,5 @@ export const es: typeof en = {
     submit: "Buscar excursiones", noResults: "No hay experiencias que coincidan con tu búsqueda.",
     availabilityNote: "Las fechas y el número de viajeros son preferencias. La disponibilidad se confirma por separado.",
   },
-  planTrip: "Planifica tu viaje", explore: "Explorar excursiones", sample: "Ejemplo de itinerario", back: "Volver a las excursiones",
+  planTrip: "Planifica tu viaje", explore: "Explorar excursiones", back: "Volver a las excursiones",
 };

@@ -29,7 +29,7 @@ export const de: typeof en = {
         "MICE, DMC, FTI, Incoming-Tourismus, Hochzeitsreisen, Hotelaufenthalte, Aktivitäten und Transfers.",
       ],
     },
-    experts: { eyebrow: "Herzlichkeit, Qualität und Erfahrung", title: "Wir sind Ihr Team für Reisen in die Türkei", alt: "Boote im alten Hafen von Antalya" },
+    experts: { title: "Wir sind Ihr Team für Reisen in die Türkei", alt: "Boote im alten Hafen von Antalya" },
     planningTitle: "Finden Sie die passende Reise",
     planningDescription: "Beginnen Sie mit einem Ort, den Sie gern sehen möchten. Erkunden Sie die Stationen der Routen und wählen Sie anschließend Termine und ein Tempo, die für Ihre Reisegruppe passen.",
     destination: { title: "Reiseziel auswählen", description: "Beginnen Sie mit einem Wunschziel oder vergleichen Sie Regionen, um die passende für Ihre Reise zu finden." },
@@ -60,7 +60,6 @@ export const de: typeof en = {
     packageAnswer: "Erkundigen Sie sich vor der Planung, welche Leistungen und Gebühren enthalten sind. Geben Sie Ihren Wunschtermin und die Gruppengröße an, damit das Team Sie beraten kann.",
     quickFacts: "Die Tour auf einen Blick",
     plans: "Programm und Leistungen",
-    routeStops: "Stationen der Tour",
     confirm: "Mit Touchstone klären",
     admission: "Eintrittspreise und Tickets",
     transport: "Transport und Abholung am Hotel",
@@ -186,7 +185,6 @@ export const de: typeof en = {
       description: "Von Kappadokiens Tälern führt die Reise über Konya, Pamukkale, Ephesos und Pergamon nach Istanbul. Dort warten Paläste, Basare und eine Bosporusfahrt.",
       highlights: ["Kappadokien", "Konya", "Pamukkale", "Ephesos und Pergamon", "Istanbul"],
     },
-    inquire: "Reise anfragen",
   },
   homeCta: { title: "Wohin als Nächstes?", description: "Beginnen Sie mit einem Ort, den Sie schon immer sehen wollten, und finden Sie eine passende Tour.", imageAlt: "Boote im alten Hafen von Antalya" },
   blog: {
@@ -215,5 +213,5 @@ export const de: typeof en = {
     submit: "Touren suchen", noResults: "Zu dieser Suche wurden keine Touren gefunden.",
     availabilityNote: "Die Termine und die Anzahl der Reisenden sind Planungswünsche. Die Verfügbarkeit wird separat bestätigt.",
   },
-  planTrip: "Reise planen", explore: "Touren entdecken", sample: "Beispielroute", back: "Zurück zu den Touren",
+  planTrip: "Reise planen", explore: "Touren entdecken", back: "Zurück zu den Touren",
 };

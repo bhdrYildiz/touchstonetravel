@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/locales";
-import { destinations } from "./tours";
+import { destinations } from "./tours/catalog";
 
 export const blogAuthor = "Touchstone Travel";
 

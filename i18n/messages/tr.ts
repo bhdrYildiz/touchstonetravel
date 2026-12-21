@@ -28,7 +28,6 @@ export const tr = {
       ],
     },
     experts: {
-      eyebrow: "Samimiyet, Kalite, Deneyim…",
       title: "Biz turizm uzmanıyız!",
       alt: "Antalya Kaleiçi Limanı’ndaki tekneler",
     },
@@ -86,7 +85,6 @@ export const tr = {
     packageAnswer: "Planınızı kesinleştirmeden önce hangi hizmetlerin ve ücretlerin kapsama girdiğini sorun. Ekibin size uygun bilgi verebilmesi için tarih ve kişi sayısını paylaşın.",
     quickFacts: "Bir bakışta tur",
     plans: "Tur programı ve kapsamı",
-    routeStops: "Programdaki duraklar",
     confirm: "Touchstone ile teyit edin",
     admission: "Giriş ücretleri ve biletler",
     transport: "Ulaşım ve otelden alım",
@@ -285,7 +283,6 @@ export const tr = {
       description: "Kapadokya’nın vadilerinden Konya’ya, Pamukkale’nin travertenlerinden Efes ve Bergama’ya uzanan rota, İstanbul’da saraylar, çarşılar ve bir Boğaz gezisiyle tamamlanıyor.",
       highlights: ["Kapadokya", "Konya", "Pamukkale", "Efes ve Bergama", "İstanbul"],
     },
-    inquire: "Paket hakkında bilgi al",
   },
   homeCta: {
     title: "Bir sonraki rotanız neresi?",
@@ -347,5 +344,5 @@ export const tr = {
     availabilityNote: "Tarihler ve kişi sayısı tercih olarak gösteriliyor. Müsaitlik henüz doğrulanmadı.",
   },
   planTrip: "Seyahatini Planla",
-  explore: "Turları Keşfet", sample: "Örnek gezi programı", back: "Turlara dön",
+  explore: "Turları Keşfet", back: "Turlara dön",
 };

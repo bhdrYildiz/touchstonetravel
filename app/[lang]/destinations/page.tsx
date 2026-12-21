@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowUpRight } from "react-icons/fi";
-import { PageHero } from "@/components/Layout/PageHero";
-import { SiteLayout } from "@/components/Layout/SiteLayout";
-import { destinations } from "@/data/tours";
+import { PageHero } from "@/components/site/PageHero";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { destinations } from "@/data/tours/catalog";
 import { isLocale, messages } from "@/i18n/locales";
-import { RouteIdeas } from "./RouteIdeas";
+import { RouteIdeas } from "./_components/RouteIdeas";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/destinations">) {
   const { lang } = await params;

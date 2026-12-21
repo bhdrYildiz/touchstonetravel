@@ -1,4 +1,4 @@
-import type { Tour } from "./tours";
+import type { Tour } from "./catalog";
 
 export const cappadociaBalloon: Tour = {
   id: "balloon",

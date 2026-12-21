@@ -2,18 +2,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FiArrowLeft, FiCalendar, FiCheck, FiChevronDown, FiClock, FiCompass, FiHeadphones, FiMapPin, FiPackage, FiX } from "react-icons/fi";
-import { Reviews } from "@/components/Home/Reviews";
-import { PageHero } from "@/components/Layout/PageHero";
-import { SectionNav } from "@/components/Layout/SectionNav";
-import { SiteLayout } from "@/components/Layout/SiteLayout";
-import { TourContact } from "@/components/TourContact";
-import { TourEnquiry } from "@/components/TourEnquiry";
-import { TourGallery } from "@/components/TourGallery";
-import { beautiesProgram } from "@/data/beauties-program";
-import { istanbulCappadociaProgram } from "@/data/istanbul-cappadocia-program";
-import { magnificentProgram } from "@/data/magnificent-program";
-import { formatPrice, packagePrices } from "@/data/pricing";
-import { packageDuration, tourPackages } from "@/data/tour-packages";
+import { Reviews } from "@/components/sections/Reviews";
+import { reviewsForLocale } from "@/data/reviews";
+import { PageHero } from "@/components/site/PageHero";
+import { SectionNav } from "@/components/site/SectionNav";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { TourContact } from "@/components/travel/TourContact";
+import { TourEnquiry } from "@/components/travel/TourEnquiry";
+import { TourGallery } from "@/components/travel/TourGallery";
+import { beautiesProgram } from "@/data/tour-packages/beauties-program";
+import { istanbulCappadociaProgram } from "@/data/tour-packages/istanbul-cappadocia-program";
+import { magnificentProgram } from "@/data/tour-packages/magnificent-program";
+import { formatPrice, packagePrices } from "@/data/tour-packages/pricing";
+import { packageDuration, tourPackages } from "@/data/tour-packages/catalog";
 import { isLocale, messages } from "@/i18n/locales";
 
 type PackagePageProps = { params: Promise<{ lang: string; slug: string }> };
@@ -166,7 +167,6 @@ async function TourPackageDetails({ params }: PackagePageProps) {
               </div>
 
               <TourGallery
-                embedded
                 title={labels.gallery}
                 previous={tourCatalog.previousPhoto}
                 next={tourCatalog.nextPhoto}
@@ -177,7 +177,6 @@ async function TourPackageDetails({ params }: PackagePageProps) {
 
             <aside className="min-w-0 space-y-4 lg:sticky lg:top-6">
               <TourEnquiry
-                embedded
                 lang={lang}
                 title={title}
                 guestsLabel={search.guests}
@@ -198,7 +197,7 @@ async function TourPackageDetails({ params }: PackagePageProps) {
             </aside>
           </div>
         </div>
-        <Reviews lang={lang} />
+        <Reviews {...reviewsForLocale(lang)} />
       </main>
     </SiteLayout>
   );

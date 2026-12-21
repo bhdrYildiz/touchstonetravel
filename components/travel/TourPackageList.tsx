@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight, FiClock, FiMapPin } from "react-icons/fi";
-import { packageDuration, tourPackages } from "@/data/tour-packages";
+import { packageDuration, tourPackages } from "@/data/tour-packages/catalog";
 import { messages, type Locale } from "@/i18n/locales";
 
 export function TourPackageList({ lang, stacked = false }: { lang: Locale; stacked?: boolean }) {

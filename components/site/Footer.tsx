@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { destinations } from "@/data/tours";
+import { brandName } from "@/data/brand";
+import { destinations } from "@/data/tours/catalog";
 import { messages, type Locale } from "@/i18n/locales";
 
 const featuredDestinations = ["cappadocia", "istanbul", "fethiye", "cyprus"] as const;
@@ -13,6 +14,7 @@ export function Footer({ lang }: { lang: Locale }) {
   const links = [
     { href: home, label: copy.home },
     { href: tourList, label: copy.tours },
+    { href: `${home}/mice`, label: "MICE & DMC" },
     { href: `${home}/blog`, label: copy.blog.title },
     { href: `${home}#guest-reviews`, label: copy.footer.reviews },
   ];
@@ -26,7 +28,7 @@ export function Footer({ lang }: { lang: Locale }) {
               href={home}
               className="inline-flex min-h-11 items-center text-2xl font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-off-white sm:text-4xl"
             >
-              Explore Türkiye
+              {brandName}
             </Link>
             <p className="mt-4 max-w-[32ch] leading-relaxed text-sand sm:text-lg">{copy.footer.description}</p>
           </div>
@@ -55,7 +57,7 @@ export function Footer({ lang }: { lang: Locale }) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 border-t border-off-white/20 py-3 text-sm text-sand sm:py-5">
-          <p>© Explore Türkiye</p>
+          <p>© {brandName}</p>
           <Link href={`${home}/photo-credits`} className={footerLink}>{copy.featuredDestinations.photoCredits}</Link>
         </div>
       </div>

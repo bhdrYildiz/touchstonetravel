@@ -5,7 +5,7 @@ import { FaTripadvisor, FaWhatsapp } from "react-icons/fa";
 import { FiGlobe, FiMail, FiSearch } from "react-icons/fi";
 import { blogAuthor, blogTopics, posts } from "@/data/blog";
 import { travelContact } from "@/data/contact";
-import { destinations } from "@/data/tours";
+import { destinations } from "@/data/tours/catalog";
 import { messages, type Locale } from "@/i18n/locales";
 
 type BlogFilters = { query: string; selected?: (typeof blogTopics)[number] };

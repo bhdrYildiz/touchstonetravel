@@ -16,9 +16,15 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/[lang]/` contains localized routes. A route's private components live in its `_components/` folder.
+- `app/[lang]/_components/` contains home-only sections. Each section has one component file.
+- `components/site/` contains shared layout and navigation. `components/sections/` contains shared page sections, and `components/travel/` contains shared travel components.
+- `data/tours/` contains the experience catalog and activity data. `data/tour-packages/` contains package data and itineraries.
+- `i18n/messages/` contains interface copy. Custom styles live in `app/globals.css`.
+
+The site loads Urbanist and Manrope through `next/font`.
 
 ## Learn More
 

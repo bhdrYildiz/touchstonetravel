@@ -2,10 +2,150 @@
 
 import * as Popover from "@radix-ui/react-popover";
 import * as Select from "@radix-ui/react-select";
-import { useId, useState } from "react";
+import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { DayPicker, type DateRange } from "react-day-picker";
 import { de, enUS, es, fr, ru, tr } from "react-day-picker/locale";
-import type { Locale } from "@/i18n/locales";
+import type { Locale, messages } from "@/i18n/locales";
+
+export function Hero({ lang, copy, destinationOptions }: {
+  lang: Locale;
+  copy: Pick<(typeof messages)[Locale], "title" | "description" | "playVideo" | "pauseVideo" | "search">;
+  destinationOptions: { value: string; label: string }[];
+}) {
+  return (
+    <section
+      className="relative isolate grid min-h-svh items-center overflow-hidden bg-navy bg-cover bg-center"
+      style={{ backgroundImage: "url('/images/videoPoster.jpg')" }}
+    >
+      <HeroVideo playLabel={copy.playVideo} pauseLabel={copy.pauseVideo} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gray-800 opacity-70" />
+      <div className="relative mx-auto w-full max-w-6xl px-4 pt-28 pb-20 text-center sm:px-6 md:pt-32 md:pb-24">
+        <h1 className="mx-auto max-w-4xl text-4xl leading-[1.05] font-bold tracking-tight text-off-white sm:text-5xl lg:text-7xl">
+          {copy.title}
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-base text-off-white sm:text-lg">
+          {copy.description}
+        </p>
+        <TourSearch lang={lang} copy={copy.search} destinationOptions={destinationOptions} />
+      </div>
+    </section>
+  );
+}
+
+const playbackQuery = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
+
+function subscribe(listener: () => void) {
+  const media = window.matchMedia(playbackQuery);
+  media.addEventListener("change", listener);
+  return () => media.removeEventListener("change", listener);
+}
+
+function canPlayBackground() {
+  return window.matchMedia(playbackQuery).matches;
+}
+
+function HeroVideo({ playLabel, pauseLabel }: { playLabel: string; pauseLabel: string }) {
+  const enabled = useSyncExternalStore(subscribe, canPlayBackground, () => false);
+
+  return enabled ? <VideoPlayer playLabel={playLabel} pauseLabel={pauseLabel} /> : null;
+}
+
+function VideoPlayer({ playLabel, pauseLabel }: { playLabel: string; pauseLabel: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      void video.play().catch(() => setPlaying(false));
+    } else {
+      video.pause();
+    }
+  }
+
+  if (failed) return null;
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        src="/images/video.mp4"
+        poster="/images/videoPoster.jpg"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        aria-hidden="true"
+        autoPlay
+        muted
+        loop
+        playsInline
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setFailed(true)}
+      />
+      <button
+        type="button"
+        onClick={togglePlayback}
+        className="absolute right-6 bottom-6 z-10 min-h-11 border border-off-white px-4 text-sm font-semibold text-off-white bg-navy hover:bg-off-white hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-off-white"
+      >
+        {playing ? pauseLabel : playLabel}
+      </button>
+    </>
+  );
+}
+
+const field =
+  "min-w-0 border border-neutral-200 bg-white/55 px-3 pt-2.5 lg:border-0 lg:border-l lg:bg-transparent";
+
+function TourSearch({ lang, copy, destinationOptions }: {
+  lang: Locale;
+  copy: (typeof messages)[Locale]["search"];
+  destinationOptions: { value: string; label: string }[];
+}) {
+  return (
+    <form
+      id="tour-search"
+      action={`/${lang}/tours`}
+      aria-label={copy.submit}
+      className="mx-auto mt-8 grid max-w-5xl gap-2.5 border border-neutral-200 bg-off-white p-3 text-left text-ink shadow-xl sm:mt-10 sm:grid-cols-2 sm:gap-3 sm:p-4 lg:grid-cols-[1.15fr_2fr_1.15fr_auto] lg:items-stretch lg:gap-0"
+    >
+      <div className={`${field} lg:border-l-0`}>
+        <SearchSelect
+          label={copy.destination}
+          name="destination"
+          placeholder={copy.allDestinations}
+          options={destinationOptions}
+        />
+      </div>
+
+      <div className={`${field} flex flex-col justify-center py-2.5 sm:col-span-2 sm:row-start-2 lg:col-span-1 lg:row-start-auto`}>
+        <SearchDates lang={lang} start={copy.start} end={copy.end} choose={copy.chooseDate}
+          clear={copy.clearDates} done={copy.doneDates} />
+      </div>
+
+      <div className={field}>
+        <SearchSelect
+          label={copy.guests}
+          name="guests"
+          placeholder={copy.selectGuests}
+          options={Array.from({ length: 12 }, (_, index) => ({
+            value: String(index + 1),
+            label: String(index + 1),
+          }))}
+        />
+      </div>
+
+      <button
+        type="submit"
+        className="btn btn-primary min-h-13 cursor-pointer gap-3 px-5 whitespace-nowrap sm:col-span-2 lg:col-span-1 lg:ml-2 lg:self-center"
+      >
+        {copy.submit}
+        <span aria-hidden="true" className="text-lg leading-none">→</span>
+      </button>
+    </form>
+  );
+}
 
 const control =
   "flex min-h-11 w-full min-w-0 cursor-pointer items-center justify-between gap-2 bg-transparent text-left text-base font-medium text-ink outline-offset-2 focus-visible:outline focus-visible:outline-neutral-700";
@@ -30,7 +170,7 @@ function FieldIcon({ name }: { name: keyof typeof fieldIconPaths }) {
   );
 }
 
-export function SearchSelect({
+function SearchSelect({
   label,
   name,
   placeholder,
@@ -90,7 +230,7 @@ function dateValue(date: Date | undefined) {
   return `${year}-${month}-${day}`;
 }
 
-export function SearchDates({
+function SearchDates({
   lang,
   start,
   end,

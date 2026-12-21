@@ -8,14 +8,14 @@ import { useCarouselEdges } from "@/hooks/useCarouselEdges";
 const arrow =
   "inline-grid size-11 cursor-pointer place-items-center border border-navy text-navy transition-colors hover:bg-navy hover:text-off-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-navy";
 
-type ReviewCarouselProps = {
+type ReviewsProps = {
   title: string;
   previous: string;
   next: string;
   reviews: { id: string; date: string; dateLabel: string; group?: string; quote: string }[];
 };
 
-export function ReviewCarousel({ title, previous, next, reviews }: ReviewCarouselProps) {
+export function Reviews({ title, previous, next, reviews }: ReviewsProps) {
   const { trackRef, edges } = useCarouselEdges(reviews.length);
 
   function move(direction: number) {

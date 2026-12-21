@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiChevronDown, FiMenu, FiX } from "react-icons/fi";
+import { brandName } from "@/data/brand";
 
 type NavLink = { href: string; label: string };
 
@@ -83,8 +84,8 @@ export function Navbar({
       className={`z-30 border-b motion-safe:transition-colors motion-safe:duration-300 ${overlay ? "absolute inset-x-0 top-0" : "relative"} ${overlay && !menuOpen ? "border-off-white/35 text-off-white" : "border-sand bg-off-white text-navy"}`}
     >
       <div className="mx-auto grid h-18 max-w-[100rem] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 px-4 sm:gap-x-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
-        <Link href={home} onClick={close} className={`w-fit text-lg leading-tight font-bold tracking-tight sm:text-xl ${focus}`}>
-          Explore Türkiye
+        <Link href={home} onClick={close} className={`w-fit max-w-full text-base leading-tight font-bold tracking-tight text-balance sm:text-lg xl:text-xl ${focus}`}>
+          {brandName}
         </Link>
 
         <nav aria-label={copy.navigation} className="flex items-center gap-5 xl:gap-8">

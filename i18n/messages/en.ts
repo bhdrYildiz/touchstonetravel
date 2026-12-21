@@ -28,7 +28,6 @@ export const en = {
       ],
     },
     experts: {
-      eyebrow: "Sincerity, Quality, Experience…",
       title: "We are the Tourism Experts!",
       alt: "Boats at Antalya’s old harbour",
     },
@@ -86,7 +85,6 @@ export const en = {
     packageAnswer: "Ask which services and fees are included before you make arrangements. Mention your preferred date and group size so the team can advise you.",
     quickFacts: "Tour at a glance",
     plans: "Plan and inclusions",
-    routeStops: "On the itinerary",
     confirm: "Confirm with Touchstone",
     admission: "Entrance fees and tickets",
     transport: "Transport and hotel pickup",
@@ -285,7 +283,6 @@ export const en = {
       description: "Follow a route from Cappadocia’s valleys through Konya, Pamukkale, Ephesus and Pergamon. Finish in İstanbul with palaces, bazaars and a cruise on the Bosphorus.",
       highlights: ["Cappadocia", "Konya", "Pamukkale", "Ephesus and Pergamon", "İstanbul"],
     },
-    inquire: "Ask about this trip",
   },
   homeCta: {
     title: "Where to next?",
@@ -347,5 +344,5 @@ export const en = {
     availabilityNote: "Dates and guest count are preferences. Availability has not been confirmed.",
   },
   planTrip: "Plan Your Trip",
-  explore: "Explore Tours", sample: "Sample itinerary", back: "Back to tours",
+  explore: "Explore Tours", back: "Back to tours",
 };

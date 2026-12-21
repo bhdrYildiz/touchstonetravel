@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/locales";
-import { type destinations, tours, type Tour } from "./tours";
+import { type destinations, tours, type Tour } from "./tours/catalog";
 
 type DestinationStory = {
   bannerIntro: string;
