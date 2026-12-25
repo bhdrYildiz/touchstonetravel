@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { FiArrowDown, FiArrowLeft, FiArrowRight, FiArrowUp, FiCheck, FiMail, FiMapPin, FiMessageCircle } from "react-icons/fi";
+import { SiteSelect } from "@/components/site/SiteSelect";
 import { tripContactLinks } from "@/data/contact";
 import type { Locale, messages } from "@/i18n/locales";
 
@@ -21,8 +22,8 @@ type PlannerProps = {
   choices: Choice[];
 };
 
-const nightOptions = Array.from({ length: 31 }, (_, index) => index);
-const guestOptions = Array.from({ length: 30 }, (_, index) => index + 1);
+const nightOptions = Array.from({ length: 31 }, (_, index) => ({ value: String(index), label: String(index) }));
+const guestOptions = nightOptions.slice(1);
 const fieldClass = "min-h-12 min-w-0 border border-sand bg-white px-3 text-base text-navy focus-visible:outline-2 focus-visible:outline-offset-2";
 const orderButton = "inline-grid size-9 place-items-center border border-sand text-navy enabled:cursor-pointer enabled:hover:border-apricot focus-visible:outline-2 disabled:opacity-35";
 
@@ -138,14 +139,9 @@ export function TripPlanner({ lang, copy, choices }: PlannerProps) {
                     <h3 id={`stay-${stop.id}`} className="flex items-center gap-2 text-2xl font-bold text-navy"><FiMapPin aria-hidden="true" />{stop.name}</h3>
                     <label className="flex max-w-full items-center gap-3 text-sm font-semibold text-navy">
                       {copy.nightsLabel}
-                      <select value={stop.nights} aria-label={`${stop.name} · ${copy.nightsLabel}`}
-                        onChange={(event) => {
-                          const nights = Number(event.currentTarget.value);
-                          updateStop(stop.id, (item) => ({ ...item, nights }));
-                        }}
-                        className={`${fieldClass} w-20`}>
-                        {nightOptions.map((number) => <option key={number} value={number}>{number}</option>)}
-                      </select>
+                      <SiteSelect label={`${stop.name} · ${copy.nightsLabel}`} value={String(stop.nights)}
+                        onValueChange={(value) => updateStop(stop.id, (item) => ({ ...item, nights: Number(value) }))}
+                        options={nightOptions} className="max-w-20" />
                     </label>
                   </div>
                   <fieldset className="mt-4">
@@ -184,9 +180,8 @@ export function TripPlanner({ lang, copy, choices }: PlannerProps) {
               </label>
               <label className="grid gap-2 font-semibold text-navy">
                 {copy.guests}
-                <select value={guests} onChange={(event) => setGuests(Number(event.currentTarget.value))} className={`${fieldClass} w-full`}>
-                  {guestOptions.map((number) => <option key={number} value={number}>{number}</option>)}
-                </select>
+                <SiteSelect label={copy.guests} value={String(guests)} onValueChange={(value) => setGuests(Number(value))}
+                  options={guestOptions} />
               </label>
             </div>
           )}

@@ -82,6 +82,27 @@ export const de: typeof en = {
     planningTitle: "Planen Sie rund um Ihre Wunschziele",
     planningIntro: "Wählen Sie ein Reiseziel, wenn Sie schon eine Route im Kopf haben. Wenn Sie noch überlegen, vergleichen Sie einige Programme und schauen Sie, wo Sie gern länger bleiben würden.",
     itinerary: "So läuft die Tour ab", otherTours: "Weitere Erlebnisse in dieser Region",
+    tourFaq: {
+      title: "Häufige Fragen zu Touren",
+      questions: [
+        {
+          question: "Wie unterscheiden sich die Rote, Grüne und Blaue Tour in Kappadokien?",
+          answer: "Die Rote Tour verbindet die Feenkamine von Paşabağ und Zelve mit einer Töpferwerkstatt in Avanos. Die Grüne Tour führt in die unterirdische Stadt Kaymaklı und auf eine geführte Wanderung im Ihlara-Tal. Die Blaue Tour zeigt Mustafapaşa, Sobessos und das Soğanlı-Tal. Gehstrecken und Stufen stehen im jeweiligen Programm.",
+        },
+        {
+          question: "Bosporus-Bootsfahrt oder Tour auf der historischen Halbinsel?",
+          answer: "Bei der Bootsfahrt sehen Sie Istanbuls Sehenswürdigkeiten am Ufer vom Wasser aus. Die Tour auf der historischen Halbinsel beginnt in Sultanahmet und führt zu historischen Plätzen und Bauwerken. Vergleichen Sie die Stopps und die Dauer der beiden Angebote.",
+        },
+        {
+          question: "Welche Ausflüge in Antalya führen zu antiken Städten oder in die Natur?",
+          answer: "Perge und Aspendos bieten antike Bauwerke. Die Tour nach Side und Manavgat verbindet einen Spaziergang durch die antike Stadt mit einem Halt am Wasserfall. Für ein Erlebnis auf dem Wasser gibt es Rafting im Köprülü-Canyon. Fragen Sie vor der Terminwahl nach den Flussbedingungen und Teilnahmevoraussetzungen.",
+        },
+        {
+          question: "Sind Transfers, Mahlzeiten oder Eintrittskarten im Tourpreis enthalten?",
+          answer: "Das hängt von der Tour ab. Auf der Detailseite finden Sie die enthaltenen und ausgeschlossenen Leistungen. Fragen Sie bei der Buchungsanfrage nach, wenn Abholort, Mahlzeiten oder Eintritt unklar sind. Unser Team bestätigt den Leistungsumfang und den endgültigen Preis separat.",
+        },
+      ],
+    },
     faq: [
       { question: "Wie wähle ich zwischen einer Tour und einer Aktivität?", answer: "Wählen Sie eine Aktivität, wenn Sie sich auf ein Erlebnis konzentrieren möchten. Für mehrere Stationen an einem Tag lohnt sich ein Blick in das Programm einer Tour." },
       { question: "Ist die Verfügbarkeit mit der Terminauswahl bestätigt?", answer: "Datum und Gruppengröße dienen als Planungswünsche. Die Verfügbarkeit des gewählten Erlebnisses zum gewünschten Termin wird separat bestätigt." },
@@ -132,7 +153,7 @@ export const de: typeof en = {
     title: "Touren und Aktivitäten", description: "Entdecken Sie unsere Routen und finden Sie Erlebnisse für Ihre Reise.", all: "Alle",
     tours: "Touren", activities: "Aktivitäten", tour: "Tour", activity: "Aktivität", view: "Details ansehen", viewAll: "Gesamten Katalog ansehen",
   },
-  footer: { description: "Entdecken Sie Reiserouten, Erlebnisse und Reiseführer für die Türkei und Zypern.", explore: "Entdecken", destinations: "Reiseziele", reviews: "Gästebewertungen" },
+  footer: { description: "Entdecken Sie Reiserouten, Erlebnisse und Reiseführer für die Türkei und Zypern.", explore: "Entdecken", support: "Hilfe", reviews: "Gästebewertungen" },
   tourPackages: {
     details: {
       summary: "Reiseüberblick",
@@ -206,7 +227,7 @@ export const de: typeof en = {
     itinerary: { title: "Wissen, was Sie erwartet", description: "Sehen Sie sich die Stationen einer Tour an. Fragen Sie unser Team nach der Dauer, dem Transport oder den passenden Möglichkeiten für Ihre Gruppe." },
   },
   tripShowcase: { title: "Entdecken Sie unsere Touren", description: "Von historischen Gassen bis zu Küstenwegen finden Sie eine Route, die zu Ihnen passt.", view: "Tour ansehen", previous: "Vorherige Tour", next: "Nächste Tour" },
-  featuredDestinations: { photoCredits: "Bildnachweise", title: "Entdecken Sie unsere Reiseziele" },
+  featuredDestinations: { title: "Entdecken Sie unsere Reiseziele" },
   search: {
     destination: "Reiseziel", allDestinations: "Alle Reiseziele", start: "Startdatum", end: "Enddatum", guests: "Reisende",
     selectGuests: "Anzahl der Reisenden", chooseDate: "Datum wählen", clearDates: "Löschen", doneDates: "Fertig",

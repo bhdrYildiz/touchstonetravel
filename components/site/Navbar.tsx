@@ -123,11 +123,11 @@ export function Navbar({
             >
               {currentLanguage?.abbreviation ?? lang}<FiChevronDown aria-hidden="true" className="size-3.5" />
             </button>
-            <div id="site-language-menu" hidden={open !== "language"} className="absolute right-0 z-10 min-w-40 border border-sand bg-off-white p-1 text-navy shadow-lg">
+            <div id="site-language-menu" hidden={open !== "language"} className="site-dropdown-panel absolute right-0 z-10 min-w-40 p-1">
               {languages.map(({ code, href, label, abbreviation }) => (
                 <Link key={code} href={href} lang={code} hrefLang={code} onClick={close}
                   aria-current={code === lang ? "page" : undefined}
-                  className={`flex min-h-11 items-center justify-between gap-4 px-3 text-sm hover:bg-sand aria-[current=page]:font-semibold ${focus}`}>
+                  className="site-dropdown-option focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy">
                   <span>{label}</span>
                   <span aria-hidden="true" className="text-xs font-bold tracking-wide text-navy/70">{abbreviation}</span>
                 </Link>

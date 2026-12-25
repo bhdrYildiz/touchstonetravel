@@ -82,6 +82,27 @@ export const fr: typeof en = {
     planningTitle: "Composez votre voyage autour des lieux que vous souhaitez voir",
     planningIntro: "Choisissez une destination si vous avez déjà une idée de parcours. Si vous hésitez encore, comparez quelques programmes et repérez les étapes où vous aimeriez passer plus de temps.",
     itinerary: "Déroulement de la visite", otherTours: "Autres expériences dans cette destination",
+    tourFaq: {
+      title: "Questions fréquentes sur les excursions",
+      questions: [
+        {
+          question: "Quelles différences entre les circuits rouge, vert et bleu en Cappadoce ?",
+          answer: "Le circuit rouge associe les cheminées de fées de Paşabağ et de Zelve à un atelier de poterie à Avanos. Le vert passe par la ville souterraine de Kaymaklı et une marche guidée dans la vallée d’Ihlara. Le bleu visite Mustafapaşa, Sobessos et la vallée de Soğanlı. Consultez les programmes pour connaître les distances et les escaliers.",
+        },
+        {
+          question: "À Istanbul, faut-il choisir la croisière sur le Bosphore ou la visite de la péninsule historique ?",
+          answer: "La croisière vous permet d’observer les monuments du littoral depuis le bateau. La visite de la péninsule part de Sultanahmet et se concentre sur les places et les monuments historiques. Comparez les étapes et la durée sur les deux fiches.",
+        },
+        {
+          question: "À Antalya, quelles excursions associent sites antiques et nature ?",
+          answer: "Choisissez Perge et Aspendos pour leurs monuments antiques. Le circuit de Side et Manavgat associe une promenade dans la cité antique à une pause à la cascade. Pour une activité sur l’eau, découvrez le rafting dans le canyon de Köprülü. Renseignez-vous sur le niveau de la rivière et les conditions de participation avant de choisir une date.",
+        },
+        {
+          question: "Le prix comprend-il les transferts, les repas ou les entrées ?",
+          answer: "Cela dépend de l’excursion. Vérifiez les prestations incluses et exclues sur sa fiche. Si le point de prise en charge, le repas ou l’entrée ne sont pas précisés, posez la question dans votre demande. Nous confirmons séparément les prestations et le tarif final.",
+        },
+      ],
+    },
     faq: [
       { question: "Comment choisir entre une excursion et une activité ?", answer: "Choisissez une activité pour vous concentrer sur une expérience. Si vous souhaitez faire plusieurs étapes en une sortie, consultez le programme d’une excursion." },
       { question: "Le choix des dates confirme-t-il la disponibilité ?", answer: "Les dates et la taille du groupe servent à préparer votre voyage. La disponibilité de l’expérience aux dates choisies est confirmée séparément." },
@@ -132,7 +153,7 @@ export const fr: typeof en = {
     title: "Excursions et activités", description: "Parcourez nos itinéraires et trouvez des expériences à ajouter à votre voyage.", all: "Tout",
     tours: "Excursions", activities: "Activités", tour: "Excursion", activity: "Activité", view: "Voir les détails", viewAll: "Voir tout le catalogue",
   },
-  footer: { description: "Découvrez des itinéraires, des expériences locales et des guides de voyage en Turquie et à Chypre.", explore: "Explorer", destinations: "Destinations", reviews: "Avis de voyageurs" },
+  footer: { description: "Découvrez des itinéraires, des expériences locales et des guides de voyage en Turquie et à Chypre.", explore: "Explorer", support: "Assistance", reviews: "Avis de voyageurs" },
   tourPackages: {
     details: {
       summary: "Aperçu du circuit",
@@ -206,7 +227,7 @@ export const fr: typeof en = {
     itinerary: { title: "Sachez à quoi vous attendre", description: "Consultez les étapes de chaque excursion avant de choisir. Interrogez notre équipe sur les horaires, le transport ou les options adaptées à votre groupe." },
   },
   tripShowcase: { title: "Explorez nos itinéraires", description: "Des rues historiques aux sentiers côtiers, trouvez un parcours qui vous ressemble.", view: "Voir l’excursion", previous: "Excursion précédente", next: "Excursion suivante" },
-  featuredDestinations: { photoCredits: "Crédits photo", title: "Explorez nos destinations" },
+  featuredDestinations: { title: "Explorez nos destinations" },
   search: {
     destination: "Destination", allDestinations: "Toutes les destinations", start: "Date de début", end: "Date de fin", guests: "Voyageurs",
     selectGuests: "Choisir le nombre de voyageurs", chooseDate: "Choisir une date", clearDates: "Effacer", doneDates: "Terminé",

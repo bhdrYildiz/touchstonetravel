@@ -124,6 +124,27 @@ export const en = {
     planningIntro: "Start with a destination if you already have a route in mind. If you’re still deciding, compare a few programmes and see which stops you’d like to spend more time at.",
     itinerary: "What to expect",
     otherTours: "More experiences in this destination",
+    tourFaq: {
+      title: "Common questions about tours",
+      questions: [
+        {
+          question: "How do the Cappadocia Red, Green and Blue tours differ?",
+          answer: "The Red Tour pairs the fairy chimneys of Paşabağ and Zelve with a pottery workshop in Avanos. The Green Tour focuses on Kaymaklı Underground City and a guided walk in Ihlara Valley. The Blue Tour visits Mustafapaşa, Sobessos and Soğanlı Valley. Check the itinerary for walking distances and steps.",
+        },
+        {
+          question: "Should I choose the Bosphorus Cruise or the Historic Peninsula Tour in İstanbul?",
+          answer: "Choose the Bosphorus Cruise to see waterfront landmarks from the boat. The Historic Peninsula Tour starts in Sultanahmet and concentrates on historic squares and landmarks. Compare the stops and duration on the two tour pages.",
+        },
+        {
+          question: "Which Antalya trips focus on ancient sites or nature?",
+          answer: "Choose Perge and Aspendos for ancient landmarks, or pair ancient streets and a waterfall stop on the Side and Manavgat tour. For a water activity, look at Köprülü Canyon rafting. Ask about river conditions and participation requirements before choosing a rafting date.",
+        },
+        {
+          question: "Does the tour price include transfers, meals or admission tickets?",
+          answer: "It depends on the tour. Check the included and excluded services on the tour page. If a hotel pick-up point, meal or admission ticket is unclear, ask about it in your enquiry. Our team confirms what is included and the final price separately.",
+        },
+      ],
+    },
     faq: [
       { question: "How do I choose between a tour and an activity?", answer: "Start with an activity if you want to focus on one experience. Choose a tour if you’d like a route with several stops and check the itinerary to see how it’s arranged." },
       { question: "Does choosing dates confirm availability?", answer: "Dates and group size are carried over as planning preferences. Availability for the chosen tour and dates is confirmed separately." },
@@ -228,7 +249,7 @@ export const en = {
   footer: {
     description: "Explore distinctive routes, local experiences and travel guides across Türkiye and Cyprus.",
     explore: "Explore",
-    destinations: "Destinations",
+    support: "Support",
     reviews: "Guest reviews",
   },
   tourPackages: {
@@ -333,7 +354,6 @@ export const en = {
     next: "Next trip",
   },
   featuredDestinations: {
-    photoCredits: "Photo credits",
     title: "Explore our destinations",
   },
   search: {

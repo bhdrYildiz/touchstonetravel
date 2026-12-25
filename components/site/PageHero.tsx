@@ -24,7 +24,7 @@ export function PageHero({ title, description, action, image, underlineTitle = f
           </a>
         </div>
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-sand lg:aspect-auto lg:h-[28rem]">
-          <Image src={image.src} alt={image.alt ?? ""} fill preload sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, 100vw" className="photo-fade-in object-cover object-center" />
+          <Image data-page-cover="" src={image.src} alt={image.alt ?? ""} fill preload sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, 100vw" className="photo-fade-in object-cover object-center" />
         </div>
       </div>
     </section>

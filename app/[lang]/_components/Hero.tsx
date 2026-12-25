@@ -1,10 +1,10 @@
 "use client";
 
 import * as Popover from "@radix-ui/react-popover";
-import * as Select from "@radix-ui/react-select";
-import { useId, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { DayPicker, type DateRange } from "react-day-picker";
 import { de, enUS, es, fr, ru, tr } from "react-day-picker/locale";
+import { SiteSelect } from "@/components/site/SiteSelect";
 import type { Locale, messages } from "@/i18n/locales";
 
 export function Hero({ lang, copy, destinationOptions }: {
@@ -149,8 +149,6 @@ function TourSearch({ lang, copy, destinationOptions }: {
 
 const control =
   "flex min-h-11 w-full min-w-0 cursor-pointer items-center justify-between gap-2 bg-transparent text-left text-base font-medium text-ink outline-offset-2 focus-visible:outline focus-visible:outline-neutral-700";
-const panel =
-  "z-40 border border-neutral-200 bg-white text-ink shadow-[0_12px_35px_rgb(0_0_0/0.12)]";
 const labelStyle = "block text-xs font-bold tracking-[0.025em] text-ink";
 const calendarButton =
   "grid cursor-pointer enabled:hover:bg-neutral-100 disabled:cursor-default size-[clamp(2rem,10vw,2.5rem)] place-items-center outline-offset-[-2px] focus-visible:outline focus-visible:outline-neutral-700";
@@ -159,7 +157,6 @@ const fieldIconPaths = {
   destination: "M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z",
   guests: "M15 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2 M21 20v-2a4 4 0 0 0-3-3.87 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z M16 3.2a4 4 0 0 1 0 7.6",
   date: "M8 3v4m8-4v4M4 10h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
-  chevron: "m6 9 6 6 6-6",
 };
 
 function FieldIcon({ name }: { name: keyof typeof fieldIconPaths }) {
@@ -181,43 +178,11 @@ function SearchSelect({
   placeholder: string;
   options: { value: string; label: string }[];
 }) {
-  const labelId = useId();
-  const [value, setValue] = useState("none");
-
   return (
     <>
-      <span id={labelId} className={labelStyle}>{label}</span>
-      <input type="hidden" name={name} value={value === "none" ? "" : value} />
-      <Select.Root value={value} onValueChange={setValue}>
-        <Select.Trigger aria-labelledby={labelId} className={control}>
-          <span className="flex min-w-0 items-center gap-2">
-            <FieldIcon name={name} />
-            <span className="truncate"><Select.Value /></span>
-          </span>
-          <Select.Icon asChild><FieldIcon name="chevron" /></Select.Icon>
-        </Select.Trigger>
-        <Select.Portal>
-          <Select.Content
-            position="popper"
-            sideOffset={6}
-            collisionPadding={10}
-            className={`${panel} max-h-[var(--radix-select-content-available-height)] min-w-[var(--radix-select-trigger-width)] overflow-hidden`}
-          >
-            <Select.Viewport className="p-1">
-              {[{ value: "none", label: placeholder }, ...options].map((option) => (
-                <Select.Item
-                  key={option.value}
-                  value={option.value}
-                  className="flex min-h-11 cursor-pointer items-center justify-between gap-6 px-3 text-sm outline-none hover:bg-neutral-100 data-highlighted:bg-neutral-100 data-highlighted:outline data-highlighted:outline-offset-[-2px] data-highlighted:outline-neutral-500 data-[state=checked]:font-semibold"
-                >
-                  <Select.ItemText>{option.label}</Select.ItemText>
-                  <Select.ItemIndicator aria-hidden>✓</Select.ItemIndicator>
-                </Select.Item>
-              ))}
-            </Select.Viewport>
-          </Select.Content>
-        </Select.Portal>
-      </Select.Root>
+      <span className={labelStyle}>{label}</span>
+      <SiteSelect label={label} name={name} variant="inline" icon={<FieldIcon name={name} />}
+        options={[{ value: "", label: placeholder }, ...options]} />
     </>
   );
 }
@@ -271,7 +236,7 @@ function SearchDates({
             align="start"
             sideOffset={10}
             collisionPadding={8}
-            className={`${panel} max-h-[var(--radix-popover-content-available-height)] max-w-[calc(100vw-1rem)] overflow-auto p-2.5 sm:p-3`}
+            className="site-dropdown-panel z-40 max-h-[var(--radix-popover-content-available-height)] max-w-[calc(100vw-1rem)] overflow-auto p-2.5 sm:p-3"
           >
             <DayPicker
               mode="range"

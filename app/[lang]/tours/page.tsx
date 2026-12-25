@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { FiArrowUpRight, FiChevronDown, FiMapPin } from "react-icons/fi";
 import { PageHero } from "@/components/site/PageHero";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { SiteSelect } from "@/components/site/SiteSelect";
 import { tourPhoto } from "@/data/destinations";
 import { destinations, tours, tourPath, type Tour } from "@/data/tours/catalog";
 import { isLocale, messages, type Locale } from "@/i18n/locales";
@@ -87,18 +88,20 @@ export default async function ToursPage({ params, searchParams }: PageProps<"/[l
               </label>
               <label className="grid gap-2 font-semibold text-navy">
                 {copy.search.destination}
-                <select name="destination" defaultValue={destination} className={fieldClass}>
-                  <option value="">{copy.destinationPages.all}</option>
-                  {Object.entries(destinations).map(([id, item]) => <option key={id} value={id}>{item[lang]}</option>)}
-                </select>
+                <SiteSelect key={destination} name="destination" label={copy.search.destination} defaultValue={destination}
+                  options={[
+                    { value: "", label: copy.destinationPages.all },
+                    ...Object.entries(destinations).map(([value, item]) => ({ value, label: item[lang] })),
+                  ]} />
               </label>
               <label className="grid gap-2 font-semibold text-navy">
                 {catalog.kind}
-                <select name="kind" defaultValue={kind} className={fieldClass}>
-                  <option value="">{catalog.allKinds}</option>
-                  <option value="tour">{copy.tours}</option>
-                  <option value="activity">{catalog.activities}</option>
-                </select>
+                <SiteSelect key={kind} name="kind" label={catalog.kind} defaultValue={kind}
+                  options={[
+                    { value: "", label: catalog.allKinds },
+                    { value: "tour", label: copy.tours },
+                    { value: "activity", label: catalog.activities },
+                  ]} />
               </label>
               <button type="submit" className="btn btn-primary cursor-pointer lg:w-auto">{catalog.apply}</button>
             </form>
@@ -136,11 +139,11 @@ export default async function ToursPage({ params, searchParams }: PageProps<"/[l
               <Link href={`/${lang}/destinations`} className="btn btn-secondary mt-5 gap-2">{copy.destinationPages.all}<FiArrowUpRight aria-hidden="true" /></Link>
             </div>
             <div>
-              <h3 className="mb-4 text-2xl font-bold text-navy">{copy.destinationPages.faq.title}</h3>
+              <h3 id="tour-faq" className="mb-4 scroll-mt-6 text-2xl font-bold text-navy">{catalog.tourFaq.title}</h3>
               <div className="divide-y divide-sand border-y border-sand">
-                {catalog.faq.map(({ question, answer }) => (
+                {catalog.tourFaq.questions.map(({ question, answer }) => (
                   <details key={question} name="tour-catalog-faq" className="group animated-details">
-                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 border-l-2 border-transparent px-4 py-3 font-semibold text-navy marker:content-none focus-visible:outline-2 group-open:border-apricot [&::-webkit-details-marker]:hidden">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 border-l-2 border-transparent px-4 py-3 font-semibold text-navy outline-none marker:content-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy focus-visible:outline-solid group-open:border-apricot [&::-webkit-details-marker]:hidden">
                       {question}<FiChevronDown aria-hidden="true" className="size-5 shrink-0 group-open:rotate-180 group-open:text-apricot motion-safe:transition-[color,rotate]" />
                     </summary>
                     <p className="px-4 pb-4 leading-relaxed text-ink">{answer}</p>

@@ -14,7 +14,6 @@ Touchstone Travel için mobil uyumlu, İngilizce ve Türkçe bir turizm acentas�
 | [Destinasyon detayı](http://localhost:3000/tr/destinations/cappadocia) | Bölgeye özel uzun giriş, planlama bağlantısı, ilgili turlar için ana sayfayla ortak vitrin ve görsel yanında açılır duraklar |
 | [Tur kataloğu](http://localhost:3000/tr/tours) | Bölgeye göre filtreleme, tarih ve kişi sayısı tercihleri, yerelleştirilmiş tur ve aktivite detaylarına bağlantılar |
 | `/[lang]/blog/[slug]` | Yerelleştirilmiş blog yazısı |
-| `/[lang]/photo-credits` | Footer’dan erişilen fotoğraf kaynakları ve lisans sayfası |
 
 Yedi destinasyon Kapadokya, İstanbul, Kıbrıs, Fethiye, Antalya, Pamukkale ve İzmir. Navbar’daki Destinations liste sayfasına açılıyor. Ana sayfa kartları, menü kartları ve footer’daki bölge bağlantıları ilgili destinasyon detayına gidiyor. Dil seçici detay rotasında aynı içeriğin diğer dildeki karşılığını açıyor. Planlama butonları ana sayfadaki `#tour-search` alanına yönlendiriyor.
 

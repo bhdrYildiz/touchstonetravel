@@ -2,10 +2,14 @@
 
 import { useState } from "react";
 import { FiMail, FiMessageCircle } from "react-icons/fi";
+import { SiteSelect } from "@/components/site/SiteSelect";
 import { tripContactLinks } from "@/data/contact";
 import type { Locale, messages } from "@/i18n/locales";
 
-const guestOptions = Array.from({ length: 30 }, (_, index) => index + 1);
+const guestOptions = Array.from({ length: 30 }, (_, index) => {
+  const number = String(index + 1);
+  return { value: number, label: number };
+});
 const fieldClass = "min-h-12 w-full min-w-0 border border-sand bg-white px-3 text-base font-medium text-navy focus-visible:outline-2 focus-visible:outline-offset-2";
 
 type EnquiryCopy = Pick<(typeof messages)[Locale]["tourCatalog"],
@@ -51,10 +55,8 @@ export function TourEnquiry({ lang, title, copy, guestsLabel, price }: TourEnqui
         </label>
         <label className="grid min-w-0 gap-2 text-sm font-bold text-navy">
           {guestsLabel}
-          <select value={guests} onChange={(event) => setGuests(event.currentTarget.value)} className={fieldClass}>
-            <option value="">{copy.chooseGuests}</option>
-            {guestOptions.map((number) => <option key={number} value={number}>{number}</option>)}
-          </select>
+          <SiteSelect label={guestsLabel} value={guests} onValueChange={setGuests}
+            options={[{ value: "", label: copy.chooseGuests }, ...guestOptions]} />
         </label>
       </div>
       <div className="mt-5 flex flex-wrap gap-2">

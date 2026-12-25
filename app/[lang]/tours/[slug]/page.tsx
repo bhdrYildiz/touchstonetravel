@@ -11,9 +11,18 @@ import { destinationPhotoPath, tourPhoto } from "@/data/destinations";
 import { destinations, tourPath, tours } from "@/data/tours/catalog";
 import { routeStops } from "@/data/tours/routes";
 import { isLocale, messages } from "@/i18n/locales";
+import { TourLoading } from "./_components/TourLoading";
 
 const sectionTitle = "scroll-mt-6 text-3xl font-bold tracking-tight text-navy sm:text-4xl";
 const practicalIcons = { route: FiMap, meeting: FiNavigation, essentials: FiSun };
+const loadingStatus = {
+  en: "Preparing your tour",
+  tr: "Tur sayfası hazırlanıyor",
+  de: "Die Tourseite wird geladen",
+  es: "Preparando la excursión",
+  fr: "Préparation de votre excursion",
+  ru: "Страница экскурсии загружается",
+};
 
 export const instant = false;
 
@@ -79,7 +88,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
     facts.push({ label: catalog.stopCount, value: new Intl.NumberFormat(lang).format(stops.length), Icon: FiMap });
   }
 
-  return (
+  const page = (
     <SiteLayout lang={lang} languagePath={(locale) => tourPath(tour, locale)}>
       <main className="smooth-section-scroll bg-off-white">
         <PageHero
@@ -221,5 +230,14 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
         </nav>
       </main>
     </SiteLayout>
+  );
+
+  if (tour.id !== "balloon") return page;
+
+  return (
+    <TourLoading title={translation.title} description={translation.summary} status={loadingStatus[lang]}
+      photo={heroImage} previewAction={catalog.view}>
+      {page}
+    </TourLoading>
   );
 }

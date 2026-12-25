@@ -82,6 +82,27 @@ export const es: typeof en = {
     planningTitle: "Organiza el viaje en torno a los lugares que quieres ver",
     planningIntro: "Elige un destino si ya tienes una ruta en mente. Si aún estás decidiendo, compara itinerarios y fíjate en las paradas a las que te gustaría dedicar más tiempo.",
     itinerary: "Qué esperar", otherTours: "Más experiencias en este destino",
+    tourFaq: {
+      title: "Preguntas frecuentes sobre las excursiones",
+      questions: [
+        {
+          question: "¿En qué se diferencian las excursiones roja, verde y azul en Capadocia?",
+          answer: "La roja combina las chimeneas de hadas de Paşabağ y Zelve con un taller de cerámica en Avanos. La verde visita la ciudad subterránea de Kaymaklı e incluye una caminata guiada por el valle de Ihlara. La azul recorre Mustafapaşa, Sobessos y el valle de Soğanlı. Consulta en cada programa las distancias a pie y los escalones.",
+        },
+        {
+          question: "En Estambul, ¿elijo el crucero por el Bósforo o la excursión por la península histórica?",
+          answer: "El crucero permite ver los monumentos de la costa desde el barco. La excursión por la península parte de Sultanahmet y se centra en plazas y monumentos históricos. Compara las paradas y la duración en las fichas.",
+        },
+        {
+          question: "¿Qué excursiones de Antalya visitan ruinas antiguas o lugares naturales?",
+          answer: "Perge y Aspendos son una opción si te interesa la arqueología. La excursión de Side y Manavgat combina un paseo por la ciudad antigua con una parada en la cascada. También puedes hacer rafting en el cañón de Köprülü. Consulta las condiciones del río y los requisitos de participación antes de elegir la fecha.",
+        },
+        {
+          question: "¿El precio incluye traslados, comidas o entradas?",
+          answer: "Depende de la excursión. Consulta los servicios incluidos y excluidos en su ficha. Si no queda claro el punto de recogida, una comida o una entrada, indícalo en tu consulta. Confirmaremos por separado qué incluye y el precio final.",
+        },
+      ],
+    },
     faq: [
       { question: "¿Cómo elijo entre una excursión y una actividad?", answer: "Elige una actividad si quieres centrarte en una experiencia concreta. Para combinar varias paradas en una salida, consulta el itinerario de una excursión." },
       { question: "¿Elegir fechas confirma la disponibilidad?", answer: "Las fechas y el tamaño del grupo se guardan como preferencias de planificación. La disponibilidad de la experiencia y las fechas elegidas se confirma por separado." },
@@ -132,7 +153,7 @@ export const es: typeof en = {
     title: "Excursiones y actividades", description: "Explora nuestros itinerarios y encuentra experiencias para añadir a tu viaje.", all: "Todas",
     tours: "Excursiones", activities: "Actividades", tour: "Excursión", activity: "Actividad", view: "Ver detalles", viewAll: "Ver todo el catálogo",
   },
-  footer: { description: "Descubre rutas, experiencias locales y guías de viaje por Turquía y Chipre.", explore: "Explorar", destinations: "Destinos", reviews: "Opiniones de viajeros" },
+  footer: { description: "Descubre rutas, experiencias locales y guías de viaje por Turquía y Chipre.", explore: "Explorar", support: "Ayuda", reviews: "Opiniones de viajeros" },
   tourPackages: {
     details: {
       summary: "Resumen del viaje",
@@ -206,7 +227,7 @@ export const es: typeof en = {
     itinerary: { title: "Conoce de antemano el programa", description: "Consulta las paradas de cada excursión antes de elegir. Pregúntanos por los horarios, el transporte o las opciones para tu grupo." },
   },
   tripShowcase: { title: "Explora nuestras rutas", description: "Desde calles históricas hasta senderos costeros, encuentra una ruta a tu medida.", view: "Ver excursión", previous: "Excursión anterior", next: "Excursión siguiente" },
-  featuredDestinations: { photoCredits: "Créditos de las fotografías", title: "Explora nuestros destinos" },
+  featuredDestinations: { title: "Explora nuestros destinos" },
   search: {
     destination: "Destino", allDestinations: "Todos los destinos", start: "Fecha de inicio", end: "Fecha de fin", guests: "Viajeros",
     selectGuests: "Seleccionar viajeros", chooseDate: "Seleccionar fecha", clearDates: "Borrar", doneDates: "Listo",

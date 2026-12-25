@@ -124,6 +124,27 @@ export const tr = {
     planningIntro: "Aklınızda bir rota varsa bölge seçerek başlayın. Hâlâ karar veriyorsanız birkaç programı karşılaştırıp hangi duraklara daha fazla zaman ayırmak istediğinize bakın.",
     itinerary: "Gezi programı",
     otherTours: "Bu bölgedeki diğer deneyimler",
+    tourFaq: {
+      title: "Turlar hakkında sık sorulan sorular",
+      questions: [
+        {
+          question: "Kapadokya Kırmızı, Yeşil ve Mavi turlarının farkı nedir?",
+          answer: "Kırmızı Tur, Paşabağları ve Zelve’nin peribacalarını Avanos’taki çömlek atölyesiyle birleştirir. Yeşil Tur, Kaymaklı Yeraltı Şehri ve Ihlara Vadisi’nde rehberli yürüyüşe odaklanır. Mavi Tur’da ise Mustafapaşa, Sobessos ve Soğanlı Vadisi’ni görürsünüz. Yürüyüş mesafesi ve basamaklar için seçtiğiniz turun programına bakın.",
+        },
+        {
+          question: "İstanbul’da Boğaz Turu ile Yarımada Turu arasında nasıl seçim yapabilirim?",
+          answer: "İstanbul’un kıyıdaki tarihî yapılarını tekneden görmek istiyorsanız Boğaz Turu’na bakın. Yarımada Turu, Sultanahmet’ten başlayıp tarihî meydanlara ve önemli yapılara odaklanır. İki programı karşılaştırırken duraklara ve tur süresine bakabilirsiniz.",
+        },
+        {
+          question: "Antalya’da antik kent ve doğa rotası olarak hangi seçenekler var?",
+          answer: "Perge ve Aspendos turu antik yapılara odaklanır. Side ve Manavgat programı, antik kent yürüyüşünü şelale molasıyla birleştirir. Su üzerinde bir deneyim arıyorsanız Köprülü Kanyon’da rafting seçeneğine bakın. Rafting için nehir koşullarını ve katılım şartlarını tarih seçmeden önce teyit edin.",
+        },
+        {
+          question: "Tur ücretine transfer, yemek veya giriş biletleri dahil mi?",
+          answer: "Bu hizmetler seçilen tura göre değişir. Tur detayında fiyata dahil olanlar ve olmayanlar bölümünü kontrol edin. Otelden alınma noktası, öğünler veya bir giriş bileti açıkça belirtilmemişse bilgi talebinize ekleyin. Ekibimiz kapsamı ve nihai ücreti ayrıca teyit eder.",
+        },
+      ],
+    },
     faq: [
       { question: "Tur ile aktivite arasında nasıl seçim yapabilirim?", answer: "Tek bir deneyime odaklanmak istiyorsanız bir aktivite seçin. Birkaç durağı aynı gezide görmek istiyorsanız turları inceleyip programın nasıl düzenlendiğine bakın." },
       { question: "Tarih seçtiğimde müsaitlik kesinleşir mi?", answer: "Tarih ve kişi sayısı planlama tercihi olarak aktarılır. Seçtiğiniz turun o tarihlerdeki müsaitliği ayrıca teyit edilir." },
@@ -228,7 +249,7 @@ export const tr = {
   footer: {
     description: "Türkiye ve Kıbrıs’ta öne çıkan rotaları, yerel deneyimleri ve gezi rehberlerini keşfedin.",
     explore: "Keşfet",
-    destinations: "Destinasyonlar",
+    support: "Destek",
     reviews: "Misafir yorumları",
   },
   tourPackages: {
@@ -333,7 +354,6 @@ export const tr = {
     next: "Sonraki tur",
   },
   featuredDestinations: {
-    photoCredits: "Fotoğraf kaynakları",
     title: "Destinasyonlarımızı keşfedin",
   },
   search: {
