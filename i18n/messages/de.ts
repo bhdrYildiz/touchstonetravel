@@ -82,6 +82,7 @@ export const de: typeof en = {
     planningTitle: "Planen Sie rund um Ihre Wunschziele",
     planningIntro: "Wählen Sie ein Reiseziel, wenn Sie schon eine Route im Kopf haben. Wenn Sie noch überlegen, vergleichen Sie einige Programme und schauen Sie, wo Sie gern länger bleiben würden.",
     itinerary: "So läuft die Tour ab", otherTours: "Weitere Erlebnisse in dieser Region",
+    recommendedTours: "Weitere Touren, die Ihnen gefallen könnten",
     tourFaq: {
       title: "Häufige Fragen zu Touren",
       questions: [
@@ -153,7 +154,13 @@ export const de: typeof en = {
     title: "Touren und Aktivitäten", description: "Entdecken Sie unsere Routen und finden Sie Erlebnisse für Ihre Reise.", all: "Alle",
     tours: "Touren", activities: "Aktivitäten", tour: "Tour", activity: "Aktivität", view: "Details ansehen", viewAll: "Gesamten Katalog ansehen",
   },
-  footer: { description: "Entdecken Sie Reiserouten, Erlebnisse und Reiseführer für die Türkei und Zypern.", explore: "Entdecken", support: "Hilfe", reviews: "Gästebewertungen" },
+  footer: {
+    description: "Entdecken Sie Reiserouten, Erlebnisse und Reiseführer für die Türkei und Zypern.", explore: "Entdecken", support: "Hilfe", reviews: "Gästebewertungen", reviewCount: "{count} Bewertungen",
+    aiSummary: {
+      title: "KI-Zusammenfassung anfragen",
+      prompt: "Fasse Touchstone Travel & Tourism auf Deutsch anhand der Informationen auf {site} kurz zusammen. Nenne das Angebot, die Reiseziele und die Kontaktmöglichkeiten. Verlinke die verwendeten Seiten.",
+    },
+  },
   tourPackages: {
     details: {
       summary: "Reiseüberblick",
@@ -189,6 +196,13 @@ export const de: typeof en = {
     intro: "Entdecken Sie mehrtägige Reisen von Istanbul nach Kappadokien und an die Ägäis. Vergleichen Sie Reisedauer und Programme und finden Sie die passende Rundreise.",
     all: "Alle Rundreisen",
     program: "Reiseverlauf nach Tagen",
+    recommended: "Weitere Rundreisen, die Ihnen gefallen könnten",
+    faq: {
+      duration: "Wie viele Tage und Nächte dauert diese Rundreise?",
+      route: "Welche Route nimmt diese Rundreise?",
+      included: "Was ist im Reisepreis enthalten?",
+      excluded: "Was ist im Reisepreis nicht enthalten?",
+    },
     title: "Türkei-Rundreisen",
     duration: "{nights} Nächte · {days} Tage",
     beauties: {
@@ -218,10 +232,23 @@ export const de: typeof en = {
     noResults: "Keine Reisetipps zur Suche gefunden.",
     title: "Reisegeschichten und Tipps", description: "Finden Sie Ideen für Ihre nächste Reise, von ruhigen Tagen an der Küste bis zu Spaziergängen durch historische Straßen in der Türkei.", read: "Reisetipps lesen", previous: "Vorheriger Beitrag", next: "Nächster Beitrag", back: "Zurück zu den Reisetipps",
   },
+  contact: {
+    title: "Kontakt",
+    intro: "Unser Team in Kappadokien hilft Ihnen bei Fragen zu Touren, Transfers und Ihrer Reiseplanung.",
+    phone: "Telefon", email: "E-Mail", address: "Adresse", office: "Büro in Ürgüp", directions: "Karte öffnen",
+    form: {
+      title: "Schreiben Sie uns",
+      instructions: "Das Formular öffnet Ihre Nachricht als Entwurf in Ihrer E-Mail-App.",
+      name: "Vor- und Nachname", subject: "Betreff", message: "Nachricht",
+      submit: "Senden", incomplete: "Bitte füllen Sie alle Felder aus.",
+    },
+  },
   reviews: {
+    tourTitle: "Bewertungen für diese Tour", tourEmpty: "Für diese Tour wurden noch keine Bewertungen veröffentlicht.",
     previous: "Vorherige Bewertung", next: "Nächste Bewertung", title: "Das sagen unsere Gäste",
     couples: "Zu zweit", friends: "Mit Freunden", guest: "Gästebewertung",
-    tripadvisor: "Bewertungen auf Tripadvisor", experience: "Jahre Erfahrung im Tourismus", team: "Teammitglieder",
+    tripadvisor: "Bewertungen auf Tripadvisor", experience: "Jahre Erfahrung im Tourismus", guests: "Gäste",
+    supportHours: "24/7", support: "Hilfe auf Reisen",
   },
   whyUs: {
     title: "Warum mit Touchstone Travel reisen?", description: "Reisen Sie mit einem lokalen Team durch die Türkei, das Sie bei der Route und der Planung unterstützt.",

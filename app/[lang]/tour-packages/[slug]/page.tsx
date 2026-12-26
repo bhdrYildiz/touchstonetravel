@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { FiArrowLeft, FiCalendar, FiCheck, FiChevronDown, FiClock, FiCompass, FiHeadphones, FiMapPin, FiPackage, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiArrowUpRight, FiCalendar, FiCheck, FiChevronDown, FiClock, FiCompass, FiHeadphones, FiMapPin, FiPackage, FiX } from "react-icons/fi";
 import { Reviews } from "@/components/sections/Reviews";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { reviewsForLocale } from "@/data/reviews";
@@ -11,6 +11,8 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { TourContact } from "@/components/travel/TourContact";
 import { TourEnquiry } from "@/components/travel/TourEnquiry";
 import { TourGallery } from "@/components/travel/TourGallery";
+import { TourPackageList } from "@/components/travel/TourPackageList";
+import { TravelFaq } from "@/components/travel/TravelFaq";
 import { beautiesProgram } from "@/data/tour-packages/beauties-program";
 import { istanbulCappadociaProgram } from "@/data/tour-packages/istanbul-cappadocia-program";
 import { magnificentProgram } from "@/data/tour-packages/magnificent-program";
@@ -74,7 +76,7 @@ function PackageHeroFallback() {
 
 async function TourPackageDetails({ params }: PackagePageProps) {
   const { lang, tourPackage } = await resolvePackage(params);
-  const { tourPackages: copy, tourCatalog, search, footer } = messages[lang];
+  const { tourPackages: copy, tourCatalog, search, footer, destinationPages } = messages[lang];
   const { title, description } = copy[tourPackage.key];
   const labels = copy.details;
   const details = labels[tourPackage.key];
@@ -91,6 +93,14 @@ async function TourPackageDetails({ params }: PackagePageProps) {
     { title: labels.includedLabel, items: content.included, icon: FiCheck },
     { title: labels.excludedLabel, items: content.excluded, icon: FiX },
   ];
+  const faqTitle = destinationPages.faq.title;
+  const questions = [
+    { title: copy.faq.duration, description: duration, Icon: FiClock },
+    { title: copy.faq.route, description: details.itinerarySummary, Icon: FiMapPin },
+    { title: copy.faq.included, items: content.included, lang: content.lang, Icon: FiCheck },
+    { title: copy.faq.excluded, items: content.excluded, lang: content.lang, Icon: FiX },
+  ];
+  const otherPackages = tourPackages.filter(({ slug }) => slug !== tourPackage.slug);
 
   return (
     <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, "tour-packages", tourPackage.slug)}
@@ -110,6 +120,7 @@ async function TourPackageDetails({ params }: PackagePageProps) {
             { id: "package-itinerary", label: copy.program },
             { id: "tour-gallery-title", label: labels.gallery },
             { id: "guest-reviews", label: footer.reviews },
+            { id: "package-faq-title", label: faqTitle },
           ]}
         />
         <div className="bg-off-white px-4 py-10 sm:px-6 sm:py-14">
@@ -146,7 +157,7 @@ async function TourPackageDetails({ params }: PackagePageProps) {
                     const number = dayNumber.format(index + 1);
                     return (
                       <li key={day}>
-                        <details name="package-itinerary-days" className="animated-details group">
+                        <details name="package-itinerary-days" open={index === 0} className="animated-details group">
                           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 bg-navy px-4 py-3 font-semibold text-off-white hover:bg-navy/90 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-apricot motion-safe:transition-colors [&::-webkit-details-marker]:hidden sm:px-5">
                             {labels.day.replace("{number}", number)}
                             <FiChevronDown aria-hidden="true" className="size-5 shrink-0 group-open:rotate-180 group-open:text-apricot motion-safe:transition-transform" />
@@ -183,7 +194,7 @@ async function TourPackageDetails({ params }: PackagePageProps) {
               />
             </div>
 
-            <aside className="min-w-0 space-y-4 lg:sticky lg:top-6">
+            <aside className="min-w-0 space-y-4 lg:sticky lg:top-[calc(var(--site-navbar-offset)+1.5rem)]">
               <TourEnquiry
                 lang={lang}
                 title={title}
@@ -206,6 +217,19 @@ async function TourPackageDetails({ params }: PackagePageProps) {
           </div>
         </div>
         <Reviews {...reviewsForLocale(lang)} />
+        <TravelFaq id="package-faq-title" title={faqTitle} questions={questions} openFirst />
+
+        <section aria-labelledby="related-packages-title" className="border-t border-sand bg-white px-4 py-10 sm:px-6 sm:py-14">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <h2 id="related-packages-title" className="scroll-mt-6 text-3xl font-bold tracking-tight sm:text-4xl">{copy.recommended}</h2>
+              <Link href={sitePath(lang, "tour-packages")} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy underline decoration-apricot underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                {copy.all}<FiArrowUpRight aria-hidden="true" className="shrink-0" />
+              </Link>
+            </div>
+            <TourPackageList lang={lang} packages={otherPackages} compact />
+          </div>
+        </section>
       </main>
     </SiteLayout>
   );

@@ -124,6 +124,7 @@ export const en = {
     planningIntro: "Start with a destination if you already have a route in mind. If you’re still deciding, compare a few programmes and see which stops you’d like to spend more time at.",
     itinerary: "What to expect",
     otherTours: "More experiences in this destination",
+    recommendedTours: "Other tours you might like",
     tourFaq: {
       title: "Common questions about tours",
       questions: [
@@ -251,6 +252,11 @@ export const en = {
     explore: "Explore",
     support: "Support",
     reviews: "Guest reviews",
+    reviewCount: "{count} reviews",
+    aiSummary: {
+      title: "Ask AI for a summary",
+      prompt: "Use the information at {site} to briefly summarize Touchstone Travel & Tourism in English. Cover its services, destinations and contact options. Link to the pages you used.",
+    },
   },
   tourPackages: {
     details: {
@@ -287,6 +293,13 @@ export const en = {
     intro: "Explore multi-day routes from İstanbul to Cappadocia and the Aegean. Compare trip lengths and itineraries to find the right package for your plans.",
     all: "All packages",
     program: "Day-by-day itinerary",
+    recommended: "Other tour packages you might like",
+    faq: {
+      duration: "How many days and nights does this package cover?",
+      route: "What is the route for this package?",
+      included: "What is included in the package price?",
+      excluded: "What is excluded from the package price?",
+    },
     title: "Türkiye tour packages",
     duration: "{nights} nights · {days} days",
     beauties: {
@@ -325,10 +338,23 @@ export const en = {
     next: "Next article",
     back: "Back to travel guides",
   },
+  contact: {
+    title: "Contact",
+    intro: "Reach our Cappadocia team with questions about tours, transfers or planning your trip.",
+    phone: "Phone", email: "Email", address: "Street address", office: "Ürgüp office", directions: "Open in Maps",
+    form: {
+      title: "Write to us",
+      instructions: "The form opens your message as a draft in your email app.",
+      name: "Full name", subject: "Subject", message: "Message",
+      submit: "Send", incomplete: "Please fill in all fields.",
+    },
+  },
   reviews: {
+    tourTitle: "Reviews for this tour", tourEmpty: "There are no published reviews for this tour yet.",
     previous: "Previous review", next: "Next review", title: "What our guests say",
     couples: "Couples", friends: "Friends", guest: "Guest review",
-    tripadvisor: "Reviews on Tripadvisor", experience: "Years in tourism", team: "Team members",
+    tripadvisor: "Reviews on Tripadvisor", experience: "Years in tourism", guests: "Guests",
+    supportHours: "24/7", support: "Travel support",
   },
   whyUs: {
     title: "Why choose Touchstone Travel?",

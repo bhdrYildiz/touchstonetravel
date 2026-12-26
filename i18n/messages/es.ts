@@ -82,6 +82,7 @@ export const es: typeof en = {
     planningTitle: "Organiza el viaje en torno a los lugares que quieres ver",
     planningIntro: "Elige un destino si ya tienes una ruta en mente. Si aún estás decidiendo, compara itinerarios y fíjate en las paradas a las que te gustaría dedicar más tiempo.",
     itinerary: "Qué esperar", otherTours: "Más experiencias en este destino",
+    recommendedTours: "Otras excursiones que te pueden gustar",
     tourFaq: {
       title: "Preguntas frecuentes sobre las excursiones",
       questions: [
@@ -153,7 +154,13 @@ export const es: typeof en = {
     title: "Excursiones y actividades", description: "Explora nuestros itinerarios y encuentra experiencias para añadir a tu viaje.", all: "Todas",
     tours: "Excursiones", activities: "Actividades", tour: "Excursión", activity: "Actividad", view: "Ver detalles", viewAll: "Ver todo el catálogo",
   },
-  footer: { description: "Descubre rutas, experiencias locales y guías de viaje por Turquía y Chipre.", explore: "Explorar", support: "Ayuda", reviews: "Opiniones de viajeros" },
+  footer: {
+    description: "Descubre rutas, experiencias locales y guías de viaje por Turquía y Chipre.", explore: "Explorar", support: "Ayuda", reviews: "Opiniones de viajeros", reviewCount: "{count} opiniones",
+    aiSummary: {
+      title: "Pedir un resumen a la IA",
+      prompt: "Resume brevemente en español Touchstone Travel & Tourism a partir de la información de {site}. Explica sus servicios, destinos y vías de contacto. Incluye enlaces a las páginas consultadas.",
+    },
+  },
   tourPackages: {
     details: {
       summary: "Resumen del viaje",
@@ -189,6 +196,13 @@ export const es: typeof en = {
     intro: "Descubre itinerarios de varios días entre Estambul, Capadocia y el Egeo. Compara la duración y el programa para elegir el viaje que mejor encaje con tus planes.",
     all: "Todos los circuitos",
     program: "Itinerario día a día",
+    recommended: "Otros paquetes de viaje que te pueden gustar",
+    faq: {
+      duration: "¿Cuántos días y noches dura este paquete?",
+      route: "¿Qué recorrido sigue este paquete?",
+      included: "¿Qué incluye el precio del paquete?",
+      excluded: "¿Qué queda fuera del precio del paquete?",
+    },
     title: "Circuitos por Turquía",
     duration: "{nights} noches · {days} días",
     beauties: {
@@ -218,10 +232,23 @@ export const es: typeof en = {
     noResults: "No hay guías que coincidan con la búsqueda.",
     title: "Historias y guías de viaje", description: "Encuentra ideas para tu próximo viaje, desde días tranquilos en la costa hasta paseos por las calles históricas de Turquía.", read: "Leer la guía", previous: "Artículo anterior", next: "Artículo siguiente", back: "Volver a las guías de viaje",
   },
+  contact: {
+    title: "Contacto",
+    intro: "Nuestro equipo en Capadocia te ayuda con tus dudas sobre excursiones, traslados y la planificación de tu viaje.",
+    phone: "Teléfono", email: "Correo electrónico", address: "Dirección", office: "Oficina de Ürgüp", directions: "Abrir en Maps",
+    form: {
+      title: "Escríbenos",
+      instructions: "El formulario abre tu mensaje como borrador en tu aplicación de correo.",
+      name: "Nombre y apellidos", subject: "Asunto", message: "Mensaje",
+      submit: "Enviar", incomplete: "Completa todos los campos.",
+    },
+  },
   reviews: {
+    tourTitle: "Opiniones sobre esta excursión", tourEmpty: "Todavía no hay opiniones publicadas sobre esta excursión.",
     previous: "Opinión anterior", next: "Opinión siguiente", title: "Lo que opinan nuestros viajeros",
     couples: "En pareja", friends: "Con amigos", guest: "Opinión de un viajero",
-    tripadvisor: "Opiniones en Tripadvisor", experience: "Años en el sector turístico", team: "Personas en el equipo",
+    tripadvisor: "Opiniones en Tripadvisor", experience: "Años en el sector turístico", guests: "Viajeros",
+    supportHours: "24/7", support: "Asistencia al viajero",
   },
   whyUs: {
     title: "¿Por qué viajar con Touchstone Travel?", description: "Viaja por Turquía con un equipo local que te ayuda a definir tu ruta y organizar los detalles.",

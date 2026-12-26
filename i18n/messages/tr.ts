@@ -124,6 +124,7 @@ export const tr = {
     planningIntro: "Aklınızda bir rota varsa bölge seçerek başlayın. Hâlâ karar veriyorsanız birkaç programı karşılaştırıp hangi duraklara daha fazla zaman ayırmak istediğinize bakın.",
     itinerary: "Gezi programı",
     otherTours: "Bu bölgedeki diğer deneyimler",
+    recommendedTours: "Beğenebileceğiniz diğer turlar",
     tourFaq: {
       title: "Turlar hakkında sık sorulan sorular",
       questions: [
@@ -251,6 +252,11 @@ export const tr = {
     explore: "Keşfet",
     support: "Destek",
     reviews: "Misafir yorumları",
+    reviewCount: "{count} yorum",
+    aiSummary: {
+      title: "AI özeti iste",
+      prompt: "{site} adresindeki bilgilere dayanarak Touchstone Travel & Tourism’i Türkçe kısaca özetle. Hizmetlerini, destinasyonlarını ve nasıl iletişime geçileceğini açıkla. Kullandığın sayfalara bağlantı ver.",
+    },
   },
   tourPackages: {
     details: {
@@ -287,7 +293,14 @@ export const tr = {
     intro: "İstanbul’dan Kapadokya’ya ve Ege’ye uzanan çok günlük rotaları inceleyin. Süreleri ve programları karşılaştırarak seyahatinize uygun paketi seçin.",
     all: "Tüm paketler",
     program: "Seyahat programı",
-    title: "Türkiye Tur Paketleri",
+    recommended: "Beğenebileceğiniz diğer tur paketleri",
+    faq: {
+      duration: "Paket kaç gün ve kaç gece sürüyor?",
+      route: "Paketin rotası nasıl ilerliyor?",
+      included: "Paket ücretine neler dahil?",
+      excluded: "Paket ücretine neler dahil değil?",
+    },
+    title: "Tur Paketleri",
     duration: "{nights} gece · {days} gün",
     beauties: {
       title: "Türkiye’nin Güzellikleri Turu",
@@ -325,10 +338,23 @@ export const tr = {
     next: "Sonraki yazı",
     back: "Gezi Rehberi’ne dön",
   },
+  contact: {
+    title: "İletişim",
+    intro: "Turlarımız, transferler veya seyahat planınız hakkında sorunuz varsa Kapadokya’daki ekibimize ulaşın.",
+    phone: "Telefon", email: "E-posta", address: "Açık adres", office: "Ürgüp ofisi", directions: "Haritada aç",
+    form: {
+      title: "Bize mesaj yazın",
+      instructions: "Formu doldurduğunuzda mesajınız e-posta uygulamanızda taslak olarak açılır.",
+      name: "Ad soyad", subject: "Konu", message: "Mesaj",
+      submit: "Gönder", incomplete: "Lütfen tüm alanları doldurun.",
+    },
+  },
   reviews: {
+    tourTitle: "Bu turla ilgili yorumlar", tourEmpty: "Bu tur için henüz yayımlanmış yorum bulunmuyor.",
     previous: "Önceki yorum", next: "Sonraki yorum", title: "Misafirlerimiz Ne Diyor?",
     couples: "Çift olarak seyahat", friends: "Arkadaşlarla seyahat", guest: "Misafir yorumu",
-    tripadvisor: "Tripadvisor yorumları", experience: "Yıllık turizm deneyimi", team: "Kişilik ekip",
+    tripadvisor: "Tripadvisor yorumları", experience: "Yıllık turizm deneyimi", guests: "Misafir",
+    supportHours: "7/24", support: "Seyahat desteği",
   },
   whyUs: {
     title: "Neden Touchstone Travel?",

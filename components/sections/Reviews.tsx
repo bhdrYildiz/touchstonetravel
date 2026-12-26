@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FiArrowLeft, FiArrowRight, FiUser, FiUsers } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiAward, FiHeadphones, FiUser, FiUsers } from "react-icons/fi";
 import { RiDoubleQuotesR } from "react-icons/ri";
 
 import { tripadvisorProfileUrl } from "@/data/brand";
@@ -21,8 +21,13 @@ const platforms = [
 
 const logoTile = "flex h-full items-center justify-center rounded-md border border-sand bg-white px-2.5 sm:px-3";
 
-export function Reviews({ copy, reviews }: ReturnType<typeof reviewsForLocale>) {
+export function Reviews({ copy, reviews, guestCount, tour = false }: ReturnType<typeof reviewsForLocale> & { tour?: boolean }) {
   const { trackRef, edges } = useCarouselEdges(reviews.length);
+  const stats = [
+    { value: "10+", label: copy.experience, icon: FiAward },
+    { value: guestCount, label: copy.guests, icon: FiUsers },
+    { value: copy.supportHours, label: copy.support, icon: FiHeadphones },
+  ];
 
   function move(direction: number) {
     const track = trackRef.current;
@@ -35,14 +40,27 @@ export function Reviews({ copy, reviews }: ReturnType<typeof reviewsForLocale>) 
     });
   }
 
+  if (tour && reviews.length === 0) {
+    return (
+      <section aria-labelledby="guest-reviews" className="border-y border-sand bg-white px-4 py-10 sm:px-6 sm:py-14">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="guest-reviews" className="scroll-mt-6 text-3xl font-bold tracking-tight text-navy sm:text-4xl">{copy.tourTitle}</h2>
+          <p className="mt-4 flex items-start gap-3 rounded-md border border-sand px-4 py-4 leading-relaxed text-ink sm:px-6">
+            <RiDoubleQuotesR aria-hidden="true" className="size-6 shrink-0 text-navy/70" />{copy.tourEmpty}
+          </p>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section aria-labelledby="guest-reviews" className="bg-off-white px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
+    <section aria-labelledby="guest-reviews" className={tour ? "border-y border-sand bg-white px-4 py-10 sm:px-6 sm:py-14" : "bg-off-white px-4 py-14 sm:px-6 sm:py-20 lg:py-24"}>
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-center justify-between gap-5 border-b border-sand pb-5 sm:pb-6">
-          <h2 id="guest-reviews" className="scroll-mt-24 text-3xl leading-tight font-bold tracking-tight text-navy sm:text-5xl">
-            {copy.title}
+          <h2 id="guest-reviews" className={`text-3xl leading-tight font-bold tracking-tight text-navy ${tour ? "scroll-mt-6 sm:text-4xl" : "scroll-mt-24 sm:text-5xl"}`}>
+            {tour ? copy.tourTitle : copy.title}
           </h2>
-          <div className="ml-auto flex gap-2">
+          {(!tour || reviews.length > 1) && <div className="ml-auto flex gap-2">
             <button type="button" aria-controls="review-track" aria-label={copy.previous} disabled={edges.start}
               onClick={() => move(-1)} className={arrow}>
               <FiArrowLeft aria-hidden="true" className="size-5" />
@@ -51,10 +69,10 @@ export function Reviews({ copy, reviews }: ReturnType<typeof reviewsForLocale>) 
               onClick={() => move(1)} className={arrow}>
               <FiArrowRight aria-hidden="true" className="size-5" />
             </button>
-          </div>
+          </div>}
         </div>
 
-        <ul className="mt-5 flex flex-wrap justify-center gap-2 sm:mt-7 sm:gap-3">
+        {!tour && <ul className="mt-5 flex flex-wrap justify-center gap-2 sm:mt-7 sm:gap-3">
           {platforms.map(({ name, asset, width, height, href }) => {
             const logo = (
               <Image
@@ -77,7 +95,7 @@ export function Reviews({ copy, reviews }: ReturnType<typeof reviewsForLocale>) 
               </li>
             );
           })}
-        </ul>
+        </ul>}
 
         <ul
           id="review-track"
@@ -107,16 +125,19 @@ export function Reviews({ copy, reviews }: ReturnType<typeof reviewsForLocale>) 
           ))}
         </ul>
 
-        <dl className="mt-7 grid grid-cols-2 divide-x divide-sand rounded-md border border-sand bg-white/65 text-center sm:mt-10">
-          <div className="flex flex-col items-center gap-1.5 px-3 py-5 sm:py-6">
-            <dt className="order-last text-sm font-semibold text-ink sm:text-base">{copy.experience}</dt>
-            <dd className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">15</dd>
-          </div>
-          <div className="flex flex-col items-center gap-1.5 px-3 py-5 sm:py-6">
-            <dt className="order-last text-sm font-semibold text-ink sm:text-base">{copy.team}</dt>
-            <dd className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">7</dd>
-          </div>
-        </dl>
+        {!tour && <dl className="mt-7 grid gap-px overflow-hidden rounded-xl border border-sand bg-sand shadow-xs sm:mt-10 sm:grid-cols-3">
+          {stats.map(({ value, label, icon: Icon }) => (
+            <div key={label} className="relative flex min-w-0 flex-col justify-center gap-1.5 bg-white py-4 pr-4 pl-18 sm:py-6 lg:pr-6 lg:pl-23">
+              <dt className="order-last text-sm leading-snug font-semibold text-ink/80 lg:text-base">{label}</dt>
+              <dd className="text-3xl leading-none font-bold tracking-tight whitespace-nowrap text-navy tabular-nums sm:text-2xl lg:text-4xl">
+                <span aria-hidden="true" className="absolute top-1/2 left-4 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-apricot/15 text-navy ring-1 ring-apricot/25 lg:left-6 lg:size-13">
+                  <Icon className="size-5 lg:size-6" />
+                </span>
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>}
       </div>
     </section>
   );

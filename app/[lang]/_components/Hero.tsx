@@ -6,6 +6,7 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { DayPicker, type DateRange } from "react-day-picker";
 import { de, enUS, es, fr, ru, tr } from "react-day-picker/locale";
 import { SiteSelect } from "@/components/site/SiteSelect";
+import { todayForTravelSearch } from "@/data/tours/dates";
 import type { Locale, messages } from "@/i18n/locales";
 import { sitePath } from "@/i18n/routes";
 
@@ -216,13 +217,23 @@ function SearchDates({
   done: string;
 }) {
   const [range, setRange] = useState<DateRange>();
+  const [today, setToday] = useState<Date>();
   const formatter = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short" });
+  const earliestSelectable = range?.from && !range.to ? range.from : today;
+
+  function refreshToday(open: boolean) {
+    if (!open) return;
+
+    const currentDay = new Date(`${todayForTravelSearch()}T00:00:00`);
+    setToday(currentDay);
+    setRange((selected) => selected?.from && selected.from < currentDay ? undefined : selected);
+  }
 
   return (
     <>
       <input type="hidden" name="start" value={dateValue(range?.from)} />
       <input type="hidden" name="end" value={dateValue(range?.to)} />
-      <Popover.Root>
+      <Popover.Root onOpenChange={refreshToday}>
         <Popover.Trigger asChild>
           <button type="button" className={`${control} grid grid-cols-2 gap-4 py-1 text-left`}>
             <span className="min-w-0">
@@ -247,6 +258,11 @@ function SearchDates({
               mode="range"
               selected={range}
               onSelect={setRange}
+              today={today}
+              startMonth={today}
+              defaultMonth={range?.from ?? today}
+              disabled={earliestSelectable ? { before: earliestSelectable } : undefined}
+              resetOnSelect
               locale={{ en: enUS, tr, es, fr, ru, de }[lang]}
               navLayout="around"
               classNames={{
@@ -259,7 +275,7 @@ function SearchDates({
                 button_next: `${calendarButton} absolute inset-e-0 top-0`,
                 chevron: "size-4 fill-current",
                 day: "p-0 text-center",
-                day_button: `${calendarButton} text-sm`,
+                day_button: `${calendarButton} text-sm disabled:text-neutral-400`,
                 selected: "font-semibold underline underline-offset-4",
                 range_middle: "decoration-neutral-400",
                 range_start: "[&>button]:outline [&>button]:outline-offset-[-3px] [&>button]:outline-neutral-600",

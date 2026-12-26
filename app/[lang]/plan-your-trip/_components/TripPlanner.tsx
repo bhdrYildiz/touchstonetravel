@@ -222,7 +222,7 @@ export function TripPlanner({ lang, copy, choices }: PlannerProps) {
           </div>
         </section>
 
-        <aside aria-labelledby="planner-summary-title" className="border border-sand border-t-2 border-t-apricot bg-off-white p-5 sm:p-6 lg:sticky lg:top-5">
+        <aside aria-labelledby="planner-summary-title" className="border border-sand border-t-2 border-t-apricot bg-off-white p-5 sm:p-6 lg:sticky lg:top-[calc(var(--site-navbar-offset)+1.25rem)]">
           <h2 id="planner-summary-title" className="text-2xl font-bold tracking-tight text-navy">{copy.summary}</h2>
           {route.length === 0 ? (
             <p className="mt-3 leading-relaxed text-ink">{copy.empty}</p>

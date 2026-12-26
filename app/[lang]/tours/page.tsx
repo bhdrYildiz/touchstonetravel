@@ -1,12 +1,14 @@
-import Image from "next/image";
+import { io } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FiArrowUpRight, FiChevronDown, FiMapPin } from "react-icons/fi";
+import { Suspense } from "react";
+import { FiArrowUpRight, FiChevronDown } from "react-icons/fi";
 import { PageHero } from "@/components/site/PageHero";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { SiteSelect } from "@/components/site/SiteSelect";
-import { tourPhoto } from "@/data/destinations";
-import { destinations, tours, tourPath, type Tour } from "@/data/tours/catalog";
+import { TourCard } from "@/components/travel/TourCard";
+import { destinations, tours } from "@/data/tours/catalog";
+import { todayForTravelSearch } from "@/data/tours/dates";
 import { isLocale, messages, type Locale } from "@/i18n/locales";
 import { sitePath } from "@/i18n/routes";
 import { pageAlternates } from "@/i18n/seo";
@@ -35,7 +37,15 @@ function searchable(text: string, lang: Locale) {
   return text.toLocaleLowerCase(lang).normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i");
 }
 
-export default async function ToursPage({ params, searchParams }: PageProps<"/[lang]/tours">) {
+export default function ToursPage(props: PageProps<"/[lang]/tours">) {
+  return (
+    <Suspense fallback={<div aria-hidden="true" className="min-h-96 bg-off-white" />}>
+      <ToursPageContent {...props} />
+    </Suspense>
+  );
+}
+
+async function ToursPageContent({ params, searchParams }: PageProps<"/[lang]/tours">) {
   const [{ lang }, query] = await Promise.all([params, searchParams]);
   if (!isLocale(lang)) notFound();
 
@@ -46,9 +56,17 @@ export default async function ToursPage({ params, searchParams }: PageProps<"/[l
   const destination = typeof query.destination === "string" && Object.hasOwn(destinations, query.destination) ? query.destination : "";
   const kind = query.kind === "tour" || query.kind === "activity" ? query.kind : "";
   const search = typeof query.q === "string" ? query.q.trim().slice(0, 100) : "";
+  const requestedStart = dateValue(query.start);
+  const requestedEnd = dateValue(query.end);
+  let today = "";
+  if (requestedStart || requestedEnd) {
+    await io();
+    today = todayForTravelSearch();
+  }
+  const start = requestedStart >= today ? requestedStart : "";
   const preferences = {
-    start: dateValue(query.start),
-    end: dateValue(query.end),
+    start,
+    end: requestedEnd >= (start || today) ? requestedEnd : "",
     guests: typeof query.guests === "string" && /^(?:[1-9]|1[0-2])$/.test(query.guests) ? query.guests : "",
   };
   const preferenceParams = new URLSearchParams();
@@ -162,27 +180,5 @@ export default async function ToursPage({ params, searchParams }: PageProps<"/[l
         </section>
       </main>
     </SiteLayout>
-  );
-}
-
-function TourCard({ tour, lang }: { tour: Tour; lang: Locale }) {
-  const { title, summary } = tour.translations[lang];
-  const catalog = messages[lang].tourCatalog;
-
-  return (
-    <article className="group flex h-full flex-col border border-sand bg-white">
-      <div className="relative aspect-[16/10] overflow-hidden bg-sand">
-        <Image src={tourPhoto(tour)} alt="" fill sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]" />
-        <span className="absolute left-3 top-3 bg-white px-3 py-1 text-sm font-semibold text-navy">{tour.kind === "tour" ? catalog.tour : catalog.activity}</span>
-      </div>
-      <div className="flex flex-1 flex-col items-start p-5 sm:p-6">
-        <p className="flex items-center gap-2 text-sm font-semibold text-navy"><FiMapPin aria-hidden="true" />{destinations[tour.destination][lang]}</p>
-        <h3 className="mt-2 text-2xl font-bold tracking-tight text-navy">{title}</h3>
-        <p className="mb-5 mt-2 leading-relaxed text-ink">{summary}</p>
-        <Link href={tourPath(tour, lang)} aria-label={`${catalog.view} · ${title}`} className="btn btn-secondary mt-auto gap-2">
-          {catalog.view}<FiArrowUpRight aria-hidden="true" />
-        </Link>
-      </div>
-    </article>
   );
 }

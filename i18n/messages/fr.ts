@@ -82,6 +82,7 @@ export const fr: typeof en = {
     planningTitle: "Composez votre voyage autour des lieux que vous souhaitez voir",
     planningIntro: "Choisissez une destination si vous avez déjà une idée de parcours. Si vous hésitez encore, comparez quelques programmes et repérez les étapes où vous aimeriez passer plus de temps.",
     itinerary: "Déroulement de la visite", otherTours: "Autres expériences dans cette destination",
+    recommendedTours: "D’autres excursions qui pourraient vous plaire",
     tourFaq: {
       title: "Questions fréquentes sur les excursions",
       questions: [
@@ -153,7 +154,13 @@ export const fr: typeof en = {
     title: "Excursions et activités", description: "Parcourez nos itinéraires et trouvez des expériences à ajouter à votre voyage.", all: "Tout",
     tours: "Excursions", activities: "Activités", tour: "Excursion", activity: "Activité", view: "Voir les détails", viewAll: "Voir tout le catalogue",
   },
-  footer: { description: "Découvrez des itinéraires, des expériences locales et des guides de voyage en Turquie et à Chypre.", explore: "Explorer", support: "Assistance", reviews: "Avis de voyageurs" },
+  footer: {
+    description: "Découvrez des itinéraires, des expériences locales et des guides de voyage en Turquie et à Chypre.", explore: "Explorer", support: "Assistance", reviews: "Avis de voyageurs", reviewCount: "{count} avis",
+    aiSummary: {
+      title: "Demander un résumé à l’IA",
+      prompt: "En te fondant sur {site}, résume brièvement en français l’offre de Touchstone Travel & Tourism, ses destinations et les moyens de la contacter. Ajoute les liens vers les pages consultées.",
+    },
+  },
   tourPackages: {
     details: {
       summary: "Aperçu du circuit",
@@ -189,6 +196,13 @@ export const fr: typeof en = {
     intro: "Découvrez des circuits de plusieurs jours entre Istanbul, la Cappadoce et la côte égéenne. Comparez les durées et les programmes pour choisir le voyage qui vous convient.",
     all: "Tous les circuits",
     program: "Programme jour par jour",
+    recommended: "D’autres circuits qui pourraient vous plaire",
+    faq: {
+      duration: "Combien de jours et de nuits dure ce circuit ?",
+      route: "Quel est l’itinéraire de ce circuit ?",
+      included: "Que comprend le prix du circuit ?",
+      excluded: "Qu’est-ce qui est exclu du prix du circuit ?",
+    },
     title: "Circuits en Turquie",
     duration: "{nights} nuits · {days} jours",
     beauties: {
@@ -218,10 +232,23 @@ export const fr: typeof en = {
     noResults: "Aucun guide ne correspond à votre recherche.",
     title: "Récits et guides de voyage", description: "Trouvez des idées pour votre prochain voyage, des journées tranquilles sur la côte aux promenades dans les rues historiques de Turquie.", read: "Lire le guide", previous: "Article précédent", next: "Article suivant", back: "Retour aux guides de voyage",
   },
+  contact: {
+    title: "Contact",
+    intro: "Notre équipe en Cappadoce répond à vos questions sur les excursions, les transferts et la préparation de votre voyage.",
+    phone: "Téléphone", email: "E-mail", address: "Adresse", office: "Bureau d’Ürgüp", directions: "Voir sur la carte",
+    form: {
+      title: "Écrivez-nous",
+      instructions: "Le formulaire ouvre votre message en brouillon dans votre application de messagerie.",
+      name: "Nom et prénom", subject: "Objet", message: "Message",
+      submit: "Envoyer", incomplete: "Veuillez remplir tous les champs.",
+    },
+  },
   reviews: {
+    tourTitle: "Avis sur cette excursion", tourEmpty: "Aucun avis n’a encore été publié pour cette excursion.",
     previous: "Avis précédent", next: "Avis suivant", title: "Ce que disent nos voyageurs",
     couples: "En couple", friends: "Entre amis", guest: "Avis d’un voyageur",
-    tripadvisor: "Avis sur Tripadvisor", experience: "Ans d’expérience dans le tourisme", team: "Personnes dans l’équipe",
+    tripadvisor: "Avis sur Tripadvisor", experience: "Ans d’expérience dans le tourisme", guests: "Voyageurs",
+    supportHours: "24/7", support: "Assistance voyage",
   },
   whyUs: {
     title: "Pourquoi voyager avec Touchstone Travel ?", description: "Voyagez en Turquie avec une équipe locale qui vous aide à définir votre itinéraire et à organiser les détails.",

@@ -46,7 +46,7 @@ function BlogSidebar({ lang, filters }: { lang: Locale; filters?: BlogFilters })
   }
 
   return (
-    <aside className="min-w-0 divide-y divide-sand border border-sand bg-white lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1">
+    <aside className="min-w-0 divide-y divide-sand border border-sand bg-white lg:sticky lg:top-[calc(var(--site-navbar-offset)+1.5rem)] lg:col-start-2 lg:row-start-1">
       <section aria-labelledby="touchstone-profile" className="px-5 py-7 text-center sm:px-6">
         <div className="relative mx-auto grid size-24 place-items-center overflow-hidden rounded-full bg-navy sm:size-28">
             <Image src="/images/Logo.jpeg" alt="" fill sizes="(min-width: 640px) 112px, 96px" className="object-contain" />

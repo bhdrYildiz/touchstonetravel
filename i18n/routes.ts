@@ -4,6 +4,7 @@ type LocalizedSegment = Record<Locale, string>;
 
 export const routeSegments = {
   about: { en: "about", tr: "hakkimizda", ru: "o-nas", fr: "a-propos", es: "sobre-nosotros", de: "ueber-uns" },
+  contact: { en: "contact", tr: "iletisim", ru: "kontakty", fr: "contact", es: "contacto", de: "kontakt" },
   blog: { en: "blog", tr: "blog", ru: "blog", fr: "blog", es: "blog", de: "blog" },
   destinations: { en: "destinations", tr: "destinasyonlar", ru: "napravleniya", fr: "destinations", es: "destinos", de: "reiseziele" },
   tours: { en: "tours", tr: "turlar", ru: "tury", fr: "excursions", es: "excursiones", de: "touren" },

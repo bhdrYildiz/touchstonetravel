@@ -1,7 +1,9 @@
 import { messages, type Locale } from "@/i18n/locales";
+import type { Tour } from "@/data/tours/catalog";
 
 type Review = {
   id: string;
+  tourId?: Tour["id"];
   date: string;
   group?: "couples" | "friends";
   quote: Record<Locale, string>;
@@ -73,7 +75,7 @@ const reviews: Review[] = [
   },
 ];
 
-export function reviewsForLocale(lang: Locale) {
+export function reviewsForLocale(lang: Locale, tourId?: Tour["id"]) {
   const copy = messages[lang].reviews;
   const formatDate = new Intl.DateTimeFormat(lang, {
     month: "long",
@@ -83,7 +85,8 @@ export function reviewsForLocale(lang: Locale) {
 
   return {
     copy,
-    reviews: reviews.map((review) => ({
+    guestCount: `+${new Intl.NumberFormat(lang).format(50_000)}`,
+    reviews: (tourId === undefined ? reviews : reviews.filter((review) => review.tourId === tourId)).map((review) => ({
       id: review.id,
       date: review.date,
       dateLabel: formatDate.format(new Date(`${review.date}-01T00:00:00Z`)),

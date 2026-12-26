@@ -62,7 +62,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             {chapters.map((chapter, index) => (
               <li key={chapter.image} className="about-chapter border-t border-sand pt-6 lg:pt-12">
                 <article className={`grid gap-5 lg:min-h-[105svh] ${index % 2 === 0 ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]" : "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"}`}>
-                  <figure className={`story-reveal-photo relative mx-2 aspect-[10/7] min-w-0 overflow-clip bg-off-white sm:mx-3 lg:sticky lg:top-16 lg:mx-0 lg:h-[min(62svh,33rem)] lg:self-start lg:aspect-auto ${index % 2 === 0 ? "lg:col-start-2 lg:row-start-1" : ""}`}>
+                  <figure className={`story-reveal-photo relative mx-2 aspect-[10/7] min-w-0 overflow-clip bg-off-white sm:mx-3 lg:sticky lg:top-[calc(var(--site-navbar-offset)+4rem)] lg:mx-0 lg:h-[min(62svh,33rem)] lg:self-start lg:aspect-auto ${index % 2 === 0 ? "lg:col-start-2 lg:row-start-1" : ""}`}>
                     <Image src={chapter.image} alt={chapter.alt} fill sizes="(min-width: 1024px) 52vw, (min-width: 640px) calc(100vw - 1.5rem), calc(100vw - 1rem)" className="object-cover" />
                   </figure>
 

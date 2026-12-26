@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiArrowUpRight, FiPhone } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa";
-import { brandName } from "@/data/brand";
+import { FiArrowRight, FiArrowUpRight, FiFacebook, FiInstagram, FiMail, FiPhone } from "react-icons/fi";
+import { FaStar, FaWhatsapp } from "react-icons/fa";
+import { brandLogo, brandName, tripadvisorProfileUrl, tripadvisorReviewSnapshot } from "@/data/brand";
 import { travelContact } from "@/data/contact";
 import { policies, policySlugs } from "@/data/policies";
 import { destinations } from "@/data/tours/catalog";
 import { messages, type Locale } from "@/i18n/locales";
 import { sitePath } from "@/i18n/routes";
+import { FooterAiSummary } from "./FooterAiSummary";
 
 const featuredDestinations = ["cappadocia", "istanbul", "fethiye"] as const;
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
@@ -15,8 +16,16 @@ const footerLink = `inline-flex min-h-11 items-start gap-2 py-2.5 text-sm leadin
 
 export function Footer({ lang }: { lang: Locale }) {
   const copy = messages[lang];
+  const rating = new Intl.NumberFormat(lang, { minimumFractionDigits: 1 }).format(tripadvisorReviewSnapshot.rating);
+  const reviewCount = copy.footer.reviewCount.replace("{count}", new Intl.NumberFormat(lang).format(tripadvisorReviewSnapshot.count));
   const home = `/${lang}`;
   const destinationList = sitePath(lang, "destinations");
+  const contactLinks = [
+    { label: "Instagram", href: travelContact.instagramHref, icon: FiInstagram },
+    { label: "Facebook", href: travelContact.facebookHref, icon: FiFacebook },
+    { label: "WhatsApp", href: travelContact.whatsappHref, icon: FaWhatsapp },
+    { label: copy.tourCatalog.email, href: `mailto:${travelContact.email}`, icon: FiMail },
+  ];
   const groups = [
     {
       id: "footer-explore",
@@ -35,6 +44,7 @@ export function Footer({ lang }: { lang: Locale }) {
       id: "footer-support",
       title: copy.footer.support,
       links: [
+        { href: sitePath(lang, "contact"), label: copy.contact.title },
         { href: sitePath(lang, "faq"), label: copy.destinationPages.faq.title },
         { href: `${home}#guest-reviews`, label: copy.footer.reviews },
         ...policySlugs.map((slug) => ({ href: sitePath(lang, slug), label: policies[lang][slug].title })),
@@ -61,13 +71,23 @@ export function Footer({ lang }: { lang: Locale }) {
           <div className="grid grid-cols-2 gap-x-5 gap-y-9 py-10 sm:grid-cols-[1.3fr_1fr_1fr] sm:gap-x-8 sm:py-14 lg:grid-cols-[1.15fr_0.85fr_0.8fr_2fr] lg:gap-x-7 xl:gap-x-10">
             <div className="col-span-2 min-w-0 sm:col-span-1">
               <Link href={home} prefetch={false} className={`relative block aspect-[2.15] w-44 max-w-full overflow-hidden rounded-lg ${focus}`}>
-                <Image src="/images/Logo.jpeg" alt={brandName} fill sizes="176px" className="object-cover object-[center_47%]" />
+                <Image src={brandLogo} alt={brandName} fill sizes="176px" className="object-cover object-[center_47%]" />
               </Link>
               <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-sand">{copy.footer.description}</p>
               <a href={travelContact.phoneHref} className={`${footerLink} mt-2 items-center font-semibold`}>
                 <FiPhone aria-hidden="true" className="size-4 shrink-0 text-apricot" />
                 <span>{travelContact.phone}</span>
               </a>
+              <ul className="mt-2 flex flex-wrap gap-1.5 xl:gap-2">
+                {contactLinks.map(({ label, href, icon: Icon }) => (
+                  <li key={href}>
+                    <a href={href} aria-label={label} title={label}
+                      className={`grid size-11 place-items-center rounded-lg border border-off-white/30 text-off-white hover:border-apricot hover:bg-apricot hover:text-navy motion-safe:transition-colors ${focus}`}>
+                      <Icon aria-hidden="true" className="size-5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
               <div className="mt-3">
                 <a href={travelContact.whatsappHref}
                   className={`inline-flex min-h-11 items-center gap-2 rounded-lg bg-apricot px-3 py-2 text-sm font-bold text-navy hover:bg-sand motion-safe:transition-colors ${focus} focus-visible:outline-off-white`}>
@@ -129,7 +149,21 @@ export function Footer({ lang }: { lang: Locale }) {
             </section>
           </div>
 
-          <div className="border-t border-off-white/25 py-5 text-sm text-sand">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-off-white/25 py-5 text-sm text-sand">
+            <a id="footer-reviews" href={tripadvisorProfileUrl} className={`flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-off-white/25 px-3 py-2 hover:border-apricot motion-safe:transition-colors ${focus}`}>
+              <span aria-hidden="true" className="flex shrink-0 items-center gap-0.5">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <span key={index} className={`grid size-5 place-items-center rounded-xs ${index < Math.round(tripadvisorReviewSnapshot.rating) ? "bg-apricot text-navy" : "bg-off-white/15 text-off-white"}`}>
+                    <FaStar className="size-3" />
+                  </span>
+                ))}
+              </span>
+              <span className="font-bold text-off-white">Tripadvisor {rating}/5</span>
+              <span className="inline-flex items-center gap-2">
+                {reviewCount}<FiArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-apricot" />
+              </span>
+            </a>
+            <FooterAiSummary copy={copy.footer.aiSummary} />
             <p>© {brandName}</p>
           </div>
         </div>

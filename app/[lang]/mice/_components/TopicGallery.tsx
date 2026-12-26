@@ -39,7 +39,7 @@ export function TopicGallery({ children, initialPhoto }: { children: ReactNode; 
 
   return (
     <div className="mx-auto grid max-w-7xl items-start lg:grid-cols-[2fr_3fr] lg:gap-16">
-      <div className="sticky top-10 hidden lg:block">
+      <div className="sticky top-[calc(var(--site-navbar-offset)+2.5rem)] hidden lg:block">
         <div className="relative aspect-[4/5] overflow-hidden bg-sand">
           <Image key={photo} src={photo} alt="" fill sizes="(min-width: 1280px) 486px, 40vw" className="photo-fade-in object-cover" />
         </div>

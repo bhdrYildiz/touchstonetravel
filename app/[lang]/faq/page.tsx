@@ -28,20 +28,21 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
   return (
     <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, "faq")}
       loading={{ title, description: copy.intro, icon: "faq" }}>
-      <main className="flex-1 bg-off-white">
-        <header className="border-b border-sand bg-linear-to-br from-sand via-off-white to-off-white px-5 py-12 text-center sm:px-8 sm:py-18 lg:py-22">
-          <h1 className="text-4xl leading-tight tracking-tight text-balance sm:text-6xl">{title}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink sm:text-lg">{copy.intro}</p>
+      <main className="smooth-section-scroll flex-1 bg-white">
+        <header className="bg-navy px-5 py-12 text-center sm:px-8 sm:py-18 lg:py-22">
+          <span aria-hidden="true" className="mx-auto mb-5 block h-0.5 w-12 bg-apricot" />
+          <h1 className="text-4xl leading-tight tracking-tight text-balance text-white sm:text-6xl">{title}</h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">{copy.intro}</p>
         </header>
 
         <div className="mx-auto grid max-w-7xl gap-9 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:items-start lg:gap-14 lg:py-18">
-          <nav aria-labelledby="faq-topics" className="lg:sticky lg:top-8 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto">
-            <h2 id="faq-topics" className="border-b border-sand pb-3 text-lg">{copy.topics}</h2>
+          <nav aria-labelledby="faq-topics" className="rounded-xl border border-navy/10 bg-navy/4 p-4 sm:p-5 lg:sticky lg:top-[calc(var(--site-navbar-offset)+2rem)] lg:max-h-[calc(100dvh-4rem-var(--site-navbar-offset))] lg:overflow-y-auto">
+            <h2 id="faq-topics" className="border-b border-navy/12 pb-3 text-lg">{copy.topics}</h2>
             <ul className="mt-2 grid grid-cols-2 gap-x-3 lg:grid-cols-1">
               {groups.map(({ id, title }) => (
                 <li key={id} className="min-w-0">
                   <a href={`#${id}`}
-                    className="group flex min-h-11 items-center justify-between gap-3 border-b border-sand px-2 py-2.5 text-sm font-semibold text-navy hover:bg-sand/60 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:text-base">
+                    className="flex min-h-11 items-center justify-between gap-3 border-b border-navy/12 px-2 py-2.5 text-sm font-semibold text-navy hover:bg-navy/8 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:text-base">
                     <span>{title}</span>
                     <FiArrowRight aria-hidden="true" className="size-4 shrink-0 text-navy/70" />
                   </a>
@@ -53,9 +54,9 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
           <div className="min-w-0 space-y-8 sm:space-y-10">
             {groups.map(({ id, title, answers }) => (
               <section key={id} id={id} aria-labelledby={`${id}-title`}
-                className="scroll-mt-5 rounded-2xl border border-sand bg-white px-4 target:border-apricot sm:px-7">
-                <h2 id={`${id}-title`} className="border-b border-sand py-5 text-2xl tracking-tight sm:text-3xl">{title}</h2>
-                <div className="divide-y divide-sand">
+                className="scroll-mt-5 rounded-2xl border border-navy/14 bg-white px-4 target:border-apricot sm:px-7">
+                <h2 id={`${id}-title`} className="border-b border-navy/12 py-5 text-2xl tracking-tight sm:text-3xl">{title}</h2>
+                <div className="divide-y divide-navy/12">
                   {answers.map(({ question, paragraphs, items, link }, index) => (
                     <details key={question} name={`faq-${id}`} open={index === 0} className="group animated-details">
                       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-bold text-navy marker:content-none hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-lg [&::-webkit-details-marker]:hidden">
@@ -81,7 +82,7 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
               </section>
             ))}
 
-            <section aria-labelledby="faq-contact" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sand bg-sand/45 p-5 sm:p-7">
+            <section aria-labelledby="faq-contact" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-navy/10 bg-navy/4 p-5 sm:p-7">
               <h2 id="faq-contact" className="text-xl">{copy.contact}</h2>
               <a href={travelContact.whatsappHref} className="btn btn-primary gap-2">
                 {messages[lang].tourCatalog.whatsapp}<FiArrowUpRight aria-hidden="true" className="size-4 shrink-0" />

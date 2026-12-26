@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiChevronDown, FiMenu, FiX } from "react-icons/fi";
-import { brandName } from "@/data/brand";
+import { brandLogo, brandName } from "@/data/brand";
 
 type NavLink = { href: string; label: string };
 
@@ -49,6 +49,7 @@ export function Navbar({
   const menuButton = useRef<HTMLButtonElement>(null);
   const languageButton = useRef<HTMLButtonElement>(null);
   const menuOpen = open === "menu";
+  const overPhoto = overlay && !menuOpen;
   const currentLanguage = languages.find(({ code }) => code === lang);
   const close = () => setOpen(null);
 
@@ -85,16 +86,18 @@ export function Navbar({
   return (
     <header
       ref={headerRef}
-      className={`z-30 border-b motion-safe:transition-colors motion-safe:duration-300 ${overlay ? "absolute inset-x-0 top-0" : "relative"} ${overlay && !menuOpen ? "border-off-white/35 text-off-white" : "border-sand bg-off-white text-navy"}`}
+      data-sticky-navbar={overlay ? undefined : ""}
+      className={`top-0 z-30 border-b motion-safe:transition-colors motion-safe:duration-300 ${overlay ? "absolute inset-x-0" : "sticky"} ${overPhoto ? "border-off-white/35 text-off-white" : "border-navy/10 bg-white text-navy"}`}
     >
-      <div className="mx-auto grid h-18 max-w-[100rem] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 px-4 sm:gap-x-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
-        <Link href={home} onClick={close} className={`w-fit max-w-full text-base leading-tight font-bold tracking-tight text-balance sm:text-lg xl:text-xl ${focus}`}>
-          {brandName}
+      <div className="mx-auto grid h-[var(--site-navbar-bar-height)] max-w-[100rem] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 px-4 sm:gap-x-4 sm:px-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:px-8">
+        <Link href={home} onClick={close} className={`relative block h-12 w-28 max-w-full overflow-hidden sm:h-13 sm:w-33 ${focus}`}>
+          <Image src={brandLogo} alt={brandName} fill sizes="(min-width: 640px) 132px, 112px"
+            className={`object-cover object-[center_47%] ${overPhoto ? "drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]" : "brightness-0 opacity-90"}`} />
         </Link>
 
-        <nav aria-label={copy.navigation} className="flex items-center gap-5 xl:gap-8">
+        <nav aria-label={copy.navigation} className="flex items-center gap-3 lg:justify-center xl:gap-7">
           {primaryLinks.map(({ href, label }) => (
-            <Link key={href} href={href} onClick={close} className={`relative hidden min-h-11 items-center text-sm font-bold tracking-[0.09em] uppercase after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-apricot hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-safe:after:transition-transform motion-safe:after:duration-300 motion-safe:after:ease-out lg:inline-flex ${focus}`}>
+            <Link key={href} href={href} onClick={close} className={`relative hidden min-h-11 items-center whitespace-nowrap text-xs font-bold tracking-[0.09em] uppercase after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-apricot hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-safe:after:transition-transform motion-safe:after:duration-300 motion-safe:after:ease-out lg:inline-flex xl:text-sm ${focus}`}>
               {label}
             </Link>
           ))}
@@ -147,7 +150,7 @@ export function Navbar({
       <div
         id="site-menu"
         inert={!menuOpen}
-        className={`absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-y-contain border-t border-sand bg-off-white text-navy shadow-lg motion-safe:transition-[opacity,translate,visibility] motion-safe:duration-300 motion-safe:ease-out ${menuOpen ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none -translate-y-3 opacity-0"}`}
+        className={`absolute inset-x-0 top-full h-[calc(100dvh-var(--site-navbar-height))] overflow-y-auto overscroll-y-contain border-t border-sand bg-white text-navy shadow-lg motion-safe:transition-[opacity,translate,visibility] motion-safe:duration-300 motion-safe:ease-out ${menuOpen ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none -translate-y-3 opacity-0"}`}
       >
         <div className="mx-auto grid max-w-[100rem] gap-7 px-4 py-6 sm:px-6 sm:py-9 lg:grid-cols-[minmax(11rem,0.8fr)_3fr] lg:gap-10 lg:px-8 lg:py-11">
           <nav aria-label={copy.menu} className="lg:border-r lg:border-sand lg:pr-7">

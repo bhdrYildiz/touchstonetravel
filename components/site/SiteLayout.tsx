@@ -41,6 +41,7 @@ export function SiteLayout({ lang, languagePath, loading, overlayHeader = false,
           { href: sitePath(lang, "tours"), label: copy.navbar.experiences },
           { href: sitePath(lang, "mice"), label: "MICE" },
           { href: sitePath(lang, "about"), label: copy.navbar.about },
+          { href: sitePath(lang, "contact"), label: copy.contact.title },
         ]}
         quickLinks={[
           { href: sitePath(lang, "blog"), label: copy.blog.title },

@@ -1,19 +1,24 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowUpRight, FiCheck, FiChevronDown, FiCompass, FiHelpCircle, FiMap, FiMapPin, FiNavigation, FiSun, FiX } from "react-icons/fi";
+import { Reviews } from "@/components/sections/Reviews";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionNav } from "@/components/site/SectionNav";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { TourCard } from "@/components/travel/TourCard";
 import { TourContact } from "@/components/travel/TourContact";
 import { TourGallery } from "@/components/travel/TourGallery";
 import { TourEnquiry } from "@/components/travel/TourEnquiry";
+import { TravelFaq, type TravelQuestion } from "@/components/travel/TravelFaq";
 import { destinationPhotoPath, tourPhoto } from "@/data/destinations";
-import { destinations, tourPath, tours } from "@/data/tours/catalog";
+import { reviewsForLocale } from "@/data/reviews";
+import { destinations, tourPath, tours, type Tour } from "@/data/tours/catalog";
 import { routeStops } from "@/data/tours/routes";
 import { isLocale, messages } from "@/i18n/locales";
 import { sitePath } from "@/i18n/routes";
 import { pageAlternates } from "@/i18n/seo";
+import { faqCopy } from "../../faq/copy";
 
 const sectionTitle = "scroll-mt-6 text-3xl font-bold tracking-tight text-navy sm:text-4xl";
 const practicalIcons = { route: FiMap, meeting: FiNavigation, essentials: FiSun };
@@ -66,7 +71,23 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
   const paragraphs = details?.overview ?? (stops.length ? [translation.itinerary] : []);
   const coverage = details?.coverage;
   const detailLabels = copy.tourPackages.details;
-  const questions = details?.questions ?? [];
+  const faqTitle = copy.destinationPages.faq.title;
+  const faq = faqCopy[lang];
+  const questions: TravelQuestion[] = [
+    { title: faq.programme.replace("{tour}", translation.title), description: translation.itinerary, Icon: FiMap },
+    ...(details?.questions?.map(({ title, description, icon }) => ({ title, description, Icon: practicalIcons[icon] })) ?? []),
+  ];
+
+  if (coverage?.included.length) {
+    questions.push({ title: faq.included.replace("{tour}", translation.title), items: coverage.included, Icon: FiCheck });
+  }
+  if (tour.id === "balloon") {
+    questions.push({ title: faq.weather[0], description: faq.weather[1], Icon: FiSun });
+  }
+  questions.push({ title: faq.booking[0], description: catalog.enquiryDraft, Icon: FiHelpCircle });
+
+  const rank = (candidate: Tour) => 2 * Number(candidate.destination === tour.destination) + Number(candidate.kind === tour.kind);
+  const relatedTours = tours.filter(({ id }) => id !== tour.id).sort((a, b) => rank(b) - rank(a)).slice(0, 4);
   const planCards = coverage
     ? [
         { heading: detailLabels.includedLabel, items: coverage.included, icon: FiCheck },
@@ -103,6 +124,8 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
             { id: "tour-itinerary", label: catalog.itinerary },
             { id: "tour-plans-title", label: catalog.plans },
             { id: "tour-gallery-title", label: catalog.gallery },
+            { id: "guest-reviews", label: copy.reviews.tourTitle },
+            { id: "tour-faq-title", label: faqTitle },
           ]}
         />
         <div className="px-4 py-10 sm:px-6 sm:py-14">
@@ -139,27 +162,16 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
                 <h2 id="tour-itinerary-title" className={sectionTitle}>{catalog.itinerary}</h2>
                 {stops.length > 0 ? (
                   <ol className="mt-6 divide-y divide-sand border border-sand bg-white">
-                    {stops.map(({ title, description, mapQuery }, index) => (
+                    {stops.map(({ title, description }, index) => (
                       <li key={title}>
-                        <details className="animated-details group">
+                        <details open={index === 0} className="animated-details group">
                           <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 bg-navy px-4 py-3 font-semibold text-off-white hover:bg-navy/90 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-apricot motion-safe:transition-colors [&::-webkit-details-marker]:hidden sm:px-5">
                             <span aria-hidden="true" className="shrink-0 text-sm font-medium tabular-nums">{String(index + 1).padStart(2, "0")}</span>
                             <span>{title}</span>
                             <FiChevronDown aria-hidden="true" className="ml-auto size-5 shrink-0 group-open:rotate-180 motion-safe:transition-transform" />
                           </summary>
-                          <div className={`px-4 pt-4 sm:px-5 ${mapQuery === null ? "pb-4" : "pb-2"}`}>
+                          <div className="px-4 py-4 sm:px-5">
                             <p className="max-w-prose leading-relaxed text-ink">{description}</p>
-                            {mapQuery !== null && (
-                              <a
-                                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery ?? `${title}, ${destination}`)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy underline decoration-apricot underline-offset-4 focus-visible:outline-2"
-                                aria-label={`${catalog.onMap} · ${title}`}
-                              >
-                                {catalog.onMap}<FiArrowUpRight aria-hidden="true" />
-                              </a>
-                            )}
                           </div>
                         </details>
                       </li>
@@ -188,27 +200,6 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
                 </div>
               </section>
 
-              {questions.length > 0 && (
-                <section aria-labelledby="tour-practical-title">
-                  <h2 id="tour-practical-title" className={sectionTitle}>{catalog.practical}</h2>
-                  <div className="mt-4 divide-y divide-sand border-y border-sand">
-                    {questions.map(({ icon, title, description }) => {
-                      const Icon = practicalIcons[icon];
-                      return (
-                        <details key={title} name="tour-practical" className="group animated-details">
-                          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2.5 py-3 font-semibold text-navy marker:content-none hover:text-navy/75 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy [&::-webkit-details-marker]:hidden">
-                            <Icon aria-hidden="true" className="size-4 shrink-0 text-apricot" />
-                            {title}
-                            <FiChevronDown aria-hidden="true" className="ml-auto size-4 shrink-0 group-open:rotate-180 motion-safe:transition-transform" />
-                          </summary>
-                          <p className="max-w-prose pb-4 pl-6 text-sm leading-relaxed text-ink">{description}</p>
-                        </details>
-                      );
-                    })}
-                  </div>
-                </section>
-              )}
-
               <TourGallery
                 title={catalog.gallery}
                 previous={catalog.previousPhoto}
@@ -216,14 +207,38 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
                 preview={{ open: detailLabels.openPhoto, close: detailLabels.closePhoto }}
                 photos={photos}
               />
-              <Link href={regionTours} className="btn btn-secondary gap-2">{catalog.otherTours}<FiArrowUpRight aria-hidden="true" /></Link>
             </div>
-            <aside className="min-w-0 space-y-4 lg:sticky lg:top-6">
+            <aside className="min-w-0 space-y-4 lg:sticky lg:top-[calc(var(--site-navbar-offset)+1.5rem)]">
               <TourEnquiry lang={lang} title={translation.title} copy={catalog} guestsLabel={copy.search.guests} />
               <TourContact id="tour-contact-details" title={detailLabels.contact} />
             </aside>
           </div>
         </div>
+
+        <Reviews {...reviewsForLocale(lang, tour.id)} tour />
+
+        <TravelFaq id="tour-faq-title" title={faqTitle} questions={questions} />
+
+        <section aria-labelledby="related-tours-title" className="border-t border-sand bg-white px-4 py-10 sm:px-6 sm:py-14">
+          <div className="mx-auto max-w-6xl">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 id="related-tours-title" className={sectionTitle}>{catalog.recommendedTours}</h2>
+              {relatedTours.some((related) => related.destination === tour.destination) && (
+                <Link href={regionTours} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy underline decoration-apricot underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                  {catalog.otherTours}<FiArrowUpRight aria-hidden="true" className="shrink-0" />
+                </Link>
+              )}
+            </div>
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {relatedTours.map((related) => (
+                <li key={related.id} className="min-w-0">
+                  <TourCard tour={related} lang={lang} sizes="(min-width: 1280px) 276px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <nav aria-label={catalog.enquire} className="sticky bottom-0 z-20 border-t border-sand bg-white px-5 py-3 lg:hidden">
           <a href="#tour-contact" className="btn btn-primary w-full gap-2">{catalog.enquire}<FiArrowUpRight aria-hidden="true" /></a>
         </nav>
