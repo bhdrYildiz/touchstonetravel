@@ -4,9 +4,11 @@ import type { ReactNode } from "react";
 import { FaTripadvisor, FaWhatsapp } from "react-icons/fa";
 import { FiGlobe, FiMail, FiSearch } from "react-icons/fi";
 import { blogAuthor, blogTopics, posts } from "@/data/blog";
+import { tripadvisorProfileUrl } from "@/data/brand";
 import { travelContact } from "@/data/contact";
 import { destinations } from "@/data/tours/catalog";
 import { messages, type Locale } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
 
 type BlogFilters = { query: string; selected?: (typeof blogTopics)[number] };
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy";
@@ -26,12 +28,12 @@ export function BlogLayout({ lang, children, filters }: { lang: Locale; children
 function BlogSidebar({ lang, filters }: { lang: Locale; filters?: BlogFilters }) {
   const { query = "", selected } = filters ?? {};
   const copy = messages[lang].blog;
-  const path = `/${lang}/blog`;
+  const path = sitePath(lang, "blog");
   const recentDate = new Intl.DateTimeFormat(lang, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
   const recent = [...posts].sort((first, second) => second.addedOn.localeCompare(first.addedOn)).slice(0, 3);
   const profileLinks = [
     { label: "touchstoneturkey.com", href: "https://www.touchstoneturkey.com/", icon: FiGlobe },
-    { label: "Tripadvisor", href: "https://www.tripadvisor.com/Attraction_Review-g297989-d19353937-Reviews-Touchstone_Travel-Urgup_Nevsehir_Province_Cappadocia.html", icon: FaTripadvisor },
+    { label: "Tripadvisor", href: tripadvisorProfileUrl, icon: FaTripadvisor },
     { label: "WhatsApp", href: travelContact.whatsappHref, icon: FaWhatsapp },
     { label: messages[lang].tourCatalog.email, href: `mailto:${travelContact.email}`, icon: FiMail },
   ];

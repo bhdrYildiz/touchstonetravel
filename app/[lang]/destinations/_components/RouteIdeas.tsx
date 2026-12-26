@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight, FiMapPin } from "react-icons/fi";
 import { destinations } from "@/data/tours/catalog";
 import { messages, type Locale } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
 import { Seasons } from "./Seasons";
 
 const routes = [
@@ -44,7 +45,7 @@ export function RouteIdeas({ lang }: { lang: Locale }) {
                     {stops.map((stop, stopIndex) => (
                       <div key={stop} className="flex items-center gap-3">
                         {stopIndex === 1 && <FiArrowRight aria-hidden="true" className="shrink-0" />}
-                        <Link href={`/${lang}/destinations/${stop}`} className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-sand underline-offset-4 hover:decoration-apricot focus-visible:outline-2 focus-visible:outline-offset-4">
+                        <Link href={sitePath(lang, "destinations", stop)} className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-sand underline-offset-4 hover:decoration-apricot focus-visible:outline-2 focus-visible:outline-offset-4">
                           <FiMapPin aria-hidden="true" className="shrink-0" />{destinations[stop][lang]}
                         </Link>
                       </div>
@@ -62,7 +63,7 @@ export function RouteIdeas({ lang }: { lang: Locale }) {
         seasons={seasonalDestinations.map((slug, index) => ({
           ...copy.destinationPages.seasons.options[index],
           image: destinations[slug].image,
-          href: `/${lang}/destinations/${slug}`,
+          href: sitePath(lang, "destinations", slug),
           destination: destinations[slug][lang],
         }))}
       />
@@ -73,7 +74,7 @@ export function RouteIdeas({ lang }: { lang: Locale }) {
             <div aria-hidden="true" className="scroll-reveal-line mb-5 h-0.5 w-14 origin-left bg-apricot" />
             <h2 id="destination-plan-title" className="max-w-lg text-3xl font-bold tracking-tight text-navy sm:text-5xl">{ideas.planTitle}</h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-ink">{ideas.planDescription}</p>
-            <Link href={`/${lang}/plan-your-trip`} className="btn btn-primary group mt-6 gap-3">
+            <Link href={sitePath(lang, "plan-your-trip")} className="btn btn-primary group mt-6 gap-3">
               {copy.planTrip}<FiArrowUpRight aria-hidden="true" className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
             </Link>
           </div>

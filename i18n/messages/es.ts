@@ -218,7 +218,11 @@ export const es: typeof en = {
     noResults: "No hay guías que coincidan con la búsqueda.",
     title: "Historias y guías de viaje", description: "Encuentra ideas para tu próximo viaje, desde días tranquilos en la costa hasta paseos por las calles históricas de Turquía.", read: "Leer la guía", previous: "Artículo anterior", next: "Artículo siguiente", back: "Volver a las guías de viaje",
   },
-  reviews: { previous: "Opinión anterior", next: "Opinión siguiente", title: "Lo que opinan nuestros viajeros", couples: "En pareja", friends: "Con amigos" },
+  reviews: {
+    previous: "Opinión anterior", next: "Opinión siguiente", title: "Lo que opinan nuestros viajeros",
+    couples: "En pareja", friends: "Con amigos", guest: "Opinión de un viajero",
+    tripadvisor: "Opiniones en Tripadvisor", experience: "Años en el sector turístico", team: "Personas en el equipo",
+  },
   whyUs: {
     title: "¿Por qué viajar con Touchstone Travel?", description: "Viaja por Turquía con un equipo local que te ayuda a definir tu ruta y organizar los detalles.",
     team: { title: "15 años de experiencia en Turquía", description: "Nuestro equipo de siete personas cuenta con 15 años de experiencia organizando viajes por Turquía." },

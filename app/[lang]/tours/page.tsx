@@ -8,6 +8,8 @@ import { SiteSelect } from "@/components/site/SiteSelect";
 import { tourPhoto } from "@/data/destinations";
 import { destinations, tours, tourPath, type Tour } from "@/data/tours/catalog";
 import { isLocale, messages, type Locale } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 
 export const instant = false;
 
@@ -17,7 +19,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/tours">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const copy = messages[lang].tourCatalog;
-  return { title: copy.title, description: copy.intro };
+  return {
+    title: copy.title, description: copy.intro,
+    alternates: pageAlternates(lang, (locale) => sitePath(locale, "tours")),
+  };
 }
 
 function dateValue(value: unknown) {
@@ -36,7 +41,8 @@ export default async function ToursPage({ params, searchParams }: PageProps<"/[l
 
   const copy = messages[lang];
   const catalog = copy.tourCatalog;
-  const path = `/${lang}/tours`;
+  const path = sitePath(lang, "tours");
+  const cover = "/images/kapadokya/kapadokya3.jpg";
   const destination = typeof query.destination === "string" && Object.hasOwn(destinations, query.destination) ? query.destination : "";
   const kind = query.kind === "tour" || query.kind === "activity" ? query.kind : "";
   const search = typeof query.q === "string" ? query.q.trim().slice(0, 100) : "";
@@ -68,13 +74,14 @@ export default async function ToursPage({ params, searchParams }: PageProps<"/[l
   const formatDate = (value: string) => dateFormat.format(new Date(`${value}T00:00:00Z`));
 
   return (
-    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/tours${suffix}`}>
+    <SiteLayout lang={lang} languagePath={(locale) => `${sitePath(locale, "tours")}${suffix}`}
+      loading={{ title: catalog.title, description: catalog.intro, photo: cover }}>
       <main className="smooth-section-scroll bg-off-white">
         <PageHero
           title={catalog.title}
           description={catalog.intro}
           action={{ href: "#tour-catalog", label: catalog.browse }}
-          image={{ src: "/images/kapadokya/kapadokya3.jpg" }}
+          image={{ src: cover }}
         />
 
         <section id="tour-catalog" aria-labelledby="tour-catalog-title" className="scroll-mt-5 px-5 py-12 sm:px-8 lg:py-16">
@@ -136,7 +143,7 @@ export default async function ToursPage({ params, searchParams }: PageProps<"/[l
             <div>
               <h2 id="tour-planning-title" className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">{catalog.planningTitle}</h2>
               <p className="mt-4 max-w-prose text-lg leading-relaxed text-ink">{catalog.planningIntro}</p>
-              <Link href={`/${lang}/destinations`} className="btn btn-secondary mt-5 gap-2">{copy.destinationPages.all}<FiArrowUpRight aria-hidden="true" /></Link>
+              <Link href={sitePath(lang, "destinations")} className="btn btn-secondary mt-5 gap-2">{copy.destinationPages.all}<FiArrowUpRight aria-hidden="true" /></Link>
             </div>
             <div>
               <h3 id="tour-faq" className="mb-4 scroll-mt-6 text-2xl font-bold text-navy">{catalog.tourFaq.title}</h3>

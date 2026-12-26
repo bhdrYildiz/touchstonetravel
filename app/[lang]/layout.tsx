@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Manrope, Urbanist } from "next/font/google";
+import { brandUrl } from "@/data/brand";
 import { isLocale, supportedLocales } from "@/i18n/locales";
 import "../globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(brandUrl),
+};
 
 const urbanist = Urbanist({
   variable: "--font-site",

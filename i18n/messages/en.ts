@@ -325,7 +325,11 @@ export const en = {
     next: "Next article",
     back: "Back to travel guides",
   },
-  reviews: { previous: "Previous review", next: "Next review", title: "What our guests say", couples: "Couples", friends: "Friends" },
+  reviews: {
+    previous: "Previous review", next: "Next review", title: "What our guests say",
+    couples: "Couples", friends: "Friends", guest: "Guest review",
+    tripadvisor: "Reviews on Tripadvisor", experience: "Years in tourism", team: "Team members",
+  },
   whyUs: {
     title: "Why choose Touchstone Travel?",
     description: "Travel across Türkiye with a local team that helps you shape your route and plan the details.",

@@ -7,6 +7,8 @@ import { posts } from "@/data/blog";
 import { reviewsForLocale } from "@/data/reviews";
 import { destinations, homeTours, tourPath, tours, type Tour } from "@/data/tours/catalog";
 import { isLocale, messages } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 import { BlogSection } from "./_components/BlogSection";
 import { CallToAction } from "./_components/CallToAction";
 import { Experiences } from "./_components/Experiences";
@@ -21,7 +23,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
 
   const { title, description } = messages[lang];
-  return { title, description };
+  return {
+    title, description,
+    alternates: pageAlternates(lang, (locale) => `/${locale}`),
+  };
 }
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -29,6 +34,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
 
   const copy = messages[lang];
+  const cover = "/images/videoPoster.jpg";
   const itineraries = homeTours.filter(({ kind }) => kind === "tour");
   const featuredActivities = [
     ...homeTours.filter(({ kind }) => kind === "activity"),
@@ -46,10 +52,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   });
 
   return (
-    <SiteLayout overlayHeader lang={lang} languagePath={(locale) => `/${locale}`}>
+    <SiteLayout overlayHeader lang={lang} languagePath={(locale) => `/${locale}`}
+      loading={{ title: copy.title, description: copy.description, photo: cover }}>
       <main className="flex-1">
         <Hero
           lang={lang}
+          poster={cover}
           copy={{
             title: copy.title,
             description: copy.description,
@@ -70,24 +78,24 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <WhyUs lang={lang} />
         <Experiences
           copy={copy.experienceCatalog}
-          allHref={`/${lang}/tours`}
+          allHref={sitePath(lang, "tours")}
           experiences={featuredExperiences.map(toCard)}
         />
         <Reviews {...reviewsForLocale(lang)} />
         <TourPackages lang={lang} />
         <BlogSection
           copy={copy.blog}
-          allHref={`/${lang}/blog`}
+          allHref={sitePath(lang, "blog")}
           posts={posts.map(({ image, translations }) => ({
             image,
             title: translations[lang].title,
-            href: `/${lang}/blog/${translations[lang].slug}`,
+            href: sitePath(lang, "blog", translations[lang].slug),
           }))}
         />
         <CallToAction
           title={copy.homeCta.title}
           description={copy.homeCta.description}
-          action={{ href: `/${lang}/plan-your-trip`, label: copy.planTrip }}
+          action={{ href: sitePath(lang, "plan-your-trip"), label: copy.planTrip }}
           image={{ src: destinations.antalya.image, alt: copy.homeCta.imageAlt }}
         />
       </main>

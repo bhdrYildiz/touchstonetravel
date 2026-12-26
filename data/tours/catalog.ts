@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/locales";
+import { sitePath } from "../../i18n/routes";
 import { activities } from "./activities";
 import { cappadociaActivities, cappadociaBalloon } from "./cappadocia-activities";
 
@@ -2418,5 +2419,5 @@ export const tours: Tour[] = [
 ];
 
 export function tourPath(tour: Tour, lang: Locale) {
-  return `/${lang}/tours/${tour.translations[lang].slug}`;
+  return sitePath(lang, "tours", tour.translations[lang].slug);
 }

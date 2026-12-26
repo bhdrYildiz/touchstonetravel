@@ -1,12 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FiArrowDown, FiArrowLeft, FiArrowUpRight, FiChevronDown, FiMapPin } from "react-icons/fi";
+import { FiArrowDown, FiArrowUpRight, FiChevronDown, FiMapPin } from "react-icons/fi";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { SectionNav } from "@/components/site/SectionNav";
 import { TripShowcase } from "@/components/travel/TripShowcase";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { destinationPhotoPath, destinationPhotos, destinationStories, tourPhoto } from "@/data/destinations";
 import { destinations, tourPath, tours } from "@/data/tours/catalog";
 import { isLocale, messages, type Locale } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 
 type DestinationKey = keyof typeof destinations;
 
@@ -36,8 +40,11 @@ async function resolveDestination(params: PageProps<"/[lang]/destinations/[slug]
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/destinations/[slug]">) {
-  const { lang, destination, story } = await resolveDestination(params);
-  return { title: `${destination[lang]} | Touchstone Travel`, description: story.paragraphs[0] };
+  const { lang, key, destination, story } = await resolveDestination(params);
+  return {
+    title: `${destination[lang]} | Touchstone Travel`, description: story.paragraphs[0],
+    alternates: pageAlternates(lang, (locale) => sitePath(locale, "destinations", key)),
+  };
 }
 
 export default async function DestinationPage({ params }: PageProps<"/[lang]/destinations/[slug]">) {
@@ -46,31 +53,33 @@ export default async function DestinationPage({ params }: PageProps<"/[lang]/des
   const detail = copy.destinationPages.detail;
   const name = destination[lang];
   const { banner, highlights } = destinationPhotos[key];
+  const bannerImage = destinationPhotoPath(key, banner);
   const related = tours.filter((tour) => tour.destination === key);
-  const catalog = `/${lang}/tours?destination=${key}`;
+  const catalog = `${sitePath(lang, "tours")}?destination=${key}`;
 
   return (
-    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/destinations/${key}`}>
+    <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, "destinations", key)}
+      loading={{ title: name, description: story.bannerIntro, photo: bannerImage, previewAction: detail.exploreRegion }}>
       <main className="smooth-section-scroll bg-off-white">
         <DestinationBanner
           lang={lang}
           name={name}
-          image={destinationPhotoPath(key, banner)}
+          href={sitePath(lang, "destinations", key)}
+          image={bannerImage}
           intro={story.bannerIntro}
         />
 
-        <nav aria-label={detail.navigation} className="sticky top-0 z-20 border-b border-sand bg-off-white text-navy">
-          <div className="mx-auto flex max-w-7xl items-center gap-x-6 overflow-x-auto px-5 sm:gap-x-8 sm:px-8">
-            <a href="#destination-overview" className="section-nav-link shrink-0 py-4 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2">{detail.overview}</a>
-            <a href="#region-highlights" className="section-nav-link shrink-0 py-4 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2">{copy.destinationPages.highlights}</a>
-            {related.length > 0 && (
-              <a href="#destination-experiences" className="section-nav-link shrink-0 py-4 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2">{copy.destinationPages.experiences}</a>
-            )}
-            <a href="#destination-plan" className="ml-auto section-nav-link shrink-0 py-4 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2">{copy.planTrip}</a>
-          </div>
-        </nav>
+        <SectionNav
+          label={detail.navigation}
+          sections={[
+            { id: "destination-overview", label: detail.overview },
+            { id: "region-highlights", label: copy.destinationPages.highlights },
+            ...(related.length > 0 ? [{ id: "destination-experiences", label: copy.destinationPages.experiences }] : []),
+            { id: "destination-plan", label: copy.planTrip },
+          ]}
+        />
 
-        <section id="destination-overview" aria-labelledby="destination-story-title" className="scroll-mt-20 px-5 py-16 sm:px-8 lg:py-28">
+        <section id="destination-overview" aria-labelledby="destination-story-title" className="scroll-mt-6 px-5 py-16 sm:px-8 lg:py-28">
           <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
             <h2 id="destination-story-title" className="max-w-lg self-start border-l-2 border-apricot pl-5 text-4xl font-bold leading-tight tracking-tight text-navy sm:text-5xl lg:text-6xl">
               {story.headline}
@@ -81,7 +90,7 @@ export default async function DestinationPage({ params }: PageProps<"/[lang]/des
           </div>
         </section>
 
-        <section id="region-highlights" aria-labelledby="region-highlights-title" className="scroll-mt-20 border-t border-sand bg-white px-5 py-16 sm:px-8 lg:py-24">
+        <section id="region-highlights" aria-labelledby="region-highlights-title" className="scroll-mt-6 border-t border-sand bg-white px-5 py-16 sm:px-8 lg:py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
             <div className="scroll-reveal-media relative aspect-[5/4] overflow-hidden bg-sand sm:aspect-[16/10] lg:aspect-[4/5]">
               <Image src={destinationPhotoPath(key, highlights)} alt="" fill sizes="(min-width: 1200px) 540px, (min-width: 1024px) 46vw, 100vw" className="scroll-reveal-photo object-cover" />
@@ -109,7 +118,7 @@ export default async function DestinationPage({ params }: PageProps<"/[lang]/des
         </section>
 
         {related.length > 0 && (
-          <div id="destination-experiences" className="scroll-mt-20">
+          <div id="destination-experiences" className="scroll-mt-6">
             <TripShowcase
               copy={{ ...copy.tripShowcase, title: copy.destinationPages.experiences, description: copy.destinationPages.showcaseIntro }}
               trips={related.map((tour) => ({
@@ -128,16 +137,18 @@ export default async function DestinationPage({ params }: PageProps<"/[lang]/des
       </main>
     </SiteLayout>
   );
+
 }
 
 type DestinationBannerProps = {
   lang: Locale;
   name: string;
+  href: string;
   image: string;
   intro: string;
 };
 
-function DestinationBanner({ lang, name, image, intro }: DestinationBannerProps) {
+function DestinationBanner({ lang, name, href, image, intro }: DestinationBannerProps) {
   const copy = messages[lang].destinationPages;
 
   return (
@@ -145,6 +156,7 @@ function DestinationBanner({ lang, name, image, intro }: DestinationBannerProps)
       <div className="mx-auto grid max-w-7xl lg:grid-cols-[2fr_3fr]">
         <div className="relative isolate aspect-[3/2] overflow-hidden bg-sand sm:aspect-[2/1] lg:col-start-2 lg:row-start-1 lg:aspect-auto lg:min-h-[clamp(28rem,40vw,37rem)]">
           <Image
+            data-page-cover=""
             src={image}
             alt=""
             fill
@@ -154,11 +166,8 @@ function DestinationBanner({ lang, name, image, intro }: DestinationBannerProps)
           />
         </div>
         <div className="flex min-w-0 flex-col items-start border-b border-sand px-2 pb-8 pt-5 text-navy sm:px-5 sm:pb-10 lg:col-start-1 lg:row-start-1 lg:border-b-0 lg:border-y lg:border-l lg:px-[clamp(1.5rem,4vw,4rem)] lg:py-8">
-          <Link href={`/${lang}/destinations`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-sand underline-offset-4 hover:decoration-apricot focus-visible:outline-2 focus-visible:outline-offset-4">
-            <FiArrowLeft aria-hidden="true" />{copy.all}
-          </Link>
           <div className="w-full flex-1 content-center py-5 lg:py-7">
-            <span aria-hidden="true" className="mb-5 block h-0.5 w-12 bg-apricot sm:mb-7" />
+            <Breadcrumbs lang={lang} section="destinations" title={name} href={href} />
             <h1 id="destination-title" className="text-[clamp(2.5rem,9vw,5.25rem)] font-bold leading-[0.98] tracking-tight lg:text-[clamp(2.75rem,5vw,5.25rem)]">
               {name}
             </h1>
@@ -207,7 +216,7 @@ function DestinationPlanning({ lang, current, catalog }: { lang: Locale; current
 
   return (
     <>
-      <section id="destination-plan" aria-labelledby="destination-plan-title" className="scroll-mt-20 bg-sand px-5 py-14 sm:px-8 lg:py-20">
+      <section id="destination-plan" aria-labelledby="destination-plan-title" className="scroll-mt-6 bg-sand px-5 py-14 sm:px-8 lg:py-20">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 border-l-2 border-apricot pl-5 sm:pl-8">
           <div>
             <h2 id="destination-plan-title" className="text-3xl font-bold tracking-tight text-navy sm:text-5xl">{detail.planTitle}</h2>
@@ -223,7 +232,7 @@ function DestinationPlanning({ lang, current, catalog }: { lang: Locale; current
         <div className="mx-auto max-w-6xl">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
             <h2 id="other-destinations-title" className="text-3xl font-bold tracking-tight text-navy sm:text-5xl">{detail.more}</h2>
-            <Link href={`/${lang}/destinations`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-navy underline decoration-apricot underline-offset-4 focus-visible:outline-2">
+            <Link href={sitePath(lang, "destinations")} className="inline-flex min-h-11 items-center gap-2 font-semibold text-navy underline decoration-apricot underline-offset-4 focus-visible:outline-2">
               {copy.destinationPages.all}<FiArrowUpRight aria-hidden="true" />
             </Link>
           </div>
@@ -233,7 +242,7 @@ function DestinationPlanning({ lang, current, catalog }: { lang: Locale; current
 
               return (
                 <li key={key}>
-                  <Link href={`/${lang}/destinations/${key}`} className="group relative isolate flex aspect-[16/9] items-end justify-between gap-3 overflow-hidden bg-navy p-5 text-off-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy sm:p-7">
+                  <Link href={sitePath(lang, "destinations", key)} className="group relative isolate flex aspect-[16/9] items-end justify-between gap-3 overflow-hidden bg-navy p-5 text-off-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy sm:p-7">
                     <Image src={destination.image} alt="" fill sizes="(min-width: 1200px) 564px, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105" />
                     <span aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/15 to-transparent" />
                     <span className="text-2xl font-bold sm:text-3xl">{destination[lang]}</span>

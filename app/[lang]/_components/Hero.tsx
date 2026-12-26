@@ -1,23 +1,26 @@
 "use client";
 
 import * as Popover from "@radix-ui/react-popover";
+import Image from "next/image";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { DayPicker, type DateRange } from "react-day-picker";
 import { de, enUS, es, fr, ru, tr } from "react-day-picker/locale";
 import { SiteSelect } from "@/components/site/SiteSelect";
 import type { Locale, messages } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
 
-export function Hero({ lang, copy, destinationOptions }: {
+export function Hero({ lang, poster, copy, destinationOptions }: {
   lang: Locale;
+  poster: string;
   copy: Pick<(typeof messages)[Locale], "title" | "description" | "playVideo" | "pauseVideo" | "search">;
   destinationOptions: { value: string; label: string }[];
 }) {
   return (
     <section
-      className="relative isolate grid min-h-svh items-center overflow-hidden bg-navy bg-cover bg-center"
-      style={{ backgroundImage: "url('/images/videoPoster.jpg')" }}
+      className="relative isolate grid min-h-svh items-center overflow-hidden bg-navy"
     >
-      <HeroVideo playLabel={copy.playVideo} pauseLabel={copy.pauseVideo} />
+      <Image data-page-cover="" src={poster} alt="" fill preload unoptimized className="pointer-events-none object-cover object-center" />
+      <HeroVideo poster={poster} playLabel={copy.playVideo} pauseLabel={copy.pauseVideo} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gray-800 opacity-70" />
       <div className="relative mx-auto w-full max-w-6xl px-4 pt-28 pb-20 text-center sm:px-6 md:pt-32 md:pb-24">
         <h1 className="mx-auto max-w-4xl text-4xl leading-[1.05] font-bold tracking-tight text-off-white sm:text-5xl lg:text-7xl">
@@ -44,13 +47,15 @@ function canPlayBackground() {
   return window.matchMedia(playbackQuery).matches;
 }
 
-function HeroVideo({ playLabel, pauseLabel }: { playLabel: string; pauseLabel: string }) {
+type HeroVideoProps = { poster: string; playLabel: string; pauseLabel: string };
+
+function HeroVideo(props: HeroVideoProps) {
   const enabled = useSyncExternalStore(subscribe, canPlayBackground, () => false);
 
-  return enabled ? <VideoPlayer playLabel={playLabel} pauseLabel={pauseLabel} /> : null;
+  return enabled ? <VideoPlayer {...props} /> : null;
 }
 
-function VideoPlayer({ playLabel, pauseLabel }: { playLabel: string; pauseLabel: string }) {
+function VideoPlayer({ poster, playLabel, pauseLabel }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -73,7 +78,7 @@ function VideoPlayer({ playLabel, pauseLabel }: { playLabel: string; pauseLabel:
       <video
         ref={videoRef}
         src="/images/video.mp4"
-        poster="/images/videoPoster.jpg"
+        poster={poster}
         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         aria-hidden="true"
         autoPlay
@@ -106,7 +111,7 @@ function TourSearch({ lang, copy, destinationOptions }: {
   return (
     <form
       id="tour-search"
-      action={`/${lang}/tours`}
+      action={sitePath(lang, "tours")}
       aria-label={copy.submit}
       className="mx-auto mt-8 grid max-w-5xl gap-2.5 border border-neutral-200 bg-off-white p-3 text-left text-ink shadow-xl sm:mt-10 sm:grid-cols-2 sm:gap-3 sm:p-4 lg:grid-cols-[1.15fr_2fr_1.15fr_auto] lg:items-stretch lg:gap-0"
     >

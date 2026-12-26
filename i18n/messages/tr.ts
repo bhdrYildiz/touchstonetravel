@@ -325,7 +325,11 @@ export const tr = {
     next: "Sonraki yazı",
     back: "Gezi Rehberi’ne dön",
   },
-  reviews: { previous: "Önceki yorum", next: "Sonraki yorum", title: "Misafirlerimiz Ne Diyor?", couples: "Çift olarak seyahat", friends: "Arkadaşlarla seyahat" },
+  reviews: {
+    previous: "Önceki yorum", next: "Sonraki yorum", title: "Misafirlerimiz Ne Diyor?",
+    couples: "Çift olarak seyahat", friends: "Arkadaşlarla seyahat", guest: "Misafir yorumu",
+    tripadvisor: "Tripadvisor yorumları", experience: "Yıllık turizm deneyimi", team: "Kişilik ekip",
+  },
   whyUs: {
     title: "Neden Touchstone Travel?",
     description: "Türkiye’yi, rotanızı şekillendirmenize ve seyahat ayrıntılarını planlamanıza yardımcı olan yerel bir ekiple keşfedin.",

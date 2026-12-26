@@ -12,6 +12,8 @@ type NavbarProps = {
   overlay: boolean;
   lang: string;
   home: string;
+  planHref: string;
+  destinationsHref: string;
   copy: {
     navigation: string;
     language: string;
@@ -33,6 +35,8 @@ export function Navbar({
   overlay,
   lang,
   home,
+  planHref,
+  destinationsHref,
   copy,
   primaryLinks,
   quickLinks,
@@ -134,7 +138,7 @@ export function Navbar({
               ))}
             </div>
           </div>
-          <Link href={`${home}/plan-your-trip`} onClick={close} className="btn btn-primary hidden whitespace-nowrap sm:inline-flex">
+          <Link href={planHref} onClick={close} className="btn btn-primary hidden whitespace-nowrap sm:inline-flex">
             {copy.plan}
           </Link>
         </div>
@@ -157,7 +161,7 @@ export function Navbar({
                 </li>
               ))}
             </ul>
-            <Link href={`${home}/plan-your-trip`} onClick={close} className="btn btn-primary mt-4 w-full sm:hidden">
+            <Link href={planHref} onClick={close} className="btn btn-primary mt-4 w-full sm:hidden">
               {copy.plan}
             </Link>
           </nav>
@@ -181,7 +185,7 @@ export function Navbar({
                 </li>
               ))}
               <li className="min-w-0">
-                <Link href={`${home}/destinations`} onClick={close}
+                <Link href={destinationsHref} onClick={close}
                   className={`flex h-full min-h-28 items-center justify-center gap-2 bg-navy p-3 text-center text-sm font-bold text-off-white hover:bg-ink sm:text-base ${focus}`}>
                   {copy.allDestinations}<FiArrowUpRight aria-hidden="true" className="shrink-0" />
                 </Link>

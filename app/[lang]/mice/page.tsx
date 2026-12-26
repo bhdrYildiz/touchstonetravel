@@ -12,6 +12,8 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { travelContact } from "@/data/contact";
 import { mice } from "@/data/mice";
 import { isLocale } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 import { TopicGallery } from "./_components/TopicGallery";
 
 export const instant = false;
@@ -62,6 +64,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/mice">) {
   return {
     title: "MICE & DMC | Touchstone Travel",
     description: mice[lang].dmc.paragraphs[1],
+    alternates: pageAlternates(lang, (locale) => sitePath(locale, "mice")),
   };
 }
 
@@ -69,15 +72,19 @@ export default async function MicePage({ params }: PageProps<"/[lang]/mice">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const copy = mice[lang];
+  const title = "MICE & DMC";
+  const description = copy.dmc.paragraphs[1];
+  const cover = "/images/balon2.jpg";
 
   return (
-    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/mice`}>
+    <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, "mice")}
+      loading={{ title, description, photo: cover }}>
       <main lang={lang} className="smooth-section-scroll flex-1 bg-white wrap-anywhere">
         <PageHero
-          title="MICE & DMC"
-          description={copy.dmc.paragraphs[1]}
+          title={title}
+          description={description}
           action={{ href: "#services", label: copy.servicesTitle }}
-          image={{ src: "/images/balon2.jpg" }}
+          image={{ src: cover }}
         />
 
         <section id="services" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-24">

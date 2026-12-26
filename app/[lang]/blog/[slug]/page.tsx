@@ -2,11 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FiArrowLeft } from "react-icons/fi";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageHero } from "@/components/site/PageHero";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { blogAuthor, posts } from "@/data/blog";
 import { destinations } from "@/data/tours/catalog";
 import { isLocale, messages } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 import { BlogLayout } from "../_components/BlogLayout";
 
 type BlogParams = PageProps<"/[lang]/blog/[slug]">["params"];
@@ -28,8 +31,11 @@ async function findPost(params: BlogParams) {
 }
 
 export async function generateMetadata({ params }: { params: BlogParams }) {
-  const { copy } = await findPost(params);
-  return { title: copy.title, description: copy.summary };
+  const { lang, post, copy } = await findPost(params);
+  return {
+    title: copy.title, description: copy.summary,
+    alternates: pageAlternates(lang, (locale) => sitePath(locale, "blog", post.translations[locale].slug)),
+  };
 }
 
 export default function BlogArticle({ params }: { params: BlogParams }) {
@@ -47,9 +53,11 @@ async function BlogArticleContent({ params }: { params: BlogParams }) {
 
 
   return (
-    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/blog/${post.translations[locale].slug}`}>
+    <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, "blog", post.translations[locale].slug)}
+      loading={{ title: copy.title, description: copy.summary, photo: post.image, previewAction: labels.read }}>
       <main className="smooth-section-scroll flex-1 bg-off-white">
         <PageHero
+          breadcrumb={<Breadcrumbs lang={lang} section="blog" title={copy.title} href={sitePath(lang, "blog", copy.slug)} />}
           underlineTitle
           title={copy.title}
           description={copy.summary}
@@ -68,7 +76,7 @@ async function BlogArticleContent({ params }: { params: BlogParams }) {
               <div className="mt-6 max-w-prose space-y-5 text-base leading-relaxed text-ink sm:text-lg">
                 {copy.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-              <Link href={`/${lang}/blog`} className="section-nav-link mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-navy focus-visible:outline-2 focus-visible:outline-offset-4">
+              <Link href={sitePath(lang, "blog")} className="section-nav-link mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-navy focus-visible:outline-2 focus-visible:outline-offset-4">
                 <FiArrowLeft aria-hidden="true" /> {labels.back}
               </Link>
             </article>

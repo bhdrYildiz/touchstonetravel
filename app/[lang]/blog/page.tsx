@@ -8,6 +8,8 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { blogAuthor, blogTopics, posts } from "@/data/blog";
 import { destinations } from "@/data/tours/catalog";
 import { isLocale, messages, type Locale } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 import { BlogLayout } from "./_components/BlogLayout";
 
 type BlogPageProps = {
@@ -21,7 +23,10 @@ export async function generateMetadata({ params }: Pick<BlogPageProps, "params">
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { title, description } = messages[lang].blog;
-  return { title, description };
+  return {
+    title, description,
+    alternates: pageAlternates(lang, (locale) => sitePath(locale, "blog")),
+  };
 }
 
 export default function BlogPage(props: BlogPageProps) {
@@ -36,16 +41,18 @@ async function BlogPageContent({ params, searchParams }: BlogPageProps) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const copy = messages[lang].blog;
+  const cover = "/images/yarimada.jpg";
 
   return (
-    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/blog`}>
+    <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, "blog")}
+      loading={{ title: copy.title, description: copy.description, photo: cover }}>
       <main className="smooth-section-scroll bg-off-white">
         <PageHero
           underlineTitle
           title={copy.title}
           description={copy.description}
           action={{ href: "#blog-guides", label: copy.browse }}
-          image={{ src: "/images/yarimada.jpg" }}
+          image={{ src: cover }}
         />
         <section id="blog-guides" aria-label={copy.all} className="scroll-mt-6 px-5 py-12 sm:px-8 lg:py-16">
           <Suspense fallback={<div aria-hidden="true" className="mx-auto aspect-[16/7] max-w-7xl bg-sand" />}>
@@ -60,7 +67,7 @@ async function BlogPageContent({ params, searchParams }: BlogPageProps) {
 async function BlogGuides({ lang, searchParams }: { lang: Locale; searchParams: BlogPageProps["searchParams"] }) {
   const params = await searchParams;
   const copy = messages[lang].blog;
-  const path = `/${lang}/blog`;
+  const path = sitePath(lang, "blog");
   const query = typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
   const selected = blogTopics.find((topic) => topic === params.destination);
   const normalize = (value: string) => value.toLocaleLowerCase(lang).normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i");

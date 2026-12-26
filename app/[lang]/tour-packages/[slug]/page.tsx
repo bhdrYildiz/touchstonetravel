@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FiArrowLeft, FiCalendar, FiCheck, FiChevronDown, FiClock, FiCompass, FiHeadphones, FiMapPin, FiPackage, FiX } from "react-icons/fi";
 import { Reviews } from "@/components/sections/Reviews";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { reviewsForLocale } from "@/data/reviews";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionNav } from "@/components/site/SectionNav";
@@ -16,6 +17,8 @@ import { magnificentProgram } from "@/data/tour-packages/magnificent-program";
 import { formatPrice, packagePrices } from "@/data/tour-packages/pricing";
 import { packageDuration, tourPackages } from "@/data/tour-packages/catalog";
 import { isLocale, messages } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 
 type PackagePageProps = { params: Promise<{ lang: string; slug: string }> };
 const fullPrograms = {
@@ -39,7 +42,10 @@ async function resolvePackage(params: PackagePageProps["params"]) {
 export async function generateMetadata({ params }: PackagePageProps) {
   const { lang, tourPackage } = await resolvePackage(params);
   const { title, description } = messages[lang].tourPackages[tourPackage.key];
-  return { title, description };
+  return {
+    title, description,
+    alternates: pageAlternates(lang, (locale) => sitePath(locale, "tour-packages", tourPackage.slug)),
+  };
 }
 
 export default function TourPackagePage({ params }: PackagePageProps) {
@@ -87,9 +93,11 @@ async function TourPackageDetails({ params }: PackagePageProps) {
   ];
 
   return (
-    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/tour-packages/${tourPackage.slug}`}>
+    <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, "tour-packages", tourPackage.slug)}
+      loading={{ title, description, photo: tourPackage.image, previewAction: tourCatalog.view }}>
       <main className="smooth-section-scroll">
         <PageHero
+          breadcrumb={<Breadcrumbs lang={lang} section="tour-packages" title={title} href={sitePath(lang, "tour-packages", tourPackage.slug)} />}
           title={title}
           description={description}
           action={{ href: "#tour-contact", label: bookingLabel }}
@@ -110,7 +118,7 @@ async function TourPackageDetails({ params }: PackagePageProps) {
               <section aria-labelledby="package-details">
                 <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
                   <h2 id="package-details" className="scroll-mt-6 text-3xl font-bold tracking-tight sm:text-4xl">{labels.about}</h2>
-                  <Link href={`/${lang}/tour-packages`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy underline decoration-apricot underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                  <Link href={sitePath(lang, "tour-packages")} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy underline decoration-apricot underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
                     <FiArrowLeft aria-hidden="true" /> {copy.all}
                   </Link>
                 </div>
@@ -201,4 +209,5 @@ async function TourPackageDetails({ params }: PackagePageProps) {
       </main>
     </SiteLayout>
   );
+
 }

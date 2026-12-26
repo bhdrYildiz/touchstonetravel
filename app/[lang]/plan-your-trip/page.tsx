@@ -3,13 +3,18 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { destinationPhotoPath, destinationPhotos } from "@/data/destinations";
 import { destinations, tours, type Tour } from "@/data/tours/catalog";
 import { isLocale, messages } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 import { TripPlanner } from "./_components/TripPlanner";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/plan-your-trip">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const copy = messages[lang].tripPlanner;
-  return { title: copy.title, description: copy.intro };
+  return {
+    title: copy.title, description: copy.intro,
+    alternates: pageAlternates(lang, (locale) => sitePath(locale, "plan-your-trip")),
+  };
 }
 
 export default async function PlanYourTripPage({ params }: PageProps<"/[lang]/plan-your-trip">) {
@@ -29,7 +34,8 @@ export default async function PlanYourTripPage({ params }: PageProps<"/[lang]/pl
   }));
 
   return (
-    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/plan-your-trip`}>
+    <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, "plan-your-trip")}
+      loading={{ title: copy.title, description: copy.intro, icon: "planner" }}>
       <main className="bg-white">
         <section aria-labelledby="planner-title" className="border-b border-sand px-5 pb-9 pt-12 sm:px-8 sm:pb-12 sm:pt-16">
           <div className="mx-auto max-w-7xl">

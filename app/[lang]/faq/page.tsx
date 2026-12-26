@@ -4,13 +4,18 @@ import { FiArrowRight, FiArrowUpRight, FiChevronDown } from "react-icons/fi";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { travelContact } from "@/data/contact";
 import { isLocale, messages } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 import { faqCopy } from "./copy";
 import { getFaqGroups } from "./groups";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/faq">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  return { title: messages[lang].destinationPages.faq.title, description: faqCopy[lang].intro };
+  return {
+    title: messages[lang].destinationPages.faq.title, description: faqCopy[lang].intro,
+    alternates: pageAlternates(lang, (locale) => sitePath(locale, "faq")),
+  };
 }
 
 export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
@@ -21,7 +26,8 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
   const groups = getFaqGroups(lang);
 
   return (
-    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/faq`}>
+    <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, "faq")}
+      loading={{ title, description: copy.intro, icon: "faq" }}>
       <main className="flex-1 bg-off-white">
         <header className="border-b border-sand bg-linear-to-br from-sand via-off-white to-off-white px-5 py-12 text-center sm:px-8 sm:py-18 lg:py-22">
           <h1 className="text-4xl leading-tight tracking-tight text-balance sm:text-6xl">{title}</h1>

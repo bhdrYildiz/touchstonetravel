@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowUpRight, FiCheck, FiChevronDown, FiCompass, FiHelpCircle, FiMap, FiMapPin, FiNavigation, FiSun, FiX } from "react-icons/fi";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionNav } from "@/components/site/SectionNav";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -11,18 +12,11 @@ import { destinationPhotoPath, tourPhoto } from "@/data/destinations";
 import { destinations, tourPath, tours } from "@/data/tours/catalog";
 import { routeStops } from "@/data/tours/routes";
 import { isLocale, messages } from "@/i18n/locales";
-import { TourLoading } from "./_components/TourLoading";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 
 const sectionTitle = "scroll-mt-6 text-3xl font-bold tracking-tight text-navy sm:text-4xl";
 const practicalIcons = { route: FiMap, meeting: FiNavigation, essentials: FiSun };
-const loadingStatus = {
-  en: "Preparing your tour",
-  tr: "Tur sayfası hazırlanıyor",
-  de: "Die Tourseite wird geladen",
-  es: "Preparando la excursión",
-  fr: "Préparation de votre excursion",
-  ru: "Страница экскурсии загружается",
-};
 
 export const instant = false;
 
@@ -44,8 +38,11 @@ async function resolveTour(params: PageProps<"/[lang]/tours/[slug]">["params"]) 
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/tours/[slug]">) {
-  const { translation } = await resolveTour(params);
-  return { title: translation.title, description: translation.summary };
+  const { lang, tour, translation } = await resolveTour(params);
+  return {
+    title: translation.title, description: translation.summary,
+    alternates: pageAlternates(lang, (locale) => tourPath(tour, locale)),
+  };
 }
 
 export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slug]">) {
@@ -55,7 +52,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
   const destination = destinations[tour.destination][lang];
   const details = translation.details;
   const kindLabel = tour.kind === "tour" ? catalog.tour : catalog.activity;
-  const regionTours = `/${lang}/tours?destination=${tour.destination}#tour-catalog`;
+  const regionTours = `${sitePath(lang, "tours")}?destination=${tour.destination}#tour-catalog`;
   const heroImage = tourPhoto(tour);
   const photos = tour.gallery?.map(({ photo, alt }) => ({
     src: destinationPhotoPath(tour.destination, photo),
@@ -80,7 +77,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
         { heading: catalog.confirm, items: [catalog.admission, catalog.transport, catalog.guide, catalog.meals, catalog.timing], icon: FiHelpCircle },
       ];
   const facts = [
-    { label: copy.search.destination, value: destination, Icon: FiMapPin, href: `/${lang}/destinations/${tour.destination}` },
+    { label: copy.search.destination, value: destination, Icon: FiMapPin, href: sitePath(lang, "destinations", tour.destination) },
     { label: catalog.kind, value: kindLabel, Icon: FiCompass },
   ];
 
@@ -88,10 +85,12 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
     facts.push({ label: catalog.stopCount, value: new Intl.NumberFormat(lang).format(stops.length), Icon: FiMap });
   }
 
-  const page = (
-    <SiteLayout lang={lang} languagePath={(locale) => tourPath(tour, locale)}>
+  return (
+    <SiteLayout lang={lang} languagePath={(locale) => tourPath(tour, locale)}
+      loading={{ title: translation.title, description: translation.summary, photo: heroImage, previewAction: catalog.view }}>
       <main className="smooth-section-scroll bg-off-white">
         <PageHero
+          breadcrumb={<Breadcrumbs lang={lang} section="tours" title={translation.title} href={tourPath(tour, lang)} />}
           title={translation.title}
           description={translation.summary}
           action={{ href: "#tour-contact", label: catalog.enquire }}
@@ -112,7 +111,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
               <section aria-labelledby="tour-overview-title">
                 <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
                   <h2 id="tour-overview-title" className={sectionTitle}>{catalog.overview}</h2>
-                  <Link href={`/${lang}/tours`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy underline decoration-apricot underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                  <Link href={sitePath(lang, "tours")} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-navy underline decoration-apricot underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
                     <FiArrowLeft aria-hidden="true" />{copy.back}
                   </Link>
                 </div>
@@ -232,12 +231,4 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
     </SiteLayout>
   );
 
-  if (tour.id !== "balloon") return page;
-
-  return (
-    <TourLoading title={translation.title} description={translation.summary} status={loadingStatus[lang]}
-      photo={heroImage} previewAction={catalog.view}>
-      {page}
-    </TourLoading>
-  );
 }

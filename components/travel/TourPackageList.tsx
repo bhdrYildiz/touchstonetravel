@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FiArrowUpRight, FiClock, FiMapPin } from "react-icons/fi";
 import { packageDuration, tourPackages } from "@/data/tour-packages/catalog";
 import { messages, type Locale } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
 
 export function TourPackageList({ lang, stacked = false }: { lang: Locale; stacked?: boolean }) {
   const copy = messages[lang].tourPackages;
@@ -44,7 +45,7 @@ export function TourPackageList({ lang, stacked = false }: { lang: Locale; stack
                   </ul>
                 )}
                 <Link
-                  href={`/${lang}/tour-packages/${slug}`}
+                  href={sitePath(lang, "tour-packages", slug)}
                   aria-label={`${messages[lang].experienceCatalog.view}: ${title}`}
                   className="btn btn-primary mt-5 gap-2 sm:mt-6"
                 >

@@ -9,6 +9,8 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { destinations } from "@/data/tours/catalog";
 import { isLocale, messages } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
+import { pageAlternates } from "@/i18n/seo";
 
 import { TripPlanning } from "./_components/TripPlanning";
 import { StorySections } from "./_components/StorySections";
@@ -19,7 +21,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  return { title: `${messages[lang].navbar.about} | Touchstone Travel`, description: messages[lang].about.intro };
+  return {
+    title: `${messages[lang].navbar.about} | Touchstone Travel`, description: messages[lang].about.intro,
+    alternates: pageAlternates(lang, (locale) => sitePath(locale, "about")),
+  };
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
@@ -37,7 +42,8 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   ];
 
   return (
-    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/about`}>
+    <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, "about")}
+      loading={{ title: about.title, description: about.intro, photo: destinations.fethiye.image }}>
       <main className="smooth-section-scroll flex-1 bg-white">
         <PageHero
           title={about.title}
@@ -82,7 +88,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <section aria-labelledby="about-planning" className="bg-white px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 bg-navy px-6 py-8 text-off-white sm:px-10 sm:py-10">
             <h2 id="about-planning" className="text-3xl tracking-tight text-off-white sm:text-4xl">{copy.homeCta.title}</h2>
-            <Link href={`/${lang}/plan-your-trip`} className="btn btn-primary gap-3 hover:border-off-white hover:bg-off-white hover:text-navy focus-visible:outline-off-white">
+            <Link href={sitePath(lang, "plan-your-trip")} className="btn btn-primary gap-3 hover:border-off-white hover:bg-off-white hover:text-navy focus-visible:outline-off-white">
               {copy.planTrip}<FiArrowUpRight aria-hidden="true" />
             </Link>
           </div>

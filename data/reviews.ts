@@ -82,9 +82,7 @@ export function reviewsForLocale(lang: Locale) {
   });
 
   return {
-    title: copy.title,
-    previous: copy.previous,
-    next: copy.next,
+    copy,
     reviews: reviews.map((review) => ({
       id: review.id,
       date: review.date,

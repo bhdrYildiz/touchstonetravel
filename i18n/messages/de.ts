@@ -218,7 +218,11 @@ export const de: typeof en = {
     noResults: "Keine Reisetipps zur Suche gefunden.",
     title: "Reisegeschichten und Tipps", description: "Finden Sie Ideen für Ihre nächste Reise, von ruhigen Tagen an der Küste bis zu Spaziergängen durch historische Straßen in der Türkei.", read: "Reisetipps lesen", previous: "Vorheriger Beitrag", next: "Nächster Beitrag", back: "Zurück zu den Reisetipps",
   },
-  reviews: { previous: "Vorherige Bewertung", next: "Nächste Bewertung", title: "Das sagen unsere Gäste", couples: "Zu zweit", friends: "Mit Freunden" },
+  reviews: {
+    previous: "Vorherige Bewertung", next: "Nächste Bewertung", title: "Das sagen unsere Gäste",
+    couples: "Zu zweit", friends: "Mit Freunden", guest: "Gästebewertung",
+    tripadvisor: "Bewertungen auf Tripadvisor", experience: "Jahre Erfahrung im Tourismus", team: "Teammitglieder",
+  },
   whyUs: {
     title: "Warum mit Touchstone Travel reisen?", description: "Reisen Sie mit einem lokalen Team durch die Türkei, das Sie bei der Route und der Planung unterstützt.",
     team: { title: "15 Jahre Erfahrung in der Türkei", description: "Unser siebenköpfiges Team plant seit 15 Jahren Reisen durch die Türkei." },

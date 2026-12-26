@@ -4,6 +4,7 @@ import { brandName } from "@/data/brand";
 import { travelContact } from "@/data/contact";
 import { policies, type PolicySlug } from "@/data/policies";
 import { isLocale, messages } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
 
 export async function getPolicy(params: Promise<{ lang: string }>, slug: PolicySlug) {
   const { lang } = await params;
@@ -15,7 +16,8 @@ export function PolicyPage({ lang, slug }: { lang: keyof typeof policies; slug: 
   const { title, paragraphs } = policies[lang][slug];
 
   return (
-    <SiteLayout lang={lang} languagePath={(locale) => `/${locale}/${slug}`}>
+    <SiteLayout lang={lang} languagePath={(locale) => sitePath(locale, slug)}
+      loading={{ title, description: paragraphs[0], icon: slug }}>
       <main className="flex-1 bg-off-white px-5 py-12 sm:px-8 sm:py-20">
         <article aria-labelledby="policy-title" className="mx-auto max-w-3xl">
           <header className="border-b border-sand pb-6">

@@ -7,6 +7,7 @@ import { travelContact } from "@/data/contact";
 import { policies, policySlugs } from "@/data/policies";
 import { destinations } from "@/data/tours/catalog";
 import { messages, type Locale } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
 
 const featuredDestinations = ["cappadocia", "istanbul", "fethiye"] as const;
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
@@ -15,18 +16,18 @@ const footerLink = `inline-flex min-h-11 items-start gap-2 py-2.5 text-sm leadin
 export function Footer({ lang }: { lang: Locale }) {
   const copy = messages[lang];
   const home = `/${lang}`;
-  const destinationList = `${home}/destinations`;
+  const destinationList = sitePath(lang, "destinations");
   const groups = [
     {
       id: "footer-explore",
       title: copy.footer.explore,
       links: [
         { href: home, label: copy.home },
-        { href: `${home}/tours`, label: copy.experienceCatalog.title },
-        { href: `${home}/tour-packages`, label: copy.tourPackages.title },
-        { href: `${home}/mice`, label: "MICE & DMC" },
-        { href: `${home}/about`, label: copy.navbar.about },
-        { href: `${home}/blog`, label: copy.blog.title },
+        { href: sitePath(lang, "tours"), label: copy.experienceCatalog.title },
+        { href: sitePath(lang, "tour-packages"), label: copy.tourPackages.title },
+        { href: sitePath(lang, "mice"), label: "MICE & DMC" },
+        { href: sitePath(lang, "about"), label: copy.navbar.about },
+        { href: sitePath(lang, "blog"), label: copy.blog.title },
         { href: `${home}#tour-search`, label: copy.search.submit },
       ],
     },
@@ -34,16 +35,16 @@ export function Footer({ lang }: { lang: Locale }) {
       id: "footer-support",
       title: copy.footer.support,
       links: [
-        { href: `${home}/faq`, label: copy.destinationPages.faq.title },
+        { href: sitePath(lang, "faq"), label: copy.destinationPages.faq.title },
         { href: `${home}#guest-reviews`, label: copy.footer.reviews },
-        ...policySlugs.map((slug) => ({ href: `${home}/${slug}`, label: policies[lang][slug].title })),
+        ...policySlugs.map((slug) => ({ href: sitePath(lang, slug), label: policies[lang][slug].title })),
       ],
     },
   ];
 
   return (
     <footer className="bg-navy text-off-white">
-      <Link href={`${home}/plan-your-trip`} prefetch={false}
+      <Link href={sitePath(lang, "plan-your-trip")} prefetch={false}
         className="group block bg-apricot px-5 text-navy hover:bg-sand focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-navy motion-safe:transition-colors sm:px-8">
         <span className="mx-auto flex max-w-7xl items-center justify-between gap-4 py-9 sm:gap-8 sm:py-13 lg:py-16">
           <span className="text-[clamp(2.4rem,8vw,7.25rem)] leading-[0.92] font-bold tracking-tight text-balance">
@@ -109,7 +110,7 @@ export function Footer({ lang }: { lang: Locale }) {
                   const destination = destinations[key];
                   return (
                     <li key={key} className="min-w-0">
-                      <Link href={`${destinationList}/${key}`} prefetch={false}
+                      <Link href={sitePath(lang, "destinations", key)} prefetch={false}
                         className={`group relative isolate flex aspect-[3/5] min-h-36 items-end overflow-hidden rounded-xl bg-ink p-2 text-off-white sm:p-3 ${focus}`}>
                         <Image src={destination.image} alt="" fill
                           sizes="(min-width: 1280px) 11rem, (min-width: 1024px) 14vw, 32vw"

@@ -4,6 +4,7 @@ import { policies } from "@/data/policies";
 import { packageDuration, tourPackages } from "@/data/tour-packages/catalog";
 import { destinations, tourPath, tours } from "@/data/tours/catalog";
 import { messages, type Locale } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
 import { faqCopy } from "./copy";
 
 type AnswerLink = { href: string; label: string };
@@ -32,7 +33,6 @@ function writtenAnswer([question, paragraph]: readonly [string, string], link?: 
 export function getFaqGroups(lang: Locale): Group[] {
   const copy = faqCopy[lang];
   const messagesForLanguage = messages[lang];
-  const home = `/${lang}`;
 
   function tourAnswers(ids: string[], includeCoverage = false): Answer[] {
     return ids.flatMap((id) => {
@@ -63,10 +63,10 @@ export function getFaqGroups(lang: Locale): Group[] {
       id: "general",
       title: copy.general,
       answers: [
-        writtenAnswer(copy.booking, { href: `${home}/tours`, label: messagesForLanguage.experienceCatalog.title }),
+        writtenAnswer(copy.booking, { href: sitePath(lang, "tours"), label: messagesForLanguage.experienceCatalog.title }),
         ...messagesForLanguage.tourCatalog.faq.map(({ question, answer }) => ({ question, paragraphs: [answer] })),
-        writtenAnswer(copy.planner, { href: `${home}/plan-your-trip`, label: messagesForLanguage.planTrip }),
-        writtenAnswer(copy.cancel, { href: `${home}/cancellations-and-refunds`, label: policies[lang]["cancellations-and-refunds"].title }),
+        writtenAnswer(copy.planner, { href: sitePath(lang, "plan-your-trip"), label: messagesForLanguage.planTrip }),
+        writtenAnswer(copy.cancel, { href: sitePath(lang, "cancellations-and-refunds"), label: policies[lang]["cancellations-and-refunds"].title }),
       ],
     },
     {
@@ -97,7 +97,7 @@ export function getFaqGroups(lang: Locale): Group[] {
         answers.push({
           question: copy.city.replace("{destination}", title),
           paragraphs: destinationStories.izmir[lang].paragraphs,
-          link: { href: `${home}/destinations/izmir`, label: title },
+          link: { href: sitePath(lang, "destinations", "izmir"), label: title },
         });
       }
 
@@ -107,14 +107,14 @@ export function getFaqGroups(lang: Locale): Group[] {
       id: "tour-packages",
       title: messagesForLanguage.tourPackages.title,
       answers: [
-        writtenAnswer(copy.packages, { href: `${home}/tour-packages`, label: messagesForLanguage.tourPackages.all }),
+        writtenAnswer(copy.packages, { href: sitePath(lang, "tour-packages"), label: messagesForLanguage.tourPackages.all }),
         ...tourPackages.map((pack) => {
           const labels = messagesForLanguage.tourPackages;
           const title = labels[pack.key].title;
           return {
             question: copy.programme.replace("{tour}", title),
             paragraphs: [packageDuration(labels.duration, pack), labels.details[pack.key].itinerarySummary],
-            link: { href: `${home}/tour-packages/${pack.slug}`, label: title },
+            link: { href: sitePath(lang, "tour-packages", pack.slug), label: title },
           };
         }),
       ],
@@ -126,7 +126,7 @@ export function getFaqGroups(lang: Locale): Group[] {
         {
           question: copy.eventServices,
           items: mice[lang].services.map(({ title }) => title),
-          link: { href: `${home}/mice#services`, label: mice[lang].servicesTitle },
+          link: { href: `${sitePath(lang, "mice")}#services`, label: mice[lang].servicesTitle },
         },
         writtenAnswer(copy.event),
       ],

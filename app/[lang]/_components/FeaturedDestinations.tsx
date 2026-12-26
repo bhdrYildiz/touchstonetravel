@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { messages, type Locale } from "@/i18n/locales";
+import { sitePath } from "@/i18n/routes";
 import { destinations, homeTours } from "@/data/tours/catalog";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy";
@@ -15,7 +16,7 @@ export function FeaturedDestinations({ lang }: { lang: Locale }) {
           <h2 id="featured-destinations" className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
             {copy.title}
           </h2>
-          <Link href={`/${lang}/destinations`} className={`inline-flex min-h-11 items-center gap-2 font-semibold text-navy underline-offset-4 hover:underline ${focus}`}>
+          <Link href={sitePath(lang, "destinations")} className={`inline-flex min-h-11 items-center gap-2 font-semibold text-navy underline-offset-4 hover:underline ${focus}`}>
             {messages[lang].destinationPages.all} <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -31,7 +32,7 @@ export function FeaturedDestinations({ lang }: { lang: Locale }) {
 
             return (
               <li key={tour.id} className={`min-w-0 ${position}`}>
-                <Link href={`/${lang}/destinations/${tour.destination}`} className={`group flex h-full min-h-[inherit] flex-col overflow-hidden border border-sand bg-off-white text-navy ${focus}`}>
+                <Link href={sitePath(lang, "destinations", tour.destination)} className={`group flex h-full min-h-[inherit] flex-col overflow-hidden border border-sand bg-off-white text-navy ${focus}`}>
                   <div className="relative min-h-0 flex-1 overflow-hidden bg-sand">
                     <Image
                       src={destination.image}

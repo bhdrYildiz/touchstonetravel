@@ -9,10 +9,10 @@ Touchstone Travel için mobil uyumlu, İngilizce ve Türkçe bir turizm acentas�
 | Yerel rota | İçerik |
 | --- | --- |
 | [Ana sayfa](http://localhost:3000/tr) | Videolu giriş ve tur araması, destinasyonlar, yatay tur vitrini, Neden Biz, turlar ve aktiviteler, yorumlar, blog ve CTA |
-| [Hakkımızda](http://localhost:3000/tr/about) | Alternatif yönlere yerleşen görsel ve metinlerle hikâye akışı, Neden Biz, beyaz zeminde üst üste kayan planlama kartları, yorumlar ve CTA |
-| [Destinasyonlar](http://localhost:3000/tr/destinations) | Yedi bölge, İstanbul → Kapadokya ve Antalya → Fethiye rota fikirleri, yatay mevsim seçkisi ve açık kum taşı zeminli planlama CTA’sı |
-| [Destinasyon detayı](http://localhost:3000/tr/destinations/cappadocia) | Bölgeye özel uzun giriş, planlama bağlantısı, ilgili turlar için ana sayfayla ortak vitrin ve görsel yanında açılır duraklar |
-| [Tur kataloğu](http://localhost:3000/tr/tours) | Bölgeye göre filtreleme, tarih ve kişi sayısı tercihleri, yerelleştirilmiş tur ve aktivite detaylarına bağlantılar |
+| [Hakkımızda](http://localhost:3000/tr/hakkimizda) | Alternatif yönlere yerleşen görsel ve metinlerle hikâye akışı, Neden Biz, beyaz zeminde üst üste kayan planlama kartları, yorumlar ve CTA |
+| [Destinasyonlar](http://localhost:3000/tr/destinasyonlar) | Yedi bölge, İstanbul → Kapadokya ve Antalya → Fethiye rota fikirleri, yatay mevsim seçkisi ve açık kum taşı zeminli planlama CTA’sı |
+| [Destinasyon detayı](http://localhost:3000/tr/destinasyonlar/kapadokya) | Bölgeye özel uzun giriş, planlama bağlantısı, ilgili turlar için ana sayfayla ortak vitrin ve görsel yanında açılır duraklar |
+| [Tur kataloğu](http://localhost:3000/tr/turlar) | Bölgeye göre filtreleme, tarih ve kişi sayısı tercihleri, yerelleştirilmiş tur ve aktivite detaylarına bağlantılar |
 | `/[lang]/blog/[slug]` | Yerelleştirilmiş blog yazısı |
 
 Yedi destinasyon Kapadokya, İstanbul, Kıbrıs, Fethiye, Antalya, Pamukkale ve İzmir. Navbar’daki Destinations liste sayfasına açılıyor. Ana sayfa kartları, menü kartları ve footer’daki bölge bağlantıları ilgili destinasyon detayına gidiyor. Dil seçici detay rotasında aynı içeriğin diğer dildeki karşılığını açıyor. Planlama butonları ana sayfadaki `#tour-search` alanına yönlendiriyor.
@@ -33,7 +33,7 @@ Tarih ve kişi sayısı arama tercihi olarak taşınıyor. Katalog statik demo v
 | `data/tour-packages/` | Paket kataloğu, programlar ve fiyat biçimlendirme |
 | `data/` | Destinasyon anlatıları, yorumlar, blog yazıları ve iletişim bilgileri |
 | `hooks/` | Tur vitrini, galeri ve yorumlarda kullanılan ortak kaydırma durumu |
-| `i18n/` | Desteklenen diller ve altı dilin arayüz metinleri |
+| `i18n/` | Desteklenen diller, arayüz metinleri ve `routes.ts` içindeki yerelleştirilmiş adresler |
 | `public/images/` | Kapak fotoğrafları, bölge görselleri, `video.mp4` ve `videoPoster.jpg` |
 
 ## Tasarım ve geliştirme kararları
@@ -50,7 +50,7 @@ Tarih ve kişi sayısı arama tercihi olarak taşınıyor. Katalog statik demo v
 
 Bölge fotoğrafını değiştirmek için dosyayı `public/images/` altına koy ve `data/tours/catalog.ts` içindeki `destinations` kaydının `image` alanını güncelle. Detay anlatısı ve açılır durak açıklamaları `data/destinations.ts` içinden geliyor. Ana sayfa seçkisi `homeTours`, tam katalog `tours` üzerinden besleniyor.
 
-Yeni dil için `i18n/locales.ts` dosyasına dil kodu ve görünen adı, `i18n/messages/` altına arayüz metinlerini ekle. Destinasyon adları ve anlatıları, tur ve blog çevirileri ile yorumları ilgili veri dosyalarında tamamla. Tur ve blog URL adları dile göre değişir. Destinasyon detayları aynı bölge anahtarını kullanır. Takvim dil eşlemesi `app/[lang]/_components/Hero.tsx` içindedir.
+Yeni dil için `i18n/locales.ts` dosyasına dil kodu ve görünen adı, `i18n/messages/` altına arayüz metinlerini ekle. Destinasyon adları ve anlatıları, tur ve blog çevirileri ile yorumları ilgili veri dosyalarında tamamla. Dışarıya açılan bölüm, destinasyon ve paket adresleri `i18n/routes.ts` içinden gelir. Tur ve blog detay adları kendi çeviri kayıtlarındadır. Eski adreslerin 308 yönlendirmeleri ve yerelleştirilmiş adreslerin sayfa eşlemeleri `next.config.ts` içinde bu tablodan üretilir. Takvim dil eşlemesi `app/[lang]/_components/Hero.tsx` içindedir.
 
 ## Çalıştırma ve doğrulama
 
